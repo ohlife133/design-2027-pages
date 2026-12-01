@@ -910,8 +910,14 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     <section class="strcard" id="str-product"><h2>Продукт х Дизайн</h2><p class="strnone">Материалы пока не добавлены</p></section>
   </div>
 </main>
-<main class="b2bpage v-ai" hidden>
-  <section class="strcard" id="str-ai"><h2>Внедрение ИИ</h2><p class="strnone">Задачи пока не добавлены</p></section>
+<main class="strpage v-ai" hidden>
+  <div class="strgrid">
+    <section class="strcard" id="ai-social"><h2>Соцсети</h2><h3>Задачи</h3><p class="strnone">Задачи пока не добавлены</p></section>
+    <section class="strcard" id="ai-b2b"><h2>B2B</h2><h3>Задачи</h3><p class="strnone">Задачи пока не добавлены</p></section>
+    <section class="strcard" id="ai-marketing"><h2>Маркетинг</h2><h3>Задачи</h3><p class="strnone">Задачи пока не добавлены</p></section>
+    <section class="strcard" id="ai-brandmedia"><h2>Бренд-медиа</h2><h3>Задачи</h3><p class="strnone">Задачи пока не добавлены</p></section>
+    <section class="strcard" id="ai-education"><h2>Education</h2><h3>Задачи</h3><p class="strnone">Задачи пока не добавлены</p></section>
+  </div>
 </main>
 <main class="b2bpage v-b2b" hidden>
   <section class="strcard"><h2>Education: объём дизайн-задач на 2027 год</h2>
@@ -1489,7 +1495,7 @@ try{render()}catch(err){B.textContent='Ошибка: '+err.message}
 
 /* Keep independent strategy columns compact after text, tab and plan changes. */
 (function(){
- const grid=document.querySelector('.strgrid');if(!grid)return;
+ document.querySelectorAll('.strgrid').forEach(grid=>{
  let frame=0;
  function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
   if(!grid.getClientRects().length)return;
@@ -1501,5 +1507,6 @@ try{render()}catch(err){B.textContent='Ошибка: '+err.message}
  const observer=new ResizeObserver(schedule);observer.observe(grid);
  grid.querySelectorAll(':scope>.strcard').forEach(card=>observer.observe(card));
  document.fonts.ready.then(schedule);schedule();
+ });
 })();
 </script>
