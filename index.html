@@ -659,6 +659,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
       <button type="button" role="tab" data-view="board" data-group="board sp flow" aria-selected="true">Маркетинг</button>
       <button type="button" role="tab" data-view="b2b" aria-selected="false">Education</button>
       <button type="button" role="tab" data-view="strategy" aria-selected="false">Дизайн-стратегия</button>
+      <button type="button" role="tab" data-view="ai" aria-selected="false">Внедрение ИИ</button>
       <button type="button" role="tab" data-view="vac" aria-selected="false">Отпуска</button>
     </nav>
     </div>
@@ -797,6 +798,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
         <li data-task="social-notion" data-deadline="2026-12-16"><div><b>Обновить Notion</b>
           <div class="strgoal"><span>Что делаем</span>Обновить и подчистить Notion, чтобы всё было актуально, и положить туда готовые гайды.</div>
         </div></li>
+        <li data-task="social-ai-post-templates"><div><b>Подготовка шаблонов постов в ИИ</b></div></li>
       </ol>
     </section>
     <section class="strcard" id="str-marketing"><h2>Маркетинг</h2>
@@ -895,12 +897,6 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
         </div></li>
       </ol>
     </section>
-    <section class="strcard" id="str-ai"><h2>Внедрение ИИ</h2>
-      <h3>Задачи</h3>
-      <ol class="strlist">
-        <li data-task="social-ai-post-templates"><div><b>Подготовка шаблонов постов в ИИ</b></div></li>
-      </ol>
-    </section>
     <section class="strcard" id="str-learning"><h2>Обучение дизайн-команды</h2>
       <h3>Задачи</h3>
       <ol class="strlist">
@@ -912,6 +908,9 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     </section>
     <section class="strcard" id="str-product"><h2>Продукт х Дизайн</h2><p class="strnone">Материалы пока не добавлены</p></section>
   </div>
+</main>
+<main class="b2bpage v-ai" hidden>
+  <section class="strcard" id="str-ai"><h2>Внедрение ИИ</h2><p class="strnone">Задачи пока не добавлены</p></section>
 </main>
 <main class="b2bpage v-b2b" hidden>
   <section class="strcard"><h2>Education: объём дизайн-задач на 2027 год</h2>
@@ -1472,7 +1471,7 @@ let rstArm=0;document.getElementById('eb-reset').onclick=e=>{const b=e.currentTa
   document.querySelectorAll('.et').forEach(el=>{el.innerHTML=el.dataset.orig;el.classList.remove('edited')});
   ALL.forEach(o=>{o.title=o.t0});render();syncAll();drawLoad()};
 /* ---- view switcher ---- */
-const VIEWS=['board','sp','flow','b2b','strategy','vac'];
+const VIEWS=['board','sp','flow','b2b','strategy','ai','vac'];
 let curView='board';
 function setView(v){if(!VIEWS.includes(v))v='board';curView=v;
   document.querySelectorAll(VIEWS.map(x=>'.v-'+x).join(',')).forEach(e=>e.hidden=!e.classList.contains('v-'+v));
