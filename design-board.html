@@ -485,6 +485,7 @@ a:hover{color:var(--ink)}
 .stp span{border-color:var(--edu-text-note)}
 .dl{border-color:var(--edu-footer);border-radius:8px;padding:4px 9px;background:var(--sheet);color:var(--muted)}
 .dl.set{background:var(--edu-card-blue);border-color:transparent;color:var(--ink)}
+.strlist>li.doing::before,.strlist>li.doing .dl.set{background:var(--sheet);color:var(--ink)}
 .dl.late{background:var(--edu-scheme-pink-light);color:var(--ink);border-color:var(--edu-scheme-pink)}
 .bmseg{background:var(--edu-bg-light);border-radius:10px;padding:4px;gap:4px;flex-wrap:wrap}
 .bmseg button{border-radius:7px;font-size:12px;padding:6px 10px;color:var(--muted)}
@@ -803,7 +804,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
           <div class="strgoal"><span>Что делаем</span>Настроить процесс перевода дизайна писем в HTML через нейросеть и подключить Mindbox к Claude через MCP-сервер.</div>
         </div></li>
         <li data-task="marketing-resize-plugin"><div><b>Автоматизация ресайзов</b></div></li>
-        <li data-task="marketing-producer-audit"><div><b>Аудит с продюсером</b></div></li>
+        <li data-task="marketing-producer-audit" data-deadline="Q1 2027"><div><b>Аудит с продюсером</b></div></li>
       </ol>
     </section>
     <section class="strcard" id="str-brandmedia"><div class="bmhead"><h2>Бренд-медиа</h2>
