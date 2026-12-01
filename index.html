@@ -912,11 +912,12 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
 </main>
 <main class="strpage v-ai" hidden>
   <div class="strgrid">
-    <section class="strcard" id="ai-social"><h2>Соцсети</h2><h3>Задачи</h3><p class="strnone">Задачи пока не добавлены</p></section>
-    <section class="strcard" id="ai-b2b"><h2>B2B</h2><h3>Задачи</h3><p class="strnone">Задачи пока не добавлены</p></section>
-    <section class="strcard" id="ai-marketing"><h2>Маркетинг</h2><h3>Задачи</h3><p class="strnone">Задачи пока не добавлены</p></section>
-    <section class="strcard" id="ai-brandmedia"><h2>Бренд-медиа</h2><h3>Задачи</h3><p class="strnone">Задачи пока не добавлены</p></section>
+    <section class="strcard" id="ai-social"><h2>Соцсети</h2><h3>Задачи</h3><ol class="strlist" data-mirror-tasks="social-ai-post-templates"></ol></section>
+    <section class="strcard" id="ai-b2b"><h2>B2B</h2><h3>Задачи</h3><ol class="strlist" data-mirror-tasks="b2b-deck-builder b2b-landing-builder"></ol></section>
+    <section class="strcard" id="ai-marketing"><h2>Маркетинг</h2><h3>Задачи</h3><ol class="strlist" data-mirror-tasks="marketing-tilda-builder marketing-email-html marketing-resize-plugin"></ol></section>
+    <section class="strcard" id="ai-brandmedia"><h2>Бренд-медиа</h2><h3>Задачи</h3><ol class="strlist" data-mirror-tasks="brandmedia-vectorization-plugin"></ol></section>
     <section class="strcard" id="ai-education"><h2>Education</h2><h3>Задачи</h3><p class="strnone">Задачи пока не добавлены</p></section>
+    <section class="strcard" id="ai-learning"><h2>Обучение дизайн-команды</h2><h3>Задачи</h3><ol class="strlist" data-mirror-tasks="learning-workshops"></ol></section>
   </div>
 </main>
 <main class="b2bpage v-b2b" hidden>
@@ -1292,6 +1293,13 @@ const flNode=x=>x.par?`<div class="fpar">${x.par.map(flSeq).join('')}</div>`:`<d
 const flSeq=seq=>`<div class="fseq">${seq.map(flNode).join('')}</div>`;
 document.getElementById('flows').innerHTML=FLOWS.map((f,i)=>`<details class="flcard" data-flow="${i}"${ls.get('fold-flow-'+i)==='0'?'':' open'}><summary><h2>${esc(f.title)}</h2><span class="fl-desc">${esc(f.desc)}</span></summary><div class="flscroll">${flSeq(f.seq)}</div>${f.notes?`<div class="fnote">${f.notes.map(n=>`<span class="${n.q?'q':''}">${esc(n.t)}</span>`).join('')}</div>`:''}</details>`).join('');
 document.querySelectorAll('#flows details').forEach(d=>d.addEventListener('toggle',()=>ls.set('fold-flow-'+d.dataset.flow,d.open?'1':'0')));
+/* Reuse selected strategy tasks in AI adoption; task IDs share status, dates and plan progress. */
+document.querySelectorAll('[data-mirror-tasks]').forEach(list=>{
+ list.dataset.mirrorTasks.split(' ').forEach(id=>{
+  const task=document.querySelector('.v-strategy [data-task="'+CSS.escape(id)+'"]');
+  if(task)list.appendChild(task.cloneNode(true));
+ });
+});
 /* ---- strategy task deadlines (saved in this browser) ---- */
 let DL={};try{DL=JSON.parse(ls.get('str-deadlines')||'{}')||{}}catch(_){DL={}}
 let DONE={};try{DONE=JSON.parse(ls.get('str-done')||'{}')||{}}catch(_){DONE={}}
@@ -1318,7 +1326,7 @@ function drawDL(){document.querySelectorAll('.strlist>li').forEach(li=>{const id
   let sb=li.querySelector(':scope>.stb');if(!sb){sb=document.createElement('button');sb.type='button';li.appendChild(sb)}
   sb.className='stb '+stt;sb.dataset.st=id;sb.title=STLBL[stt]+' — нажмите, чтобы сменить статус';sb.setAttribute('aria-label','Статус: '+STLBL[stt]);
   row.querySelector('.dlslot').innerHTML=done?'<span class="dnlbl">сделано</span>':dlBtn(id)})}
-document.querySelector('.strpage').addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b)return;const id=b.dataset.dl,slot=b.parentNode;
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b)return;const id=b.dataset.dl,slot=b.parentNode;
   slot.innerHTML=`<span class="dlin"><input type="date" value="${/^\d{4}-/.test(DL[id]||'')?DL[id]:''}" aria-label="Дедлайн задачи"></span>`;const inp=slot.querySelector('input');inp.focus();try{inp.showPicker&&inp.showPicker()}catch(_){}
   let done=false;const fin=save=>{if(done)return;done=true;if(save){if(inp.value||!/^(Q[1-4] |\d{4}-\d\d\.\.)/.test(DL[id]||''))DL[id]=inp.value||'';ls.set('str-deadlines',JSON.stringify(DL))}drawDL()};
   inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();fin(true)}if(ev.key==='Escape'){ev.preventDefault();fin(false)}});
@@ -1328,10 +1336,10 @@ let STEPS={};try{STEPS=JSON.parse(ls.get('str-steps')||'{}')||{}}catch(_){STEPS=
 function drawSteps(){document.querySelectorAll('.strlist>li ol.wsl').forEach(ol=>{const tid=ol.closest('.strlist>li').dataset.task;
   [...ol.children].forEach((li,i)=>{const k=tid+'#'+i;if(!li.querySelector('.stp')){const w=document.createElement('span');w.className='stx';while(li.firstChild)w.appendChild(li.firstChild);li.appendChild(w);li.insertAdjacentHTML('afterbegin',`<label class="stp"><input type="checkbox" data-step="${k}" aria-label="Шаг выполнен"><span></span></label>`)}
     const on=!!STEPS[k];li.querySelector('[data-step]').checked=on;li.classList.toggle('stdone',on)})})}
-document.querySelector('.strpage').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const id=b.dataset.st,cur=statusOf(id);
+document.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const id=b.dataset.st,cur=statusOf(id);
   if(cur==='todo'){ST[id]='doing'}else if(cur==='doing'){DONE[id]=1}else{delete DONE[id];ST[id]='todo'}
   ls.set('str-status',JSON.stringify(ST));ls.set('str-done',JSON.stringify(DONE));drawDL()});
-document.querySelector('.strpage').addEventListener('change',e=>{const c=e.target.closest('[data-step]');if(!c)return;if(c.checked)STEPS[c.dataset.step]=1;else delete STEPS[c.dataset.step];ls.set('str-steps',JSON.stringify(STEPS));drawSteps()});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-step]');if(!c)return;if(c.checked)STEPS[c.dataset.step]=1;else delete STEPS[c.dataset.step];ls.set('str-steps',JSON.stringify(STEPS));drawSteps()});
 drawSteps();
 drawDL();
 /* ---- vacations (saved in this browser) ---- */
@@ -1452,7 +1460,7 @@ function commitEt(el){const id=el.dataset.eid;let h=cleanHTML(el);
   if(h===el.dataset.orig.trim()||h===el.dataset.orig){delete TE[id];el.classList.remove('edited');el.innerHTML=el.dataset.orig}
   else{TE[id]=h;el.classList.add('edited');el.innerHTML=h}
   ls.set('text-edits',JSON.stringify(TE))}
-const strp=document.querySelector('.strpage');
+const strp=document;
 strp.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('.et');if(el)commitEt(el)});
 strp.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.et');if(!el)return;
   if(e.key==='Enter'&&el.dataset.single){e.preventDefault();el.blur()}
