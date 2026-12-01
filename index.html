@@ -1,0 +1,1504 @@
+<meta charset="utf-8">
+<title>Доска дизайна Q4 2026 – Q1 2027</title>
+<style>
+/* Layout: sprint-board — team columns, month rows, cards with resource tags and owner chips (light-only, mirrors the team's planning board) */
+:root{
+  color-scheme:light;
+  --canvas:#f1f1f1; --sheet:#ffffff; --ink:#1f2328; --muted:#7a7f87; --rule:#e3e4e6;
+  --blue:#4a90e2; --yellow:#f2cf4a; --green:#5cc45f; --grey:#d5d7db; --red:#e5484d;
+  --body:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{background:var(--canvas);color:var(--ink);font-family:var(--body);font-size:13px;line-height:1.35}
+.top{padding-inline:16px;padding-block:22px 14px;display:flex;flex-direction:column;gap:14px}
+.head{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+.title{font-size:20px;font-weight:650;margin:0;letter-spacing:-.01em}
+.sub{margin:3px 0 0;font-size:12.5px;color:var(--muted)}
+.actions{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.actions input[type=text]{font:inherit;font-size:12px;border:1px solid var(--grey);border-radius:6px;padding:6px 9px;width:170px;background:var(--sheet);color:var(--ink)}
+.btn{font:inherit;font-size:12px;border:1px solid var(--grey);background:var(--sheet);border-radius:6px;padding:6px 12px;cursor:pointer;color:var(--ink)}
+.btn:hover{border-color:#b9bcc1}
+.team{background:var(--sheet);border-radius:8px;padding:10px 14px;display:flex;flex-wrap:wrap;gap:8px 28px;align-items:baseline;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.load{background:var(--sheet);border-radius:8px;padding:12px 14px 14px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow-x:auto}
+.load h2{font-size:12px;font-weight:600;margin:0 0 10px;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.loadfold summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;user-select:none}
+.loadfold summary::-webkit-details-marker{display:none}
+.loadfold summary::before{content:"";flex:none;align-self:center;width:6px;height:6px;border:solid #6b7078;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s}
+.loadfold[open] summary::before{transform:rotate(45deg)}
+.loadfold summary h2{margin:0}
+.loadfold[open] summary{margin-bottom:10px}
+.loadfold .sum-hint{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.loadfold[open] .sum-hint{display:none}
+.loadfold:not([open]) h2 small{display:none}
+.loadfold summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.load h2 small{font-weight:400;color:var(--muted);font-size:11.5px}
+.ltiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px}
+.ltile{border:1px solid var(--rule);border-radius:8px;padding:10px 12px}
+.lt-h{font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.lt-big{font-size:26px;font-weight:650;line-height:1.1;margin-top:2px;font-variant-numeric:tabular-nums}
+.lt-s{font-size:12px;color:var(--muted);margin-bottom:8px}
+.lt-bar{display:flex;gap:2px;height:10px;background:#eef0f2;border-radius:5px;overflow:hidden}
+.lt-bar i{display:block;height:100%;background:#4a7fe0}
+.lt-bar i.u,.lt-k i.u{background:#b5b9bf}
+.lt-k{display:flex;gap:12px;flex-wrap:wrap;font-size:11px;color:var(--muted);margin-top:6px}
+.lt-k i{display:inline-block;width:8px;height:8px;border-radius:2px;background:#4a7fe0;margin-right:4px;vertical-align:0}
+.lpeople{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.lperson{border:1px solid var(--rule);border-radius:8px;padding:10px 12px;display:flex;flex-direction:column;gap:6px}
+.lperson.free{background:#f6f7f8}
+.lperson.has-over{border-color:var(--red)}
+.lp-h{display:flex;gap:6px;align-items:baseline;flex-wrap:wrap;margin-bottom:2px}
+.lp-h b{font-size:13px}
+.lp-h span{font-size:11px;color:var(--muted)}
+.lp-h em{margin-left:auto;font-style:normal;font-size:11px;font-weight:600;color:var(--red)}
+.lp-row{display:grid;grid-template-columns:28px 1fr 74px;gap:8px;align-items:center;font-size:11.5px}
+.lp-m{color:var(--muted)}
+.lp-bar{height:8px;background:#eef0f2;border-radius:4px;overflow:hidden}
+.lp-bar i{display:block;height:100%;background:#4a7fe0;border-radius:4px}
+.lp-bar i.over{background:var(--red)}
+.lp-bar i.u{background:#b5b9bf}
+.lp-v{text-align:right;font-variant-numeric:tabular-nums;font-weight:600}
+.lp-v small{font-weight:400;color:var(--muted);margin-left:5px}
+.lp-v.over{color:var(--red)}
+.lp-d{margin-top:2px;font-size:11.5px}
+.lp-d summary{cursor:pointer;color:#4b5058;list-style:none;display:inline-flex;align-items:center;gap:6px;user-select:none}
+.lp-d summary::-webkit-details-marker{display:none}
+.lp-d summary::before{content:"";width:5px;height:5px;border:solid #6b7078;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s}
+.lp-d[open] summary::before{transform:rotate(45deg)}
+.lp-d summary:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
+.lp-t{display:flex;flex-wrap:wrap;gap:4px;margin-top:4px;font-size:11px}
+.lp-t span{background:#f1f2f4;border-radius:4px;padding:2px 6px;color:#3b4048}
+.lp-t span small{color:var(--muted)}
+.lperson.free .lp-t{color:var(--muted)}
+.lp-t .none2{background:none;padding:0;color:var(--muted)}
+.tabs{display:inline-flex;background:#e4e6e9;border-radius:8px;padding:3px;gap:2px;align-self:center}
+.tabs button{font:inherit;font-size:12.5px;border:0;background:none;border-radius:6px;padding:6px 14px;cursor:pointer;color:#4b5058}
+.tabs button[aria-selected="true"]{background:var(--sheet);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.tabs button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.sppage{padding:0 16px 32px}
+.sp-top{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px;margin-bottom:12px;align-items:start}
+.sp-cols{columns:2 340px;column-gap:12px}
+.spfold{margin:0}
+.spfold summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;user-select:none}
+.spfold summary::-webkit-details-marker{display:none}
+.spfold summary::before{content:"";flex:none;width:6px;height:6px;border:solid #6b7078;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s;margin-right:2px}
+.spfold[open] summary::before{transform:rotate(45deg)}
+.spfold summary h2{margin:0}
+.spfold .sum-hint{margin-left:auto;font-size:12px;color:var(--muted)}
+.spfold[open] .sum-hint{display:none}
+.spfold[open] summary{margin-bottom:8px}
+.spfold summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.spcard{break-inside:avoid;margin:0 0 12px;background:var(--sheet);border-radius:8px;padding:14px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.spcard h2{font-size:14px;margin:0 0 8px}
+.spcard table{width:100%;border-collapse:collapse;font-size:12.5px}
+.spcard th{text-align:left;font-weight:400;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);padding:0 0 6px;border-bottom:1px solid var(--rule)}
+.spcard td{padding:7px 0;border-bottom:1px solid var(--rule);vertical-align:top}
+.spcard tr:last-child td{border-bottom:0}
+.spcard td:last-child,.spcard th:last-child{text-align:right;white-space:nowrap;padding-left:16px;font-variant-numeric:tabular-nums;font-weight:600}
+.spcard td small{display:block;font-size:11px;color:var(--muted);font-weight:400;margin-top:1px}
+.spcard ul{margin:0;padding-left:18px;font-size:12.5px;line-height:1.5;color:#3b4048}
+.ex{display:flex;align-items:center;gap:6px;margin-top:6px}
+.ex button{font:inherit;display:inline-flex;align-items:center;gap:6px;border:1px solid var(--grey);background:var(--sheet);border-radius:6px;padding:3px 8px 3px 3px;cursor:pointer;font-size:11.5px;color:#3b4048}
+.ex button:hover{border-color:#9aa0a7}
+.ex button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.ex .th{display:flex}
+.ex .th img{width:22px;height:30px;object-fit:cover;object-position:top;border-radius:3px;border:1px solid #fff;margin-left:-8px;box-shadow:0 0 0 1px var(--rule)}
+.ex .th img:first-child{margin-left:0}
+.ex .none{font-size:11px;color:#b5b8bd;border:1px dashed #d5d7db;border-radius:5px;padding:2px 7px}
+.exv{position:fixed;inset:0;z-index:50;background:rgba(18,20,24,.97);display:grid;grid-template-columns:56px 1fr 56px;grid-template-rows:auto 1fr auto;color:#fff}
+.exv-top{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:12px 16px}
+.exv-top div{flex:1;display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.exv-top b{font-size:14px}
+.exv-top span{font-size:12px;color:#aab0b8}
+.exv-top a{font-size:12px;color:#aab0b8}
+.exv-x{border:0;background:none;color:#fff;font-size:26px;line-height:1;cursor:pointer;padding:0 4px}
+.exv-nav{border:0;background:none;color:#fff;font-size:40px;cursor:pointer;opacity:.7}
+.exv-nav:hover{opacity:1}
+.exv-nav:disabled{opacity:.15;cursor:default}
+.exv-stage{overflow:auto;display:flex;justify-content:center;align-items:flex-start;padding:4px 0 16px}
+.exv-stage img{width:min(600px,100%);height:auto;border-radius:6px;box-shadow:0 10px 40px rgba(0,0,0,.5);background:#fff}
+.exv-stage video,.exv-stage iframe{width:min(900px,100%);height:min(80vh,700px);border:0;border-radius:6px;background:#000}
+.exv-stage .lnk{margin:auto;font-size:14px;color:#fff}
+.exv-strip{grid-column:1/-1;display:flex;gap:8px;justify-content:center;padding:10px 16px 14px;overflow-x:auto}
+.exv-strip button{border:2px solid transparent;border-radius:5px;padding:0;background:none;cursor:pointer;opacity:.55}
+.exv-strip button[aria-current="true"]{border-color:#fff;opacity:1}
+.exv-strip img{display:block;width:44px;height:60px;object-fit:cover;object-position:top;border-radius:3px}
+.exv-strip .ic{display:grid;place-items:center;width:44px;height:60px;font-size:10px;color:#fff;background:#333;border-radius:3px}
+.flowpage{padding:0 16px 32px;display:flex;flex-direction:column;gap:12px}
+.fl-legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:12px;color:var(--muted);align-items:center}
+.fl-legend span{display:inline-flex;align-items:center;gap:6px}
+.fl-legend i{width:16px;height:12px;border-radius:3px;display:inline-block}
+.fl-legend i.d{background:#ece5fb;border:1px solid #c9b8f0}
+.fl-legend i.o{background:#f3f4f6;border:1px solid #d5d7db}
+.flcard{background:var(--sheet);border-radius:8px;padding:14px 16px 16px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.flcard h2{font-size:14px;margin:0}
+.flcard summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;user-select:none}
+.flcard summary::-webkit-details-marker{display:none}
+.flcard summary::before{content:"";flex:none;align-self:center;width:6px;height:6px;border:solid #6b7078;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s}
+.flcard[open] summary::before{transform:rotate(45deg)}
+.flcard[open] summary{margin-bottom:12px}
+.flcard .fl-desc{font-size:12px;color:var(--muted)}
+.flcard summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.flscroll{overflow-x:auto;padding-bottom:6px}
+.fseq{display:flex;align-items:center;gap:0;flex:none}
+.fseq>*+*{margin-left:16px;position:relative}
+.fseq>*+*::before{content:"";position:absolute;left:-13px;top:50%;width:9px;border-top:1.5px solid #b5b9bf}
+.fseq>*+*::after{content:"";position:absolute;left:-8px;top:50%;width:4px;height:4px;border:solid #b5b9bf;border-width:1.5px 1.5px 0 0;transform:translateY(-50%) rotate(45deg)}
+.fpar{display:flex;flex-direction:column;gap:6px;padding:5px 8px;border-left:1.5px solid #c9ccd1;border-right:1.5px solid #c9ccd1;border-radius:6px;flex:none}
+.fnode{flex:none;width:104px;min-height:38px;border-radius:6px;padding:5px 7px;font-size:10.5px;line-height:1.25;display:flex;flex-direction:column;justify-content:center;gap:4px;border:1px solid #d5d7db;background:#f3f4f6;color:#3b4048;position:relative}
+.fnode.d{background:#ece5fb;border-color:#c9b8f0;color:#2b1f4d}
+.fnode.start{width:96px;background:#d9ccf6;border-color:#b9a4ee;font-weight:600;font-size:11.5px;color:#2b1f4d}
+.fnode.end{width:84px;background:#d9ccf6;border-color:#b9a4ee;font-weight:600;color:#2b1f4d}
+.spb{align-self:flex-start;font-size:9.5px;font-weight:600;background:var(--sheet);border:1px solid #c9b8f0;color:#5b3fb3;border-radius:4px;padding:0 5px}
+.fl-legend .spb{border-color:#c9b8f0}
+.fnote{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px}
+.fnote span{font-size:12px;background:#fff8d6;border:1px solid #f0dc8a;border-radius:6px;padding:6px 10px;color:#4b4320;max-width:520px}
+.fnote span.q{background:#fde8e8;border-color:#f3b4b4;color:#7a1f1f}
+.strpage{padding:0 16px 32px;display:flex;flex-direction:column;gap:12px}
+.strcard{background:var(--sheet);border-radius:8px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.strcard h2{font-size:15px;margin:0 0 6px}
+.strcard p{margin:0;font-size:13px;line-height:1.5;color:#3b4048}
+.strgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;align-items:start}
+@media (max-width:700px){.strgrid{grid-template-columns:1fr}}
+.strcard h3{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:400;margin:10px 0 6px}
+.strlist{margin:0;padding:0;list-style:none;counter-reset:s;display:flex;flex-direction:column;gap:6px}
+.strlist>li{counter-increment:s;display:flex;gap:10px;align-items:baseline;font-size:13px;line-height:1.4;padding:8px 10px;background:#f6f7f8;border-radius:6px}
+.strlist>li::before{content:counter(s);flex:none;width:18px;height:18px;border-radius:50%;background:var(--sheet);border:1px solid var(--grey);font-size:11px;font-weight:600;display:inline-grid;place-items:center;color:#4b5058}
+.strlist>li>div{display:flex;flex-direction:column;gap:6px}
+.strlist>li b{font-weight:500}
+.strgoal{margin:0;font-size:12.5px;line-height:1.45;color:#4b5058}
+.strgoal.fold>span:first-child{cursor:pointer;user-select:none}.strgoal.fold>span:first-child::before{content:'▾ ';font-size:9px}.strgoal.fold.shut>span:first-child::before{content:'▸ '}.strgoal.fold.shut>:not(:first-child){display:none!important}
+.strgoal ul{margin:0;padding-left:16px;display:flex;flex-direction:column;gap:2px;list-style:disc}
+.strgoal ol.wsl{margin:2px 0 0;padding-left:18px;display:flex;flex-direction:column;gap:3px}
+.strgoal ol.wsl b{font-weight:500;text-decoration:none!important;color:inherit}
+.strgoal ol.wsl{list-style:none;padding-left:0;counter-reset:w}
+.strgoal ol.wsl[start="0"]{counter-reset:w -1}
+.strgoal ol.wsl>li{display:flex;gap:7px;align-items:flex-start;counter-increment:w}
+.strgoal ol.wsl>li>.stx::before{content:counter(w) ". ";color:var(--muted)}
+.strgoal span.stx{display:inline;text-transform:none;letter-spacing:0;margin:0;font-size:inherit;color:inherit}
+.stp{position:relative;flex:none;margin-top:1px;cursor:pointer;display:inline-grid}
+.stp input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer;width:15px;height:15px}
+.stp span{width:15px;height:15px;border-radius:4px;border:1.5px solid #b5b9bf;background:var(--sheet);display:grid;place-items:center}
+.stp input:checked+span{background:var(--green);border-color:var(--green)}
+.stp input:checked+span::after{content:"";width:4px;height:7px;border:solid #fff;border-width:0 1.8px 1.8px 0;transform:translateY(-1px) rotate(45deg)}
+.stp input:focus-visible+span{outline:2px solid var(--blue);outline-offset:2px}
+.strgoal ol.wsl>li.stdone{color:var(--muted);text-decoration:line-through}
+.strgoal span.stp,.strgoal .stp span{text-transform:none;letter-spacing:0;margin:0;font-size:inherit;color:inherit}
+.strgoal .stp span{display:grid;place-items:center;margin:0}
+.strgoal span.stp{display:inline-grid;margin:1px 0 0}
+.strgoal span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);margin-bottom:1px}
+.strlist>li .dlrow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dl{font:inherit;font-size:11.5px;border:1px dashed #c3c6cb;background:var(--sheet);border-radius:5px;padding:2px 8px;cursor:pointer;color:var(--muted)}
+.dl.set{border-style:solid;border-color:var(--grey);color:#3b4048}
+.dl.late{border-color:#f3b4b4;background:#fde8e8;color:#9b1c1c}
+.dl:hover{border-color:#9aa0a7}
+.dl:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.dlin{display:inline-flex;gap:4px;align-items:center}
+.dlin input{font:inherit;font-size:11.5px;border:1px solid var(--blue);border-radius:5px;padding:1px 6px;background:var(--sheet);color:var(--ink)}
+.strlist>li{position:relative;padding-right:40px!important}
+.stb{width:18px;height:18px;border-radius:50%;border:1.5px solid #b5b9bf;background:var(--sheet);padding:0;cursor:pointer;flex:none;position:relative;display:inline-block;vertical-align:middle}
+button.stb:hover{border-color:#6b7078}
+button.stb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.stb.doing{border-color:#4a7fe0;background:conic-gradient(#4a7fe0 0 50%,#fff 0 100%)}
+.stb.done{background:var(--green);border-color:var(--green)}
+.stb.done::after{content:"";position:absolute;left:5px;top:2px;width:4px;height:8px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+.strlist>li.doing{background:#eaf1fc}
+.strlist>li>.stb{position:absolute;top:8px;right:10px;width:22px;height:22px}
+.strlist>li>.stb.done::after{left:7px;top:3px;width:5px;height:10px}
+.stlegend{display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font-size:12px;color:var(--muted)}
+.stlegend span{display:inline-flex;align-items:center;gap:6px}
+.stlegend em{font-style:normal;margin-left:6px}
+.strlist>li.done{background:#cfeccf}
+.strlist>li.done::before{background:#cfeccf;border-color:#8fcf92}
+.strlist>li.done b{text-decoration:line-through;color:var(--muted)}
+.strlist>li.done .strgoal{opacity:.7}
+.bmhead{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.bmhead h2{margin:0}
+.bmseg{display:inline-flex;gap:2px;background:#e4e6e9;border-radius:7px;padding:2px;margin:0}
+.bmseg button{font:inherit;font-size:11.5px;border:0;background:none;border-radius:5px;padding:3px 9px;cursor:pointer;color:#4b5058;white-space:nowrap}
+.bmseg button small{color:var(--muted);margin-left:3px}
+.bmseg button[aria-selected="true"]{background:var(--sheet);color:var(--ink);font-weight:600;box-shadow:0 1px 2px rgba(0,0,0,.08)}
+.bmseg button:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.bmempty{font-size:12.5px;color:var(--muted);border:1px dashed #d5d7db;border-radius:6px;padding:14px;text-align:center}
+.strcard .strnone{color:var(--muted);font-size:12.5px;border:1px dashed #d5d7db;border-radius:6px;padding:14px;text-align:center;margin-top:6px}
+.b2bpage{padding:0 16px 32px;display:flex;flex-direction:column;gap:12px}
+.b2bstats{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:8px 0 4px}
+.b2bstats div{background:var(--bg,#f4f5f7);border-radius:6px;padding:9px 11px}
+.b2bstats b{display:block;font-size:20px;font-weight:600;line-height:1.1}
+.b2bstats span{display:block;font-size:11px;color:var(--muted);margin-top:3px;line-height:1.3}
+.b2bpage ul{margin:0;padding-left:17px;display:flex;flex-direction:column;gap:3px;font-size:13px;line-height:1.45;color:#3b4048}
+.b2bpage .src{font-size:11px;color:var(--muted);margin-top:8px}
+.vacpage{padding:0 16px 32px}
+.vaccard{background:var(--sheet);border-radius:8px;padding:16px 18px;box-shadow:0 1px 3px rgba(0,0,0,.06);overflow-x:auto}
+.vaccard h2{font-size:15px;margin:0 0 4px}
+.vac-hint{margin:0 0 14px;font-size:12px;color:var(--muted)}
+.vgrid{display:grid;grid-template-columns:minmax(200px,260px) 1fr;min-width:760px}
+.vgrid>*{border-top:1px solid var(--rule);padding:10px 0}
+.vgrid .vh{border-top:0;padding-top:0;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.vwho b{display:block;font-size:13px;font-weight:600}
+.vwho small{font-size:11px;color:var(--muted)}
+.vchips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.vchip{display:inline-flex;align-items:center;gap:4px;font-size:11.5px;background:#eaf3ee;border:1px solid #bfe0cc;color:#1d5a37;border-radius:5px;padding:1px 4px 1px 7px}
+.vchip button{border:0;background:none;color:#5f8a70;cursor:pointer;font-size:14px;line-height:1;padding:0 2px}
+.vchip button:hover{color:var(--red)}
+.vadd{font:inherit;font-size:11.5px;border:1px dashed #c3c6cb;background:var(--sheet);border-radius:5px;padding:1px 8px;cursor:pointer;color:var(--muted)}
+.vform{display:flex;flex-wrap:wrap;gap:4px;align-items:center;margin-top:6px;font-size:11.5px}
+.vform input{font:inherit;font-size:11.5px;border:1px solid var(--grey);border-radius:5px;padding:1px 4px}
+.vform button{font:inherit;font-size:11.5px;border:1px solid var(--grey);background:var(--sheet);border-radius:5px;padding:1px 8px;cursor:pointer}
+.vform button.ok{background:var(--blue);border-color:var(--blue);color:#fff}
+.vline{position:relative;height:28px;align-self:center;margin-left:16px}
+.vline .vm{position:absolute;top:0;bottom:0;border-left:1px solid var(--rule)}
+.vline .vm span{position:absolute;top:-2px;left:6px;font-size:10px;color:var(--muted);white-space:nowrap}
+.vh.vline{height:auto;align-self:end}
+.vline .vb{position:absolute;top:8px;height:14px;border-radius:4px;background:#5cc45f}
+.vchip.off{background:#fff4e0;border-color:#f3d6a2;color:#7a4b00}
+.vline .vb.off{background:#f2b04a}
+.vline .vt{position:absolute;top:0;bottom:0;border-left:2px solid var(--red)}
+.subtabs{display:flex;gap:4px;padding:0}
+.subtabs button{font:inherit;font-size:12.5px;border:0;background:none;padding:6px 2px;margin-right:14px;cursor:pointer;color:var(--muted);border-bottom:2px solid transparent}
+.subtabs button[aria-selected="true"]{color:var(--ink);font-weight:600;border-bottom-color:var(--ink)}
+.subtabs button:focus-visible{outline:2px solid var(--blue);outline-offset:2px;border-radius:3px}
+.tkbg{position:fixed;inset:0;z-index:45;background:rgba(20,22,26,.38);display:flex;align-items:center;justify-content:center;padding:16px}
+.tk{background:var(--sheet);border-radius:12px;width:min(660px,100%);max-height:calc(100vh - 32px);overflow:auto;box-shadow:0 20px 50px rgba(0,0,0,.28);border-top:6px solid var(--tc,var(--blue))}
+.tk header{display:flex;gap:12px;align-items:flex-start;padding:16px 20px 4px}
+.tk h2{margin:0;font-size:17px;font-weight:600;line-height:1.3;flex:1}
+.tk .x{border:0;background:none;font-size:24px;line-height:1;cursor:pointer;color:var(--muted);padding:0 2px}
+.tk .x:hover{color:var(--ink)}
+.tk .tkteam{padding:0 20px;font-size:12px;font-weight:600;color:var(--tc,var(--muted))}
+.tk .tkdesc{margin:12px 20px 0;padding:10px 12px;background:#f6f7f8;border-radius:8px;font-size:12.5px;line-height:1.45;color:#3b4048;white-space:pre-wrap}
+.tk .tkdesc.none{color:var(--muted);background:none;border:1px dashed #d5d7db}
+.tk .tkfacts{padding:2px 20px 0;font-size:12px;color:var(--muted)}
+.tk .tkbody{padding:12px 20px 0;font-size:13px;line-height:1.5;color:#2b3036}
+.tk .tkbody h4{font-size:13.5px;margin:14px 0 4px}
+.tk .tkbody p{margin:0 0 7px}
+.tk .tkbody a{color:#1f5fae}
+.tk .tkbody code{background:#f1f2f4;border-radius:4px;padding:0 4px;font-size:12px}
+.tk .tkl{margin:0 0 7px;padding-left:20px;display:flex;flex-direction:column;gap:3px}
+.tk .tkprops{margin:14px 20px 16px;border-top:1px solid var(--rule)}
+.tk .tkprops summary{cursor:pointer;padding:10px 0 4px;font-size:12px;color:var(--muted);user-select:none}
+.tk dl{display:grid;grid-template-columns:max-content 1fr;gap:8px 16px;margin:0;padding:8px 0 4px;font-size:13px}
+.tk dt{color:var(--muted)} .tk dd{margin:0}
+.updrep{background:var(--sheet);border-radius:8px;padding:12px 14px;box-shadow:0 1px 3px rgba(0,0,0,.06);font-size:12.5px;line-height:1.45;position:relative}
+.updrep h3{margin:0 0 6px;font-size:13px}
+.updrep h4{margin:10px 0 4px;font-size:11px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted);font-weight:600}
+.updrep ul{margin:0;padding-left:18px;display:flex;flex-direction:column;gap:2px}
+.updrep .hint{margin-top:10px;color:var(--muted);font-size:12px}
+.updfold summary{list-style:none;cursor:pointer;display:flex;align-items:baseline;gap:10px;user-select:none}
+.updfold summary::-webkit-details-marker{display:none}
+.updfold summary::before{content:"";flex:none;align-self:center;width:6px;height:6px;border:solid #6b7078;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg);transition:transform .15s}
+.updfold[open] summary::before{transform:rotate(45deg)}
+.updfold summary h3{margin:0}
+.updfold[open] summary{margin-bottom:6px}
+.updfold .sum-hint{margin-left:auto;font-size:12px;color:var(--muted);white-space:nowrap}
+.updfold[open] .sum-hint{display:none}
+.updfold summary:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.updrep .lockd li{color:#7a4b00}
+.toggle:disabled{opacity:.6;cursor:default}
+.headr{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.editbar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#eaf1fc;border:1px solid #c5d9f5;border-radius:8px;padding:8px 12px;font-size:12.5px;color:#1f3f73}
+.editbar span{flex:1;min-width:220px}
+.editbar button{font:inherit;font-size:12px;border:1px solid #9db8e8;background:var(--sheet);color:#1f3f73;border-radius:6px;padding:4px 10px;cursor:pointer}
+.editbar button#eb-done{background:var(--blue);border-color:var(--blue);color:#fff}
+body.editing .et,body.editing .card h3[contenteditable]{outline:1px dashed #9db8e8;outline-offset:2px;border-radius:3px;cursor:text;background:rgba(74,127,224,.06)}
+body.editing .et:focus,body.editing .card h3[contenteditable]:focus{outline:2px solid var(--blue);background:var(--sheet)}
+body.editing .et.edited{box-shadow:-3px 0 0 var(--blue)}
+body.editing .card{cursor:default}
+.tkdh{display:flex;align-items:center;justify-content:space-between;padding:12px 20px 0;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.tkdh button,.tkact button{font:inherit;font-size:11.5px;text-transform:none;letter-spacing:0;border:1px solid var(--grey);background:var(--sheet);border-radius:6px;padding:2px 9px;cursor:pointer;color:#3b4048}
+.tkdh+.tkbody,.tkdh+.tkdesc{padding-top:6px;margin-top:0}
+.tkta{display:block;width:calc(100% - 40px);margin:6px 20px 0;min-height:200px;font:inherit;font-size:13px;line-height:1.5;border:1px solid var(--blue);border-radius:8px;padding:10px 12px;color:var(--ink);background:var(--sheet);resize:vertical}
+.tkact{display:flex;gap:8px;padding:8px 20px 0}
+.tkact .ok{background:var(--blue);border-color:var(--blue);color:#fff}
+.teamrow{display:flex;flex-wrap:wrap;gap:12px}
+.teamrow .team{flex:1 1 auto}
+.team.cap{flex:0 1 auto}
+.team .lbl{font-size:12px;font-weight:600}
+.team .grp{display:flex;flex-direction:column;gap:2px}
+.team .role{font-size:10.5px;text-transform:uppercase;letter-spacing:.04em;color:var(--muted)}
+.team .names{font-size:12.5px}
+.team .c{font-size:10px;color:var(--muted);vertical-align:super;margin-left:1px}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px 20px;align-items:center}
+.view{display:flex;gap:6px}
+.toggle{font:inherit;font-size:12px;border:1px solid var(--grey);background:var(--sheet);border-radius:6px;padding:5px 11px;cursor:pointer;color:var(--ink)}
+.toggle[aria-pressed="true"]{background:#e7f0fc;color:#1f5fae;border-color:var(--blue)}
+.toggle:focus-visible,.card:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.scroll{overflow-x:auto;padding-inline:16px;padding-block:0 32px}
+.sheet{background:var(--sheet);min-width:1300px;padding:22px 22px 10px;box-shadow:0 1px 3px rgba(0,0,0,.06)}
+.cols{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px}
+.hd{border:2px solid;border-bottom-width:5px;border-radius:7px;padding:9px 12px;font-size:13.5px;background:var(--sheet);display:flex;justify-content:space-between;gap:8px}
+.hd.b{border-color:var(--tc,var(--blue));background:var(--tb,var(--sheet));font-weight:600} .hd.y{border-color:var(--tc,var(--yellow));font-size:12px;color:#444a52;min-height:42px;align-items:center}
+.hd .c{color:var(--muted);font-size:12px;white-space:nowrap;display:flex;flex-direction:column;align-items:flex-end;gap:1px}
+.hd .c b{font-weight:600;color:#4b5058;margin-right:2px}
+.hdrow{display:flex;flex-direction:column;gap:10px;padding-bottom:20px;border-bottom:1px solid var(--rule)}
+.row{padding-block:18px 22px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:14px}
+.rl{font:inherit;font-size:12.5px;color:#4b5058;background:none;border:0;padding:4px 0;cursor:pointer;display:inline-flex;align-items:center;gap:8px;text-align:left;align-self:flex-start}
+.rl:hover{color:var(--ink)}
+.rl:focus-visible{outline:2px solid var(--blue);outline-offset:3px;border-radius:4px}
+.chev{display:inline-block;width:16px;height:16px;border-radius:4px;background:#f1f2f4;position:relative;flex:none}
+.chev::before{content:"";position:absolute;left:5px;top:4px;border:solid #555;border-width:0 1.5px 1.5px 0;width:5px;height:5px;transform:rotate(-45deg);transition:transform .15s}
+.row.open .chev::before{transform:rotate(45deg);left:5px;top:3px}
+.row:not(.open){padding-block:12px}
+.sum{display:flex;flex-wrap:wrap;gap:5px;align-items:center;min-width:0}
+.pill{font-size:11px;border:1.5px solid;border-radius:5px;padding:1px 7px;background:var(--sheet);color:#4b5058;white-space:nowrap}
+.pill.prog{border-color:var(--yellow)} .pill.plan{border-color:var(--grey)} .pill.back{border-color:#c3c6cb;border-style:dashed} .pill.done{border-color:var(--green)}
+.none{font-size:11px;color:#b5b8bd}
+.rl .n{color:#a3a7ad;border-left:1px solid var(--grey);margin-left:8px;padding-left:8px}
+.cell{display:flex;flex-direction:column;gap:10px;min-width:0}
+.card{background:var(--tb,var(--sheet));border:2px solid var(--grey);border-bottom-width:5px;border-radius:7px;padding:10px 12px 11px;display:flex;flex-direction:column;gap:7px;cursor:pointer;position:relative;min-width:0}
+.card:hover{box-shadow:0 3px 10px rgba(0,0,0,.08)}
+.card{border-color:var(--tc,var(--grey))} .card.back{border-style:dashed;background:#f1f2f4;border-color:#c9ccd1} .card.back h3{color:#6b7078} .card.cont{opacity:.72}
+.card h3{margin:0;font-size:13px;font-weight:500;line-height:1.3;overflow-wrap:anywhere}
+.meta{font-size:11px;color:var(--muted);display:flex;gap:6px;flex-wrap:wrap}
+.meta{justify-content:space-between}
+.meta .sp{font:inherit;font-weight:600;color:#4b5058;white-space:nowrap;background:none;border:1px solid transparent;border-radius:4px;padding:0 4px;margin:-1px -4px -1px 0;cursor:pointer}
+.meta .sp:hover{border-color:var(--grey);background:rgba(255,255,255,.7)}
+.meta .sp:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.meta .sp.man{color:#1f5fae;background:#e7f0fc;border-color:#c5d9f5}
+.meta .dt{font:inherit;color:inherit;background:none;border:1px solid transparent;border-radius:4px;padding:0 4px;margin:-1px 0 -1px -4px;cursor:pointer;text-align:left}
+.meta .dt:hover{border-color:var(--grey);background:rgba(255,255,255,.7)}
+.meta .dt:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.meta .dt.man{color:#1f5fae;background:#e7f0fc;border-color:#c5d9f5}
+.meta .dt-in{display:flex;flex-direction:column;align-items:flex-start;gap:3px;color:var(--ink);width:100%}
+.meta .dt-in label{display:flex;align-items:center;gap:5px;font-size:10.5px;color:var(--muted)}
+.meta .dt-in label:first-child input{margin-left:3px}
+.meta .dt-in input{font:inherit;font-size:10.5px;width:98px;padding:1px 3px;border:1px solid var(--blue);border-radius:4px;background:var(--sheet);color:var(--ink)}
+.meta .dt-in .dr{font:inherit;border:1px solid var(--grey);background:var(--sheet);border-radius:4px;padding:0 5px;cursor:pointer;color:var(--muted)}
+.meta .dt-in .dr:hover{color:var(--ink)}
+.meta .sp-in{display:inline-flex;align-items:center;gap:3px;font-weight:600;color:#4b5058}
+.meta .sp-in input{font:inherit;font-weight:600;width:44px;padding:0 4px;border:1px solid var(--blue);border-radius:4px;text-align:right;background:var(--sheet);color:var(--ink)}
+.meta .hi{color:#c0392b;font-weight:600}
+.tags{display:flex;flex-wrap:wrap;gap:5px;align-items:center}
+.tag{font-size:11px;padding:2px 6px;border-radius:4px;border:1px solid rgba(0,0,0,.12);line-height:1.3}
+.who{font-size:11px;background:#f1f2f4;border-radius:4px;padding:2px 6px 2px 3px;display:inline-flex;gap:4px;align-items:center;white-space:nowrap}
+.av{width:15px;height:15px;border-radius:50%;display:inline-grid;place-items:center;font-size:8.5px;color:#fff;font-weight:700}
+.od{position:absolute;top:-6px;right:-6px;width:12px;height:12px;border-radius:50%;background:var(--red);border:2px solid var(--sheet)}
+.empty{height:6px}
+.cbtn{position:absolute;top:6px;right:6px;width:26px;height:24px;border-radius:6px;border:1px solid var(--grey);background:var(--sheet);cursor:pointer;display:grid;place-items:center;opacity:0;transition:opacity .12s;padding:0}
+.cbtn svg{width:14px;height:14px;fill:none;stroke:#555b63;stroke-width:1.7}
+.card:hover .cbtn,.card:focus-within .cbtn,.cbtn:focus-visible{opacity:1}
+@media (hover:none){.cbtn{opacity:1}}
+.card h3{padding-right:22px}
+.cbtn.has{opacity:1;width:auto;padding:0 6px;gap:3px;display:inline-flex;align-items:center;font-size:11px;color:#3b4048;background:#fff6cf;border-color:var(--yellow)}
+.ccount{font-size:11px;border:1.5px solid var(--yellow);background:#fff6cf;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.save{font:inherit;font-size:12px;border:1px solid var(--blue);background:var(--blue);color:#fff;border-radius:6px;padding:6px 14px;cursor:pointer;font-weight:500}
+.save.dirty{background:#d9480f}
+.pop{position:fixed;z-index:25;width:340px;max-width:calc(100vw - 24px);max-height:min(520px,80vh);background:var(--sheet);border:1px solid var(--grey);border-radius:10px;box-shadow:0 14px 40px rgba(0,0,0,.2);display:flex;flex-direction:column}
+.pop header{padding:12px 14px 8px;border-bottom:1px solid var(--rule);display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.pop header b{font-size:13px;font-weight:600}
+.pop .x{border:0;background:none;font-size:18px;line-height:1;cursor:pointer;color:var(--muted);padding:0 2px}
+.thread{overflow:auto;padding:8px 14px;display:flex;flex-direction:column;gap:10px;flex:1}
+.cm{display:flex;flex-direction:column;gap:2px}
+.cm .h{font-size:11px;color:var(--muted);display:flex;gap:6px;align-items:center}
+.cm .h b{color:var(--ink);font-weight:600}
+.cm .h button{margin-left:auto;border:0;background:none;color:#b5b8bd;cursor:pointer;font-size:11px}
+.cm .h button:hover{color:var(--red)}
+.cm p{margin:0;font-size:12.5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.thread .none2{color:var(--muted);font-size:12px}
+.pop form{border-top:1px solid var(--rule);padding:10px 14px 12px;display:flex;flex-direction:column;gap:8px}
+.pop textarea{font:inherit;font-size:12.5px;border:1px solid var(--grey);border-radius:6px;padding:7px 8px;resize:vertical;min-height:62px;color:var(--ink);background:var(--sheet)}
+.pop .row2{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:11px;color:var(--muted)}
+.slot{display:inline-block;width:64px;height:17px;border-radius:4px;background:#f1f2f4}
+.tip{position:fixed;z-index:20;max-width:330px;background:var(--sheet);border:1px solid var(--grey);border-radius:9px;padding:12px 14px;box-shadow:0 10px 30px rgba(0,0,0,.16);font-size:12.5px;display:flex;flex-direction:column;gap:6px;pointer-events:none}
+.tip h4{margin:0;font-size:13.5px}
+.tip dl{display:grid;grid-template-columns:auto 1fr;gap:3px 10px;margin:0}
+.tip dt{color:var(--muted)} .tip dd{margin:0}
+.note{color:#b4531a;font-size:12px}
+.asg{align-self:flex-start;display:inline-flex;align-items:center;gap:5px;font-size:11px;border-radius:5px;padding:2px 4px 2px 6px;background:rgba(255,255,255,.7);border:1px dashed #c3c6cb;max-width:100%}
+.asg.set{border-style:solid;border-color:transparent;background:var(--sheet)}
+.asg select{font:inherit;font-size:11px;border:0;background:none;color:var(--muted);padding:0;cursor:pointer;max-width:100%;text-overflow:ellipsis}
+.asg.set select{color:var(--ink)}
+.asg:focus-within{outline:2px solid var(--blue);outline-offset:1px}
+.asg select:focus{outline:none}
+.foot{padding-inline:24px;padding-block:0 28px;color:var(--muted);font-size:12px;max-width:100ch}
+</style>
+<style id="education-theme">
+/* Education brand: Presentation constructor/src/app/globals.css and EduSlides.module.css.
+   Slide typography is adapted to the density of this planning interface. */
+@font-face{font-family:"Suisse Intl";src:url("assets/fonts/SuisseIntl-Book.woff2") format("woff2");font-weight:400 450;font-style:normal;font-display:swap}
+@font-face{font-family:"Suisse Intl";src:url("assets/fonts/SuisseIntl-Medium.woff2") format("woff2");font-weight:500 900;font-style:normal;font-display:swap}
+:root{
+ --edu-bg-light:#f7f7f7;--edu-card:#fff;--edu-card-blue:#e1f0fe;--edu-brand:#42b2fc;--edu-dark:#1a2833;
+ --edu-tint-blue:#c3e1fe;--edu-brush-on-blue:#61bcff;--edu-brush-on-dark:#243847;
+ --edu-footer:#bfcbd6;--edu-text-muted:#9badbf;--edu-text-note:#8497a6;--edu-outline:#d9d9d9;
+ --edu-scheme-blue-light:#c6e8fe;--edu-scheme-pink:#ee8aba;--edu-scheme-pink-light:#f8d0e3;
+ --edu-scheme-green:#5fc62f;--edu-scheme-green-light:#efffcc;--edu-scheme-purple:#a88aee;--edu-scheme-purple-light:#e0d0f8;
+ --edu-scheme-orange:#ffc88a;--edu-scheme-orange-light:#ffe8cc;
+ --canvas:var(--edu-bg-light);--sheet:var(--edu-card);--ink:var(--edu-dark);
+ --muted:color-mix(in srgb,var(--edu-dark) 72%,var(--edu-card));--rule:var(--edu-outline);
+ --blue:var(--edu-brand);--yellow:var(--edu-scheme-orange);--green:var(--edu-scheme-green);--grey:var(--edu-footer);
+ --body:"Suisse Intl","Helvetica Neue",Arial,sans-serif;
+}
+body{margin:0;font-size:14px;font-weight:450;line-height:1.45;-webkit-font-smoothing:antialiased}
+button,input,textarea,select{font-family:var(--body)}
+b,strong,h1,h2,h3,h4{font-weight:500}
+a{color:var(--edu-brush-on-dark);text-underline-offset:3px;text-decoration-thickness:1px}
+a:hover{color:var(--ink)}
+:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.top{padding:24px 24px 20px;gap:20px}
+.head{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;background:var(--edu-dark);border-radius:24px;padding:28px 30px;color:var(--sheet);align-items:start}
+.brand-lockup{display:flex;align-items:center;gap:16px;margin-bottom:23px}
+.brand-logo{display:block;width:104px;height:25px;color:var(--edu-brand);flex:none}
+.brand-label{font-size:12px;color:var(--edu-footer);border-left:1px solid var(--edu-text-note);padding-left:16px;line-height:1.25}
+.title{font-size:32px;line-height:1.07;font-weight:500;letter-spacing:-.03em;max-width:760px;text-wrap:balance}
+.headr{display:contents}
+.headr>.toggle{grid-column:2;grid-row:1;background:var(--edu-brush-on-dark);border-color:var(--edu-text-note);color:var(--sheet);padding:9px 14px;align-self:start}
+.headr>.toggle:hover,.headr>.toggle[aria-pressed=true]{background:var(--edu-brand);border-color:var(--edu-brand);color:var(--ink)}
+.headr>.tabs{grid-column:1/-1;justify-self:start;align-self:end}
+.tabs{padding:4px;gap:4px;border-radius:14px;background:var(--edu-brush-on-dark);max-width:100%;flex-wrap:wrap}
+.tabs button{font-size:14px;color:var(--edu-card-blue);padding:10px 18px;border-radius:10px;font-weight:450}
+.tabs button:hover{background:color-mix(in srgb,var(--edu-card) 8%,transparent)}
+.tabs button[aria-selected=true]{background:var(--edu-brand);color:var(--ink);font-weight:500;box-shadow:none}
+.subtabs{gap:8px;flex-wrap:wrap}
+.subtabs button{border:0;border-radius:10px;padding:9px 16px;margin:0;font-size:14px;color:var(--muted)}
+.subtabs button:hover{background:var(--edu-card-blue)}
+.subtabs button[aria-selected=true]{background:var(--edu-dark);color:var(--sheet);font-weight:500}
+.btn,.toggle,.save{border-radius:10px;padding:8px 13px;font-size:13px;font-weight:450}
+.btn:hover,.toggle:hover{border-color:var(--edu-brand);background:var(--edu-card-blue)}
+.toggle[aria-pressed=true]{background:var(--edu-card-blue);border-color:var(--edu-brand);color:var(--ink)}
+.save,.vform button.ok,.tkact .ok,.editbar button#eb-done{background:var(--edu-brand);border-color:var(--edu-brand);color:var(--ink)}
+.team,.load,.spcard,.flcard,.strcard,.vaccard,.updrep,.sheet{border-radius:20px;box-shadow:none;border:0;background:var(--sheet)}
+.team{padding:16px 20px}
+.load,.spcard,.flcard,.vaccard{padding:22px 24px}
+.strcard{padding:24px}
+.strgrid,.sp-top{gap:20px}
+.strpage,.flowpage,.b2bpage{padding:0 24px 40px;gap:20px}
+.vacpage,.sppage{padding:0 24px 40px}
+.strcard h2,.vaccard h2{font-size:22px;line-height:1.1;letter-spacing:-.02em;margin-bottom:16px}
+.flcard h2,.spcard h2{font-size:18px;line-height:1.2;letter-spacing:-.02em}
+.strcard h3{margin:16px 0 10px;color:var(--muted);font-size:11px;font-weight:450;letter-spacing:.06em}
+.strcard p,.strgoal,.b2bpage ul,.spcard ul{color:var(--ink);font-size:14px;line-height:1.5}
+.strlist{gap:12px}
+.strlist>li{padding:16px 42px 16px 16px;background:var(--edu-bg-light);border-radius:14px;gap:12px;font-size:14px;line-height:1.45;align-items:flex-start}
+.strlist>li::before{width:24px;height:24px;background:var(--edu-card-blue);border:0;color:var(--ink);font-size:12px;margin-top:1px}
+.strlist>li>div{flex:1;min-width:0;gap:9px}
+.strlist>li b{font-weight:500}
+.strlist>li>.stb{top:17px;right:13px}
+.strgoal span{font-size:11px;color:var(--muted);letter-spacing:.05em;margin-bottom:4px}
+.strgoal ul{gap:5px;padding-left:18px}
+.strgoal ol.wsl{gap:7px}
+.strgoal ol.wsl>li>.stx::before{color:var(--muted)}
+.strlist>li.doing{background:var(--edu-card-blue)}
+.strlist>li.done,.strlist>li.done::before{background:var(--edu-scheme-green-light)}
+.stb{border-color:var(--edu-text-note)}
+.stb.doing{border-color:var(--edu-brand);background:conic-gradient(var(--edu-brand) 0 50%,var(--sheet) 0 100%)}
+.stb.done,.stp input:checked+span{background:var(--edu-dark);border-color:var(--edu-dark)}
+.stp span{border-color:var(--edu-text-note)}
+.dl{border-color:var(--edu-footer);border-radius:8px;padding:4px 9px;background:var(--sheet);color:var(--muted)}
+.dl.set{background:var(--edu-card-blue);border-color:transparent;color:var(--ink)}
+.dl.late{background:var(--edu-scheme-pink-light);color:var(--ink);border-color:var(--edu-scheme-pink)}
+.bmseg{background:var(--edu-bg-light);border-radius:10px;padding:4px;gap:4px;flex-wrap:wrap}
+.bmseg button{border-radius:7px;font-size:12px;padding:6px 10px;color:var(--muted)}
+.bmseg button[aria-selected=true]{background:var(--edu-card-blue);color:var(--ink);box-shadow:none;font-weight:500}
+.bmhead{gap:12px;margin-bottom:16px}
+.bmhead h2{margin-bottom:0}
+.bmempty,.strcard .strnone{border-radius:12px;border-color:var(--edu-footer);padding:20px}
+.ltiles,.lpeople{gap:14px}
+.ltile,.lperson{border-radius:14px;border:0;background:var(--edu-bg-light);padding:16px}
+.ltile:first-child{background:var(--edu-card-blue)}
+.lt-big{font-size:36px;font-weight:500;letter-spacing:-.04em;margin:4px 0}
+.lt-h{color:var(--muted)}
+.lt-bar,.lp-bar{background:var(--edu-outline)}
+.lt-bar i,.lt-k i,.lp-bar i{background:var(--edu-brand)}
+.lt-bar i.u,.lt-k i.u,.lp-bar i.u{background:var(--edu-text-note)}
+.lperson.free{background:var(--edu-card-blue)}
+.lperson.has-over{box-shadow:inset 0 0 0 2px var(--red)}
+.lp-h b{font-size:15px;font-weight:500}
+.lp-t span{background:var(--sheet);color:var(--ink);border-radius:6px}
+.b2bstats{gap:12px}
+.b2bstats div{background:var(--edu-card-blue);border-radius:14px;padding:16px}
+.b2bstats b{font-size:28px;font-weight:500;letter-spacing:-.03em}
+.vgrid>*{padding-block:16px}
+.vwho b{font-size:15px;font-weight:500}
+.vchip{background:var(--edu-scheme-green-light);border-color:var(--edu-scheme-green);color:var(--ink);padding:4px 6px 4px 10px;border-radius:8px}
+.vchip.off{background:var(--edu-scheme-orange-light);border-color:var(--edu-scheme-orange);color:var(--ink)}
+.vline .vb{background:var(--edu-scheme-green);border-radius:6px}
+.vline .vb.off{background:var(--edu-scheme-orange)}
+.vadd,.vform input,.vform button{border-radius:8px;padding:4px 9px}
+.fnode{border-radius:12px;background:var(--edu-bg-light);border-color:var(--edu-outline);color:var(--ink);padding:10px;min-height:50px}
+.fnode.d,.fl-legend i.d{background:var(--edu-card-blue);border-color:var(--edu-tint-blue);color:var(--ink)}
+.fnode.start,.fnode.end{background:var(--edu-brand);border-color:var(--edu-brand);color:var(--ink);font-weight:500}
+.fl-legend i.o{background:var(--edu-bg-light);border-color:var(--edu-outline)}
+.spb,.fl-legend .spb{border-color:var(--edu-tint-blue);color:var(--ink);background:var(--sheet);font-weight:500;border-radius:5px}
+.fnote span{background:var(--edu-scheme-orange-light);border-color:var(--edu-scheme-orange);border-radius:10px;color:var(--ink)}
+.fnote span.q{background:var(--edu-scheme-pink-light);border-color:var(--edu-scheme-pink);color:var(--ink)}
+.toolbar{gap:12px;align-items:center}
+#sync-info{margin-left:auto}
+.updrep{padding:18px 22px;background:var(--edu-card-blue);color:var(--ink);font-size:13px}
+.updrep strong{font-weight:500}
+.scroll{padding:0 24px 40px}
+.sheet{padding:24px}
+.hd{border:0;border-radius:12px;padding:14px 16px;font-size:14px;align-items:center}
+.hd.b{border:0;background:var(--tb,var(--edu-card-blue));font-weight:500}
+.hd .c{color:var(--ink);font-size:11px;white-space:normal;max-width:100px;text-align:right}
+.cols{gap:16px}
+.hdrow{padding-bottom:20px}
+.row{gap:16px;padding-block:20px}
+.rl{font-size:14px;color:var(--ink);font-weight:500}
+.chev{background:var(--edu-card-blue);border-radius:50%;width:22px;height:22px}
+.chev::before,.row.open .chev::before{left:8px;top:7px;border-color:var(--ink)}
+.row.open .chev::before{top:6px}
+.pill{border:0;border-radius:7px;padding:4px 8px;font-size:11px;color:var(--ink)}
+.pill.prog{background:var(--edu-scheme-orange-light)}
+.pill.plan{background:var(--edu-card-blue)}
+.pill.back{background:var(--edu-bg-light);border:1px dashed var(--edu-footer)}
+.pill.done{background:var(--edu-scheme-green-light)}
+.card{background:var(--sheet);border:1px solid var(--rule);border-top:4px solid var(--tc,var(--edu-brand));border-bottom-width:1px;border-radius:13px;padding:14px;gap:10px;transition:border-color .15s,background .15s}
+.card:hover{background:var(--tb,var(--edu-card-blue));border-color:var(--tc,var(--edu-brand));box-shadow:none}
+.card.back{background:var(--edu-bg-light);border-color:var(--edu-footer);border-top-color:var(--tc,var(--edu-brand))}
+.card.back h3{color:var(--muted)}
+.card.cont{opacity:.8}
+.card h3{font-size:14px;line-height:1.35;font-weight:500}
+.meta .sp,.meta .sp-in{color:var(--ink)}
+.meta .sp.man,.meta .dt.man{color:var(--ink);background:var(--edu-card-blue);border-color:var(--edu-tint-blue)}
+.asg{background:var(--edu-bg-light);border-color:var(--edu-footer);border-radius:7px;padding:4px 7px}
+.asg.set{background:var(--edu-card-blue)}
+.asg select{font-size:11px}
+.cbtn{border-radius:7px;border-color:var(--edu-outline)}
+.cbtn.has,.ccount{background:var(--edu-scheme-orange-light);border-color:var(--edu-scheme-orange);color:var(--ink)}
+.tk,.pop,.tip{border-radius:20px;box-shadow:0 16px 60px #1a283326}
+.tkbg{background:#1a283366}
+.tk{border-top-width:5px}
+.tk h2{font-size:22px;font-weight:500;letter-spacing:-.02em}
+.tk header{padding:24px 24px 8px}
+.tk .tkteam,.tk .tkfacts,.tk .tkbody,.tkdh{padding-inline:24px}
+.tk .tkteam{color:var(--ink);font-weight:500}
+.tk .tkbody{font-size:14px;line-height:1.55;color:var(--ink)}
+.tk .tkbody h4{font-size:16px;font-weight:500}
+.tk .tkbody a{color:var(--edu-brush-on-dark)}
+.tk .tkdesc{background:var(--edu-bg-light);color:var(--ink);border-radius:12px}
+.tkdh button,.tkact button{border-radius:8px;padding:5px 10px}
+.editbar{border-color:var(--edu-tint-blue);border-radius:14px;background:var(--edu-card-blue);color:var(--ink);padding:14px 18px}
+.editbar button{border-color:var(--edu-brand);color:var(--ink);border-radius:8px}
+body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-card-blue);outline-color:var(--edu-brand)}
+.foot{padding:0 32px 32px;color:var(--muted)}
+@media(max-width:760px){
+ .top{padding:16px;gap:16px}.head{padding:22px;gap:20px;border-radius:20px}
+ .title{font-size:26px}.brand-lockup{margin-bottom:18px}.brand-logo{width:92px;height:23px}
+ .headr>.toggle{font-size:0;padding:7px 10px}.headr>.toggle::first-letter{font-size:16px}
+ .tabs button{font-size:12px;padding:8px 10px}.tabs{gap:2px}
+ .strpage,.flowpage,.b2bpage,.sppage,.vacpage{padding-inline:16px}
+ .strgrid{grid-template-columns:1fr}.strcard,.vaccard,.flcard,.spcard{padding:20px}
+ .strcard h2,.vaccard h2{font-size:20px}.scroll{padding-inline:16px}
+ #sync-info{flex-basis:100%;margin-left:0}.ltiles{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+
+
+/* Compact strategy layout: retain DOM order and size each grid item to its content. */
+.strgrid{grid-auto-rows:1px;row-gap:0;column-gap:20px;align-items:start}
+.strgrid>.strcard{min-width:0;align-self:start}
+
+/* Balanced compact brand lockup. */
+.brand-lockup{gap:14px}
+.brand-logo{width:72px;height:18px}
+.brand-label{font-size:14px;line-height:20px;padding-left:14px;color:var(--edu-card-blue)}
+@media(max-width:760px){.brand-logo{width:64px;height:16px}.brand-label{font-size:13px;line-height:18px}}
+
+/* Snapshot timestamp in the header corner; only the remaining planning months. */
+.head>#sync-info{grid-column:2;grid-row:1;align-self:start;justify-self:end;max-width:230px;text-align:right;margin:0;font-size:11px;line-height:1.5;color:var(--edu-footer)}
+.ltiles{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:760px){.head{grid-template-columns:1fr}.head>#sync-info{grid-column:1;grid-row:auto;justify-self:end;max-width:100%}.ltiles{grid-template-columns:1fr}}
+
+/* Three-month workload and update metadata next to its source. */
+.ltiles{grid-template-columns:repeat(3,minmax(0,1fr))}
+.notion-plan-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.notion-plan-head>#sync-info{margin:0;color:var(--muted);font-size:11px;white-space:nowrap}
+.lt-pending{display:inline-block;margin:0 0 8px;padding:3px 7px;border-radius:6px;background:var(--edu-scheme-orange-light);color:var(--ink);font-size:11px}
+@media(max-width:760px){.ltiles{grid-template-columns:1fr}}
+
+/* Slightly denser strategy view; all task details remain visible. */
+.strpage{gap:14px}
+.strgrid{column-gap:16px}
+.strgrid>.strcard{padding:18px;border-radius:16px}
+.strcard h2{font-size:19px;line-height:1.15;margin-bottom:10px}
+.strcard h3{margin:10px 0 7px;font-size:10px}
+.strlist{gap:8px}
+.strlist>li{padding:11px 36px 11px 12px!important;border-radius:11px;gap:9px;font-size:13px;line-height:1.4}
+.strlist>li::before{width:20px;height:20px;font-size:11px;margin-top:0}
+.strlist>li>div{gap:6px}
+.strcard p,.strcard .strgoal{font-size:13px;line-height:1.4}
+.strgoal span{font-size:10px;margin-bottom:2px}
+.strgoal ul{gap:3px;padding-left:16px}
+.strgoal ol.wsl{gap:4px}
+.strlist>li .dlrow{gap:6px}
+.strlist>li>.stb{width:20px;height:20px;top:11px;right:10px}
+.strlist>li>.stb.done::after{left:6px;top:3px;width:4px;height:8px}
+.strpage .dl{font-size:11px;padding:2px 7px;border-radius:6px}
+.strpage .bmseg button{font-size:11px;padding:4px 8px}
+.strpage .bmhead{gap:8px;margin-bottom:10px}
+.strpage .strnone,.strpage .bmempty{padding:14px}
+.stlegend{font-size:11px;gap:5px 13px}
+.top:has([data-view="strategy"][aria-selected="true"]){gap:14px;padding-bottom:16px}
+.top:has([data-view="strategy"][aria-selected="true"]) .head{padding:22px 26px;gap:18px}
+.top:has([data-view="strategy"][aria-selected="true"]) .brand-lockup{margin-bottom:16px}
+.top:has([data-view="strategy"][aria-selected="true"]) .title{font-size:28px}
+.top:has([data-view="strategy"][aria-selected="true"]) .tabs button{padding:8px 16px;font-size:13px}
+@media(max-width:760px){.strgrid>.strcard{padding:16px}.top:has([data-view="strategy"][aria-selected="true"]) .title{font-size:24px}.top:has([data-view="strategy"][aria-selected="true"]) .head{padding:20px}.top:has([data-view="strategy"][aria-selected="true"]) .tabs button{padding:8px 10px;font-size:12px}}
+
+/* Comfortable spacing within the compact strategy layout. */
+.strgrid>.strcard{padding:20px}
+.strcard h2{margin-bottom:13px}
+.strcard h3{margin:13px 0 9px}
+.strlist{gap:11px}
+.strlist>li{padding:14px 38px 14px 14px!important;gap:11px;line-height:1.5}
+.strlist>li>div{gap:9px}
+.strcard p,.strcard .strgoal{line-height:1.5}
+.strgoal span{margin-bottom:4px}
+.strgoal ul{gap:5px}
+.strgoal ol.wsl{gap:7px}
+.strlist>li .dlrow{gap:8px}
+.strlist>li>.stb{top:14px;right:11px}
+.strpage .bmhead{margin-bottom:13px}
+@media(max-width:760px){.strgrid>.strcard{padding:18px}}
+</style>
+<header class="top">
+  <div class="head">
+    <div>
+      <div class="brand-lockup"><svg class="brand-logo" viewBox="0 0 200 48" fill="none" role="img" aria-label="Ясно" xmlns="http://www.w3.org/2000/svg"><path d="M85.1183 19.3083C84.7495 16.3609 83.4741 14.1053 81.2922 12.5414C79.141 10.9474 76.5134 10.1504 73.4096 10.1504C69.814 10.1504 66.8484 11.4286 64.5128 13.985C62.1772 16.5414 61.0094 19.8797 61.0094 24C61.0094 28.1203 62.1772 31.4586 64.5128 34.015C66.8484 36.5714 69.814 37.8496 73.4096 37.8496C76.5134 37.8496 79.1717 36.9774 81.3844 35.2331C83.6278 33.4586 84.9646 30.9474 85.3948 27.6992H97.1035C96.8269 33.7444 94.4606 38.6466 90.0046 42.406C85.5792 46.1353 80.0476 48 73.4096 48C66.5564 48 60.8865 45.7594 56.3997 41.2782C51.9436 36.7669 49.7156 31.0075 49.7156 24C49.7156 16.9925 51.9436 11.2481 56.3997 6.76692C60.8865 2.25564 66.5564 0 73.4096 0C79.8017 0 85.1797 1.78947 89.5436 5.36842C93.9382 8.91729 96.4274 13.5639 97.0113 19.3083H85.1183Z" fill="currentColor" /><path d="M134.853 47.0977V29.0075H115.031V47.0977H103.691V0.902256H115.031V18.812H134.853V0.902256H146.193V47.0977H134.853Z" fill="currentColor" /><path d="M193.178 41.2782C188.629 45.7594 182.883 48 175.937 48C168.992 48 163.245 45.7594 158.697 41.2782C154.149 36.7669 151.874 31.0075 151.874 24C151.874 16.9925 154.149 11.2481 158.697 6.76692C163.245 2.25564 168.992 0 175.937 0C182.883 0 188.629 2.25564 193.178 6.76692C197.726 11.2481 200 16.9925 200 24C200 31.0075 197.726 36.7669 193.178 41.2782ZM166.764 34.015C169.192 36.5714 172.249 37.8496 175.937 37.8496C179.625 37.8496 182.667 36.5714 185.064 34.015C187.462 31.4586 188.66 28.1203 188.66 24C188.66 19.8797 187.462 16.5414 185.064 13.985C182.667 11.4286 179.625 10.1504 175.937 10.1504C172.249 10.1504 169.192 11.4436 166.764 14.0301C164.367 16.5865 163.168 19.9098 163.168 24C163.168 28.0902 164.367 31.4286 166.764 34.015Z" fill="currentColor" /><path d="M44.0567 0.902256V47.0977H32.518V31.3326H26.547L13.4618 47.0977H0L13.7442 30.691C10.418 29.7133 7.71933 27.9107 5.64829 25.2832C3.64001 22.6557 2.63587 19.6004 2.63587 16.1174C2.63587 13.3066 3.32622 10.7402 4.70691 8.41819C6.15036 6.09619 8.09588 4.26304 10.5435 2.91872C12.9911 1.57441 15.6897 0.902256 18.6394 0.902256H44.0567ZM32.518 21.8919V10.5263H20.1456C18.1373 10.5263 16.5369 11.0457 15.3445 12.0845C14.2149 13.0622 13.65 14.437 13.65 16.2091C13.65 17.92 14.2149 19.2949 15.3445 20.3337C16.5369 21.3725 18.1373 21.8919 20.1456 21.8919H32.518Z" fill="currentColor" /></svg><span class="brand-label">Дизайн-команда</span></div>
+      <h1 class="title">Доска дизайна Q4 2026 – Q1 2027</h1>
+    </div>
+
+    <div class="headr">
+    <button type="button" class="toggle" id="t-edit" hidden aria-pressed="false" title="Править текст задач: названия на карточках, описания, пункты стратегии">✎ Править текст</button>
+    <nav class="tabs" role="tablist" aria-label="Разделы">
+      <button type="button" role="tab" data-view="board" data-group="board sp flow" aria-selected="true">Маркетинг</button>
+      <button type="button" role="tab" data-view="b2b" aria-selected="false">Education</button>
+      <button type="button" role="tab" data-view="strategy" aria-selected="false">Дизайн-стратегия</button>
+      <button type="button" role="tab" data-view="vac" aria-selected="false">Отпуска</button>
+    </nav>
+    </div>
+    <div class="actions" hidden>
+      <input type="text" id="me" placeholder="Имя для комментариев" maxlength="40" aria-label="Ваше имя для комментариев">
+      <label class="btn" for="imp">Добавить данные из файла</label>
+      <input type="file" id="imp" accept=".html,text/html" hidden>
+      <button class="save" id="save" type="button">Сохранить файл</button>
+    </div>
+  </div>
+  <div class="editbar" id="editbar" hidden><span>Режим правки: нажмите на текст задачи и печатайте. На доске можно править названия карточек, в окне задачи нажмите «Править» у описания. Правки хранятся в этом браузере.</span><button type="button" id="eb-reset">Сбросить правки текста</button><button type="button" id="eb-done">Готово</button></div>
+  <nav class="subtabs v-board v-sp v-flow" role="tablist" aria-label="Разделы доски задач">
+    <button type="button" role="tab" data-sub="board" aria-selected="true">Доска</button>
+    <button type="button" role="tab" data-sub="sp" aria-selected="false">Story points</button>
+    <button type="button" role="tab" data-sub="flow" aria-selected="false">Процессы</button>
+  </nav>
+  <div class="toolbar v-board">
+    <div class="view">
+      <button class="toggle" id="t-all" aria-pressed="false">Развернуть все</button>
+      <button class="toggle" id="t-free" aria-pressed="false" title="Показать только задачи без исполнителя, скрыть назначенные">Только не назначено</button>
+      <button class="toggle" id="t-cont" aria-pressed="true">Показывать продолжения задач</button>
+
+    </div>
+  </div>
+  <div class="updrep" id="updrep" hidden></div>
+  <section class="load v-board" id="load" aria-label="Загрузка по людям"></section>
+</header>
+<div class="scroll v-board"><div class="sheet" id="board"></div></div>
+<main class="sppage v-sp" hidden>
+<div class="sp-top">
+  <details class="spcard spfold" data-fold="cap">
+    <summary><h2>Story points на человека</h2><span class="sum-hint">40 в неделю · 136 в месяц</span></summary>
+    <table><tbody>
+      <tr><td>На каждого человека в неделю</td><td>40</td></tr>
+      <tr><td>Регулярные звонки в неделю</td><td>4</td></tr>
+      <tr><td>На маркетинг-задачи в неделю</td><td>36</td></tr>
+      <tr><td><b>В месяц</b></td><td><b>136</b></td></tr>
+    </tbody></table>
+  </details>
+  <details class="spcard spfold" data-fold="how">
+    <summary><h2>Как считается оценка на доске</h2><span class="sum-hint">допущения и правила</span></summary>
+    <ul>
+      <li>Каждая задача разложена на работы из таблиц выше, оценка — их сумма на всю задачу.</li>
+      <li>Из диапазонов взято: лендинг с новыми блоками — 12, иллюстрации — 6, письма — 1 / 2 / 3 / 4.</li>
+      <li>Баннер и поп-ап в таблицах не описаны — по 2 sp.</li>
+      <li>Правки после согласования с партнёром — 2 sp за раунд.</li>
+      <li>Копирайт, синки и вёрстка у подрядчика — не работа дизайнера, не считаются.</li>
+      <li>«?» у оценки — у задачи не было описания объёма, оценка по аналогии.</li>
+    </ul>
+  </details>
+</div>
+<div class="sp-cols">
+  <section class="spcard">
+    <h2>Лендинги</h2>
+    <table><thead><tr><th>Задача</th><th>sp</th></tr></thead><tbody>
+      <tr data-ex="land-template"><td>Лендинг по шаблону</td><td>6</td></tr>
+      <tr data-ex="land-new"><td>Лендинг с разработкой новых блоков, дизайном</td><td>8–20<small>в зависимости от объёма</small></td></tr>
+      <tr data-ex="land-edits"><td>Правки в лендинг дизайнером (больше одного блока)</td><td>4</td></tr>
+      <tr data-ex="land-block"><td>Правка в один блок дизайнером</td><td>2</td></tr>
+    </tbody></table>
+  </section>
+  <section class="spcard">
+    <h2>Креативы</h2>
+    <table><thead><tr><th>Задача</th><th>sp</th></tr></thead><tbody>
+      <tr data-ex="cr-brainstorm"><td>Брейншторм РК</td><td>2</td></tr>
+      <tr data-ex="cr-ideas-hard"><td>Разработка идей визуала сложная<small>от 2 направлений, новые заходы</small></td><td>8</td></tr>
+      <tr data-ex="cr-ideas-simple"><td>Разработка идей визуала простая<small>1 направление, на основе старых крео</small></td><td>4</td></tr>
+      <tr data-ex="cr-gen-test"><td>Генерация 3–5 картинок нейронками для тестовых заходов</td><td>6</td></tr>
+      <tr data-ex="cr-gen-rk"><td>Генерация 3–5 картинок нейронками и постобработка для РК<small>включая согласование: картинки в Slack, комментарии в треде</small></td><td>16</td></tr>
+      <tr data-ex="cr-illustr"><td>Отрисовка иллюстраций с подрядчиком<small>ТЗ и рефы → согласование и правки → финализация макетов</small></td><td>4–6<small>разбиваем на 2 недели</small></td></tr>
+      <tr data-ex="cr-video"><td>Создание анимированного ролика с подрядчиком</td><td>8</td></tr>
+      <tr data-ex="cr-runway"><td>Анимирование готовых креативов через нейросеть (Runway), 1–3 шт.</td><td>8</td></tr>
+      <tr data-ex="cr-resize"><td>Ресайзы для РСЯ на 1 креатив</td><td>2</td></tr>
+      <tr data-ex="cr-edit-before"><td>Правки в креативы до ресайзов на 1 заход (3 картинки)</td><td>2</td></tr>
+      <tr data-ex="cr-edit-after"><td>Правки в креативы после ресайзов на 1 заход (3 картинки)</td><td>4</td></tr>
+    </tbody></table>
+  </section>
+  <section class="spcard">
+    <h2>Презентации</h2>
+    <table><thead><tr><th>Задача</th><th>sp</th></tr></thead><tbody>
+      <tr data-ex="pr-15"><td>Презентация 5–15 слайдов</td><td>4</td></tr>
+      <tr data-ex="pr-25"><td>Презентация 15–25 слайдов</td><td>8</td></tr>
+      <tr data-ex="pr-50"><td>Презентация 25–50 слайдов</td><td>16</td></tr>
+      <tr data-ex="pr-edit-5"><td>Правки в презентацию 1–5 слайдов</td><td>2</td></tr>
+      <tr data-ex="pr-edit-10"><td>Правки в презентацию 5–10 слайдов</td><td>4</td></tr>
+    </tbody></table>
+  </section>
+  <section class="spcard">
+    <h2>Письма</h2>
+    <table><thead><tr><th>Вид письма</th><th>sp</th></tr></thead><tbody>
+      <tr data-ex="mail-trigger"><td>Автоматическое / триггерное</td><td>1</td></tr>
+      <tr data-ex="mail-promo-short"><td>Промо короткое</td><td>1–2</td></tr>
+      <tr data-ex="mail-promo-mid"><td>Промо среднее</td><td>2–3</td></tr>
+      <tr data-ex="mail-content"><td>Контентное длинное</td><td>3–5</td></tr>
+    </tbody></table>
+  </section>
+</div>
+</main>
+<main class="flowpage v-flow" hidden>
+  <div class="fl-legend"><span><i class="d"></i>работа дизайнера</span><span><i class="o"></i>другие участники: синки, копирайт, согласования, подрядчики</span><span><b class="spb">2 sp</b>оценка по таблице story points</span></div>
+  <div id="flows"></div>
+</main>
+<main class="strpage v-strategy" hidden>
+  <div class="stlegend"><span><i class="stb todo"></i>не начато</span><span><i class="stb doing"></i>в работе</span><span><i class="stb done"></i>сделано</span></div>
+  <div class="strgrid">
+    <section class="strcard" id="str-b2b"><h2>B2B</h2>
+      <h3>Задачи</h3>
+      <ol class="strlist">
+        <li data-task="b2b-deck-builder"><div><b>Внедрить конструктор презентаций</b>
+          <div class="strgoal"><span>Что делаем</span>Внедрить конструктор презентаций на Claude / Codex.</div>
+          <div class="strgoal"><span>План</span><ol class="wsl">
+            <li>Протестировать Figma Slides.</li>
+            <li>Собрать конструктор презентаций в нейросети.</li>
+            <li>Протестировать конструктор на нескольких презентациях и доработать.</li>
+            <li>Встроить конструктор в дизайн-процессы — со стороны Вадима.</li>
+            <li>Решить, нужен ли B2B-отделу свой аккаунт в нейросети (Claude или Codex).</li>
+            <li>Протестировать конструктор на одном сотруднике B2B, собрать правки и доработать.</li>
+            <li>Раскатить конструктор на весь B2B-отдел.</li></ol></div>
+        </div></li>
+        <li data-task="b2b-landing-builder"><div><b>Адаптировать конструктор лендингов под B2B</b>
+          <div class="strgoal"><span>Что делаем</span>Адаптировать конструктор лендингов под задачи B2B.</div>
+        </div></li>
+      </ol>
+    </section>
+    <section class="strcard" id="str-social"><h2>Соцсети</h2>
+      <h3>Задачи</h3>
+      <ol class="strlist">
+        <li data-task="social-components"><div><b>Внедрить компоненты</b>
+          <div class="strgoal"><span>Что делаем</span>Внедрить компоненты, доработать цветовые токены и разделить их для разных направлений.</div>
+          <div class="strgoal"><span>Цель</span>Ускорить процесс вёрстки и автоматизировать стили для разных каналов.</div>
+        </div></li>
+        <li data-task="social-guides"><div><b>Прописать гайды</b>
+          <div class="strgoal"><span>Что делаем</span>Создать брендбук по соцсетям и прописать гайды для каждой соцсети.</div>
+          <div class="strgoal"><span>Цель</span>Упростить работу и ускорить вёрстку, когда дизайнера нет на месте или нужно подключить дополнительные силы: другие дизайнеры смогут быстро подхватить задачи, включиться в процессы и закрыть задачи по соцсетям.</div>
+        </div></li>
+        <li data-task="social-notion" data-deadline="2026-12-16"><div><b>Обновить Notion</b>
+          <div class="strgoal"><span>Что делаем</span>Обновить и подчистить Notion, чтобы всё было актуально, и положить туда готовые гайды.</div>
+        </div></li>
+      </ol>
+    </section>
+    <section class="strcard" id="str-marketing"><h2>Маркетинг</h2>
+      <h3>Задачи</h3>
+      <ol class="strlist">
+        <li data-task="marketing-tilda-builder"><div><b>Конструктор лендингов для Тильды</b>
+          <div class="strgoal"><span>Что делаем</span><ul><li>Создать конструктор лендингов для Тильды.</li><li>Подключить Тильду к конструктору через MCP-сервер.</li></ul></div>
+        </div></li>
+        <li data-task="marketing-email-html"><div><b>Дизайн писем в HTML через нейросеть</b>
+          <div class="strgoal"><span>Что делаем</span>Настроить процесс перевода дизайна писем в HTML через нейросеть и подключить Mindbox к Claude через MCP-сервер.</div>
+        </div></li>
+        <li data-task="marketing-resize-plugin"><div><b>Автоматизация ресайзов: плагин для Figma</b></div></li>
+      </ol>
+    </section>
+    <section class="strcard" id="str-brandmedia"><div class="bmhead"><h2>Бренд-медиа</h2>
+      <div class="bmseg" role="tablist" aria-label="Часть бренд-медиа">
+        <button type="button" role="tab" data-bm="product" aria-selected="true">Продуктовая часть <small>8</small></button>
+        <button type="button" role="tab" data-bm="comm" aria-selected="false">Коммуникационная часть <small>6</small></button>
+      </div></div>
+      <h3>Задачи</h3>
+      <div class="bmpart" data-part="product">
+      <ol class="strlist">
+        <li data-task="brandmedia-usability"><div><b>Исследование юзабилити сайта</b>
+          <div class="strgoal"><span>Что делаем</span>Провести исследование юзабилити дизайна сайта бренд-медиа.</div>
+        </div></li>
+        <li data-task="brandmedia-hero-slider"><div><b>Пересобрать и обновить первый экран со слайдером</b></div></li>
+        <li data-task="brandmedia-navigation"><div><b>Переделка навигации</b></div></li>
+        <li data-task="brandmedia-faq"><div><b>Раздел «Вопрос-ответ»</b></div></li>
+        <li data-task="brandmedia-medsi"><div><b>Раздел «Medsi x Ясно»</b></div></li>
+        <li data-task="brandmedia-csat"><div><b>Опрос CSAT: точки входа</b></div></li>
+        <li data-task="brandmedia-cards-block"><div><b>Блок с карточками «Всё сложно»: доработать и доделать</b></div></li>
+        <li data-task="brandmedia-quote-block"><div><b>Сделать блок «Цитата»</b></div></li>
+      </ol>
+      </div>
+      <div class="bmpart" data-part="comm" hidden>
+      <ol class="strlist">
+        <li data-task="brandmedia-guidebook"><div><b>Гайдбук бренд-медиа</b>
+          <div class="strgoal"><span>Что делаем</span><ul>
+            <li>Описать лого, цвета (уже есть), типографику, работу с изображениями и иллюстрации.</li>
+            <li>Прописать концепцию и образ — они уже есть в черновиках.</li>
+            <li>Отдельно собрать ресурсы, где берём изображения.</li>
+            <li>Возможно, сделать банк форм для повторного использования.</li></ul></div>
+        </div></li>
+        <li data-task="brandmedia-covers"><div><b>Системный подход к обложкам</b>
+          <div class="strgoal"><span>Что делаем</span>Связать формат обложки с рубрикой и подрубрикой: где используем мемы, где графику, типографику, картины, а где иллюстрации. Нужна не жёсткая система, а понятная логика.</div>
+          <div class="strgoal"><span>Цель</span>Быстрее делать обложки: формат определяется подрубрикой.</div>
+          <div class="strgoal"><span>Статус</span>Пока гипотеза, нужно проверить на практике.</div>
+        </div></li>
+        <li data-task="brandmedia-article-illustrations"><div><b>Иллюстрации внутри статей</b>
+          <div class="strgoal"><span>Что делаем</span>Продумать, как оформлять статьи внутри. В будущем иногда использовать гифки.</div>
+        </div></li>
+        <li data-task="brandmedia-about-photos"><div><b>Заменить иллюстрацию на странице «О нас» и продумать вёрстку фото</b></div></li>
+        <li data-task="brandmedia-bullets"><div><b>Контентные буллиты: убрать Васёк, заменить на рисованные</b></div></li>
+        <li data-task="brandmedia-hero-rubrics"><div><b>Пересобрать hero-блоки в рубриках: добавить графику и продумать иллюстративное оформление</b></div></li>
+      </ol>
+      </div>
+    </section>
+    <section class="strcard" id="str-community"><h2>Community</h2>
+      <h3>Задачи</h3>
+      <ol class="strlist">
+        <li data-task="community-branding" data-deadline="Q1 2027"><div><b>Обновить брендинг</b>
+          <div class="strgoal"><span>Что делаем</span>Обновить брендинг Community под брендинг основного бренда и освежить его.</div>
+          <div class="strgoal"><span>Цель</span><ul><li>Сделать брендинг менее стерильным, более живым и человечным.</li><li>Сделать продукты для терапевтов приятнее визуально, чтобы терапевты охотнее ассоциировали себя с брендом.</li><li>Повышать и удерживать лояльность к бренду.</li></ul></div>
+        </div></li>
+        <li data-task="community-ai-layout" data-deadline="2026-12-15"><div><b>Автоматизировать вёрстку через нейросети</b>
+          <div class="strgoal"><span>Что делаем</span>Автоматизировать вёрстку презентаций и других шаблонных материалов через нейросети.</div>
+          <div class="strgoal"><span>Цель</span><ul><li>Ускорить процессы вёрстки.</li><li>Экономить время на рутинных задачах.</li><li>Дать менеджерам Community возможность самостоятельно вносить изменения.</li></ul></div>
+        </div></li>
+      </ol>
+    </section>
+    <section class="strcard" id="str-branding"><h2>Брендинг</h2>
+      <h3>Задачи</h3>
+      <ol class="strlist">
+        <li data-task="learning-branding"><div><b>Воркшопы по брендингу</b>
+          <div class="strgoal"><span>Что делаем</span>Совместная стратегическая работа с бренд-лидом: бренд-платформа и айдентика как опора для дизайна. Бренд идёт первым: из него вытекают моушн и иллюстрации.</div>
+          <div class="strgoal"><span>Проблема</span><ul>
+            <li>Дизайн ходит по кругу одних и тех же приёмов, нет понимания, куда развиваться дальше.</li>
+            <li>Бренд визуально устал: часть решений устарела и приелась. Нужен не ребрендинг, а освежение.</li>
+            <li>Коммуникации и продукт звучат по-разному, неясно, где говорить одним голосом, а где различие оправдано.</li>
+            <li>Аудитории продуктов описаны размыто, непонятно, должен ли дизайн под них подстраиваться.</li></ul></div>
+          <div class="strgoal"><span>План</span><ol class="wsl" start="0">
+            <li><b>Подготовка:</b> карта продуктов по аудиториям — для кого и каким тоном говорим</li>
+            <li><b>Воркшоп 1:</b> образы и метафоры, шорт-лист 2–3 направлений</li>
+            <li><b>Воркшопы 2 и 3 параллельно:</b> коммуникации (тон, визуальные приёмы, носители) и продукт (иллюстрации, иконки, моушн, микрокопи)</li>
+            <li><b>Синки:</b> проработка материала, синк команд, затем синк со стейкхолдерами</li>
+            <li><b>Воркшоп 4 (+½):</b> единая стратегия, финальное направление, план внедрения</li></ol></div>
+          <div class="strgoal"><span>Результат</span><ul>
+            <li>Карта продуктов по аудиториям.</li>
+            <li>Образы и метафоры бренда + 3–5 дизайн-принципов в визуальном языке.</li>
+            <li>Направления для коммуникаций и продукта, сведённые в одну стратегию, согласованную со стейкхолдерами.</li></ul></div>
+          <div class="strgoal"><span>Польза</span>Узнаваемость: единый образ бренда во всех каналах.</div>
+          <div class="strgoal"><span>Участники</span>Фасилитатор — Барбанель (нужно подтвердить). Синк: бренд-лид, маркетинг, продукт.</div>
+        </div></li>
+        <li data-task="branding-research"><div><b>Провести исследование дизайна отдельных продуктов / страниц</b>
+          <div class="strgoal"><span>Срок тестирования</span>2–3 месяца</div>
+        </div></li>
+      </ol>
+    </section>
+    <section class="strcard" id="str-learning"><h2>Обучение дизайн-команды</h2>
+      <h3>Задачи</h3>
+      <ol class="strlist">
+        <li data-task="learning-workshops" data-deadline="2027-10..2027-11"><div><b>Вайбкодинг-воркшопы</b>
+          <div class="strgoal"><span>План: 3 воркшопа</span><ol class="wsl"><li><b>Теоретический</b> + вопросы</li><li><b>Воркшоп для продукта:</b> анимация в интерфейсе и приложении на примере анимации сертификатов</li><li><b>Воркшоп для коммуникаций</b></li></ol></div>
+          <div class="strgoal"><span>Спикер</span>Денис Крупин — <a href="https://uncoo.art/" target="_blank" rel="noopener">uncoo.art</a></div>
+        </div></li>
+      </ol>
+    </section>
+    <section class="strcard" id="str-product"><h2>Продукт х Дизайн</h2><p class="strnone">Материалы пока не добавлены</p></section>
+  </div>
+</main>
+<main class="b2bpage v-b2b" hidden>
+  <section class="strcard"><h2>Education: объём дизайн-задач на 2027 год</h2>
+    <div class="b2bstats">
+      <div><b>1 FTE</b><span>дизайнер под направление EdTech (затраты в ФОТ)</span></div>
+      <div><b>19 + 2</b><span>курсов за год + 2 курса B2T</span></div>
+      <div><b>40–50</b><span>единиц контента суммарно (2–3 на курс)</span></div>
+      <div><b>7</b><span>готовых курсов переедут в LMS после запуска</span></div>
+    </div>
+    <h3>Что производим</h3>
+    <ul>
+      <li>Курсы и SCORM-библиотека.</li>
+      <li>Презентации (стандарт ≈ 50 слайдов) и лонгриды под B2B и B2C.</li>
+      <li>Стандарт на курс — 2–3 единицы контента.</li>
+      <li>Ядро создаётся под B2B и максимально адаптируется под B2C с точечными доработками (до 50 единиц).</li>
+    </ul>
+    <h3>Таймлайн</h3>
+    <ul>
+      <li>Подготовка в декабре, старт производства в январе.</li>
+      <li>Нагрузка равномерно по 4 кварталам (≈19 курсов), возможен упор на Q1–Q2 по отклику рынка.</li>
+      <li>КПТ: перезапуск и адаптация под внешнюю аудиторию (возможны досъёмки). Продажи — с декабря, старт — конец января.</li>
+      <li>2 новых B2T-курса: у первого продажи в августе, продакшн в Q2–Q3; второй — новый запуск либо дополнительный поток.</li>
+      <li>LMS / EdTech-платформа: оценка — ноябрь, разработка и релиз — конец Q1.</li>
+    </ul>
+    <h3>Ресурсы и бюджет</h3>
+    <ul>
+      <li>Найм дизайнера в штат: приоритетный кандидат на фуллтайм — Вика (сейчас парт-тайм). В чей кост-центр закладывать ставку, уточнит Саша у Никиты.</li>
+      <li>Ставки согласованы Игорем, финальный бюджет утверждается у Никиты. Точные рейты и суммы по дизайну финализирует дизайн-команда.</li>
+      <li>Финансовый таргет направления Education — 40 млн выручки.</li>
+    </ul>
+    <h3>Контент на трёх уровнях</h3>
+    <ul>
+      <li>Платный уникальный (нет в Brand Media и канале «Тревожный HR»).</li>
+      <li>Качественный бесплатный: материалы Brand Media, демо-курсы.</li>
+      <li>Лид-магниты и полезные материалы для дистрибуции в сети.</li>
+    </ul>
+    <h3>Видеоайдентика курсов</h3>
+    <ul>
+      <li>Съёмки завершены, материалы на монтаже и правках.</li>
+      <li>Интро/аутро по Pinterest-референсу с клубком: «клубок мыслей превращается в ясность ума». Готовые варианты заставок покажут Саше.</li>
+    </ul>
+    <p class="src">Источник: встреча «EdTech Content and Design Planning», 22.10.2026.</p>
+  </section>
+</main>
+<main class="vacpage v-vac" hidden>
+  <section class="vaccard"><h2>Отпуска команды на Q4</h2><p class="vac-hint">Нажмите «+ отпуск», выберите даты начала и конца. Отпуска сохраняются в этом браузере.</p><div id="vac"></div></section>
+</main>
+<div class="tkbg" id="tkbg" hidden><div class="tk" id="tk" role="dialog" aria-modal="true" aria-labelledby="tk-t"></div></div>
+<div class="exv" id="exv" hidden role="dialog" aria-modal="true" aria-labelledby="exv-t">
+  <div class="exv-top"><div><b id="exv-t"></b><span id="exv-c"></span></div><a id="exv-open" target="_blank" rel="noopener">Открыть оригинал</a><button type="button" class="exv-x" aria-label="Закрыть">×</button></div>
+  <button type="button" class="exv-nav prev" aria-label="Предыдущий пример">‹</button>
+  <div class="exv-stage" id="exv-stage"></div>
+  <button type="button" class="exv-nav next" aria-label="Следующий пример">›</button>
+  <div class="exv-strip" id="exv-strip"></div>
+</div>
+<p class="foot v-board">Нажмите на месяц, чтобы развернуть задачи: в свёрнутом виде видно, сколько проектов у каждого направления и в каких статусах. Карточка стоит в каждом месяце, пока проект активен; в следующих месяцах она бледнее и помечена «продолжение». Исполнителя назначают кнопкой «+ исполнитель» на карточке, комментарий — значком в углу карточки (появляется при наведении). Назначения и комментарии запоминаются в этом браузере. Отменённые проекты и задачи без дат не показаны.</p>
+<div class="tip" id="tip" hidden></div>
+<div id="note" hidden style="position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:8px 14px;border-radius:8px;font-size:12.5px;z-index:30"></div>
+<script id="cm-data" type="application/json">{}</script>
+<script id="as-data" type="application/json">{"people": ["Саша Морозова", "Настя Шереметьева", "Аня Киселева", "Татьяна Баженова"], "roles": {"Настя Шереметьева": "дизайнер", "Аня Киселева": "дизайнер", "Татьяна Баженова": "дизайнер", "Саша Морозова": "лид"}, "map": {"Digital media & Performance|Q4|Витрины лояльности (adv cake)": "Настя Шереметьева", "Digital media & Performance|Q4|Медийка": "Настя Шереметьева", "Brand & PR|Q4|Точка Банк. Спецпроект.": "Аня Киселева", "Brand & PR|Q4|День ментального здоровья. Спецпроект": "Аня Киселева", "Brand & PR|Q4|Озон Банк. Спецпроект.": "Аня Киселева", "New products|Q4|Бренд-медиа: лонч/ развитие": "Татьяна Баженова", "Digital media & Performance|Q4|Воронка: КПТ": "Настя Шереметьева", "Digital media & Performance|Q4|Лендинг с промокодом": "Настя Шереметьева", "Digital media & Performance|Q4|Ретаргет / Сегмент CRM": "Настя Шереметьева", "Digital media & Performance|Q4|Воронка: Новогодний стресс или “Ненавижу Новый год”": "Настя Шереметьева", "Digital media & Performance|Q4|Воронка: мужчины (перезапуск)": "Настя Шереметьева", "Growth|Q4|CRM: Промо B2C": "Настя Шереметьева", "Growth|Q4|CRM: Новогодняя кампания": "Настя Шереметьева", "Growth|Q4|CRM: продажа гифтов к новому году": "Настя Шереметьева", "Growth|Q4|CRM: Триггерную цепочку по симптомам": "Настя Шереметьева", "Growth|Q4|Перезапуск рефералки": "Настя Шереметьева", "Growth|Q4|CRM: кампания на возвраты пользователей": "Настя Шереметьева", "Growth|Q4|СRM: update цепочки онбординга по холодным лидам": "Настя Шереметьева", "Growth|Q4|CRM: Все сложно (прогрев, работа с лидами)": "Настя Шереметьева", "Growth|Q4|CRM: in-app": "Настя Шереметьева"}}</script>
+<div class="pop" id="pop" hidden></div>
+<script src="notion-data.js?v=1796115817"></script>
+<script>
+const SRC='<!doctype html>\n'+document.documentElement.outerHTML;
+const ALL=[{"name": "Продвижение приложений", "note": "", "team": "Digital media & Performance", "board": "Q4", "start": "2026-10-01", "end": "2026-12-31", "status": "canceled", "prio": "Medium", "res": ["Copyright", "Design", "Product"], "budget": "р.2 400 000", "goal": "Signups", "type": "Change", "owner": "Karina Kolybelskaya", "target": "120", "stage": "Consideration", "prioN": "Medium", "nid": "37443fc4c393807a9ccac4d4a0a31293"}, {"name": "ВТБ ( adv cake)", "note": "", "team": "Digital media & Performance", "board": "Q4", "start": "2026-10-01", "end": "2026-12-31", "status": "canceled", "prio": "Low", "res": ["Copyright", "Design"], "budget": "р.200 000", "goal": "Signups", "type": "Change", "owner": "Natalia Pokutnyaya", "target": "40", "stage": "Consideration", "prioN": "Low", "nid": "37443fc4c393804192efd45a8414196b"}, {"name": "Витрины лояльности (adv cake)", "note": "", "team": "Digital media & Performance", "board": "Q4", "start": "2026-10-01", "end": "2026-12-31", "status": "In progress", "prio": "High", "res": ["Copyright", "Design"], "budget": "р.300 000", "goal": "Signups", "type": "Change", "owner": "Natalia Pokutnyaya", "target": "100", "stage": "Consideration", "prioN": "High", "nid": "37443fc4c393808282c4e9f2b71a9f47", "sp": 14}, {"name": "Медийка", "note": "", "team": "Digital media & Performance", "board": "Q4", "start": "2026-11-01", "end": "2026-12-31", "status": "In progress", "prio": "High", "res": ["Copyright", "Design"], "budget": "10 000 000", "goal": "Leads, Reach", "type": "Change", "owner": "Karina Kolybelskaya", "target": "", "stage": "Awareness, Consideration", "prioN": "High", "nid": "37443fc4c393801c8b44dac9f17accde", "lock": ["start"], "sp": 34}, {"name": "Точка Банк. Спецпроект.", "note": "", "team": "Brand & PR", "board": "Q4", "start": "2026-10-01", "end": null, "status": "In progress", "prio": "Medium", "res": ["Community", "Copyright", "Design"], "budget": "0", "goal": "Leads", "type": "Change", "owner": "Kristina Son", "target": "1000000", "stage": "Awareness", "prioN": "Medium", "desc": [["p", "<b>Суть проекта <\/b> · Совместный спецпроект с Точкой Банк на тему: Финансовая и ментальная стабильность"], ["p", "<b>Формат<\/b> · 1. Лендинг с ИИ-ассистентом в качестве лид-магнита + промокоды от Ясно и Точки Банк<br> 2. Совместный вебинар"], ["p", "<b>Сроки <\/b> · 1 августа 2026 – 31 августа 2026"], ["p", "<b>Цели <\/b> · 1. Доступ к новой аудитории: платежеспособные 25-40 лет люди"], ["p", "<b>Что получаем <\/b> · 1. Встраиваемся в мобильное и веб-приложение Точки Банк через поп-апы и пуши <br> 2. Бесплатные 300к охватов от owned media Точки Банк"], ["p", "<b>Траты <\/b> · 1. Ресурсы команды дизайна, контента и crm"], ["p", "<b>Концепция<\/b> · tbd"], ["p", "<b>Целевая аудитория <\/b> · <b>Профиль<\/b>: предприниматели, представители малого и среднего бизнеса<br><b>Возраст<\/b>: от 24 до 50 лет<b><br>Уровень дохода<\/b>: выше среднего.<br><b>Основные сферы бизнеса<\/b>: как показывают рекламные кампании, банк особенно активно привлекает клиентов из таких сфер, как строительство, автосервисы, малое производство и розничная торговля."], ["p", "<b>Ключевое сообщение <\/b> · tbd"], ["p", "<b>Договоренности<\/b> · <b>Точка Банк<\/b><br>Техническая реализация лендинга и ИИ-ассистента<br><br><b>Ясно<\/b> <br>Психологическая экспертиза"], ["p", "<b>Промоплан Ясно <\/b> · Owned media <br>CRM<br>PR"], ["p", "<b>Промоплан партнера <\/b> · Owned media <br>CRM<br>PR<br>Push-уведомление <br>Баннер в веб-версии<br>Поп-ап в приложении"], ["p", "<b>Результаты<\/b> · tbd"], ["p", "Готовим совместный спецпроект к августу-сентябрю"], ["p", "<b>Тема:<\/b> финансовая и психологическая устойчивость предпринимателей"], ["p", "<b>Формат:<\/b> лендинг с ИИ-ассистентом в качестве лид-магнита + совместный вебинар"], ["p", "<b>Точки входа аудитории:<\/b>"], ["p", "Точка Банк — приложение, веб"], ["p", "Ясно — не успели обсудить на встрече, предлагаю пока owned media и email-рассылка"], ["p", "<b>Общая точка сбора<\/b> — лендинг"], ["p", "<b>Договоренности:<\/b>"], ["p", "Точка Банк — техническая реализация лендинга и ИИ-ассистента"], ["p", "Ясно — психологическая экспертиза"], ["p", "<b>Ближайшие задачи:<\/b>"], ["ul", "Подумать над тем, какое у нас будет главное сообщение – одним предложением. Что транслируем аудитории", 0], ["ul", "Подготовить драфтовые медиапланы: наметить каналы коммуникации", 0], ["ul", "На след. встрече обсудить подробнее реализацию совместного вебинара", 0]], "nid": "9f243fc4c39382d0a5ca01b9c3b68358", "sp": 30}, {"name": "День ментального здоровья. Спецпроект", "note": "", "team": "Brand & PR", "board": "Q4", "start": "2026-10-10", "end": null, "status": "Planned", "prio": "High", "res": ["Copyright", "Design"], "budget": "1500000", "goal": "Leads, Reach", "type": "Run", "owner": "Kristina Son", "target": "1500000", "stage": "Awareness", "prioN": "High", "desc": [["p", "В планах начать готовить спецпроект ко Дню ментального здоровья. Нужно определиться с главной мыслью, выбрать один чёткий формат и найти партнёра."]], "nid": "37443fc4c3938063ade1f9aacb59c295", "sp": 50}, {"name": "Озон Банк. Спецпроект.", "note": "", "team": "Brand & PR", "board": "Q4", "start": "2026-10-01", "end": null, "status": "Planned", "prio": "Medium", "res": ["Copyright", "Design"], "budget": "1000000", "goal": "Leads, Reach", "type": "Run", "owner": "Kristina Son", "target": "1000000", "stage": "Awareness", "prioN": "Medium", "desc": [["p", "вариант 1)<br>• Спецпроект + конкурс в соцсетях, они существуют почти что обособлено, по механике. Но объединены одной идеей.<br>• В этом сценарии даты: август-сентябрь. Раньше не сможем(("], ["p", "У спеца будет креативная идея и игровая формой (например, тест на психологический возраст с задачками-квестом, или обыгрывание темы тревоги о деньгах &quot;я умру без денег в канаве&quot; - как тревожиться меньше?) + конкурс с подобными призами по теме, чтобы связать все вместе."], ["ul", "Готовы 50/50 вкладываться в разработку лендинга, например. И сделать посевы у телеграм-каналов, чтобы привести охват на проект.", 0], ["p", "Вариант 2)<br>Просто совместный конкурс в соцсетях."], ["ul", "Если хотим коллабу пораньше, чтобы обменяться подписчиками, можем рассмотреть июль, например.", 0], ["p", "И сделать просто два совместных конкурса: один в ВК, отдельно в ТГ. На ВК сможем привести людей из имейл-рассылки. А в Телеге замкнутый конкурс — мы отдадим своих подписчиков, а вы своих, получается."], ["p", "Призы надо будет продумать, хотим все таки успеть сделать курс о психологии финансов, от себя сможем его дарить. Сертификаты на терапию дарить не получится(..."]], "nid": "37443fc4c39380f29936e9af9ad3a53a", "sp": 30}, {"name": "Бренд-медиа: лонч/ развитие", "note": "", "team": "New products", "board": "Q4", "start": "2026-10-01", "end": "2026-12-31", "status": "In progress", "prio": "High", "res": ["Copyright", "Design", "Product"], "budget": "1,5 млн на октябрь - декабрь", "goal": "Leads, Signups", "type": "Run", "owner": "Diana Zaiceva", "target": "140 сайнапов", "stage": "Awareness, Consideration", "prioN": "High", "desc": [["p", "<a href=\"https://app.notion.com/p/35043fc4c39380f1b0b8d8c85a9b511f?pvs=21\" target=\"_blank\" rel=\"noopener\">Бренд-медиа<\/a> - доска проекта"], ["h", "Объём работ по дизайну для бренд-медиа «Все сложно»"], ["h", "1. Обложки статей"], ["h", "2. Иллюстрации и изображения внутри статей"], ["p", "Отдельно необходимо определить объём регулярного производства: сколько иллюстраций требуется в месяц и какие материалы создаются индивидуально, а какие — по шаблонам."], ["h", "3. Новая рубрика «Вопрос — ответ»"], ["p", "<br><a href=\"https://app.notion.com/p/3fe43fc4c393804fb633d282cc42c968?pvs=21\" target=\"_blank\" rel=\"noopener\">Рубрика вопрос-ответ + интеграция Просто спросить<\/a>"], ["p", "<b>Идея:<\/b> собирать реальные вопросы пользователей и ответы экспертов из ОК, Ясно и других источников и превращать их в регулярную рубрику журнала."], ["p", "<b>Цель:<\/b> создать дополнительный формат контента, который отвечает на конкретные запросы аудитории, повышает вовлечённость и приводит читателей к материалам журнала и продуктам Ясно."], ["h", "Что необходимо сделать"], ["p", "<b>Разработать визуальную концепцию рубрики<\/b>"], ["ul", "Обложки материалов и и визуальный стиль", 0], ["ul", "Единая система оформления вопросов и ответов экспертов.", 0], ["ul", "Визуальное выделение вопроса, ответа и экспертного комментария - тут возможно вместе с Олей", 0], ["ul", "Стараемся делать на основе текущего функционала", 0], ["p", "<b> Разработать баннер для перехода в терапию<\/b>"], ["p", "Предусмотреть:"], ["ul", "заголовок и короткое пояснение;", 0], ["ul", "CTA с переходом к подбору психолога;", 0], ["h", "Сроки"], ["ul", "<b>До 30 октября<\/b> — собрать пул вопросов и ответов.", 0], ["ul", "<b>С 30 октября<\/b> — начать подготовку обложек и визуального оформления рубрики.", 0], ["ul", "Согласовать механику публикации и запуск с продуктовой командой.", 0], ["ul", "<b>18 ноября<\/b> — первая публикация и запуск рубрики.", 0], ["h", "4. «Колесо фортуны» с цитатами дня"], ["p", "<b>Идея:<\/b> интерактивный формат, в котором пользователь получает цитату дня, а затем переходит к полноценному разбору темы в журнале."], ["p", "<b>Основной пользовательский сценарий:<\/b> пользователь запускает механику → получает цитату → видит предложение прочитать разбор → переходит к соответствующей статье."], ["h", "Что необходимо сделать"], ["p", "Дизайнеру необходимо:"], ["ul", "нарисовать колесо ( или другой вараинт с рандомайзером) или адаптировать механику под стиль «Все сложно» - пока смотрим на решения и если найдем решение чисто наш дизайн повесить - то сделаем его, если не найдем то будем смотреть по возможностям сервисов ( подогнать дизайн под сервис или новый)", 0], ["ul", "продумать размещение на сайте: встраиваемый блок или другой формат", 0], ["ul", "продумать CTA и визуальную связь цитаты с материалом, на который ведёт механика.", 0], ["p", "Важно: до начала дизайна необходимо согласовать пользовательский флоу ( на Диане и Лизе) , формат реализации и ограничения выбранного инструмента."], ["h", "Сроки"], ["ul", "<b>До 31 октября<\/b> — исследование решений и согласование пользовательского сценария.", 0], ["ul", "<b>До 15 ноября<\/b> — передача задачи в дизайн и продукт.", 0], ["ul", "<b>До 1 декабря <\/b>— готовность контента / дизайна/ верстки", 0], ["ul", "<b>1–5 декабря<\/b> — ориентировочный запуск.", 0], ["h", "5. Блок «Новые статьи» / «Популярное»"], ["p", "<b>Задача:<\/b> повысить видимость свежих и востребованных материалов, чтобы пользователь сразу видел, что нового появилось в журнале, и мог продолжить чтение"], ["h", "Что необходимо проработать"], ["p", "<b>1. Определить место блока<\/b>"], ["ul", "Изучить текущую структуру журнала и доступные места для размещения.", 0], ["ul", "Оценить варианты: главная страница, страницы статей, конец материала или другие точки пользовательского маршрута.", 0], ["ul", "Определить, где блок принесёт наибольшую пользу и не будет перегружать интерфейс.", 0], ["p", "<b>2. Предложить варианты визуального решения<\/b>"], ["p", "Рассмотреть два сценария:"], ["ul", "<b>«Новые статьи и тесты»<\/b> — материалы, опубликованные последними. Блок регулярно обновляется и помогает пользователям замечать свежий контент.", 0], ["ul", "<b>«Популярное»<\/b> — материалы, которые пользуются наибольшим интересом аудитории.", 0], ["p", "В рамках дизайна нужно предложить оптимальный вариант или комбинацию двух форматов."], ["p", "<b>3. Продумать компонент карточки статьи<\/b>"], ["ul", "Обложка.", 0], ["ul", "Заголовок.", 0], ["ul", "При необходимости — краткое описание, рубрика или дата публикации.", 0], ["ul", "Переход к материалу по клику.", 0], ["p", "<b>4. Предусмотреть регулярное обновление<\/b>"], ["ul", "Для блока новых статей определить возможность автоматической подстановки последних публикаций из CMS.", 0], ["ul", "Для блока популярных статей согласовать источник данных, критерии популярности и период пересчёта.", 0], ["ul", "Предусмотреть корректное отображение при разном количестве материалов и отсутствии обложек.", 0], ["p", "<b>Результат:<\/b> макет блока для desktop и mobile, рекомендации по месту размещения и принципу обновления."], ["h", "6. Дизайн-ревью обновлённых баннеров"], ["p", "<b>Задача:<\/b> проверить корректность отображения обновлённых баннеров во всех предусмотренных местах размещения на сайте бренд-медиа."], ["p", "Мы завершили обновление баннеров. Необходимо провести дизайн-ревью, чтобы убедиться, что они корректно отображаются"]], "title": "Бренд-медиа: развитие", "nid": "37443fc4c393806ca985f5ee4ecf243d", "sp": 38}, {"name": "Дети и подростки (+ промо в дет клиниках МЕДСИ)", "note": "", "team": "New products", "board": "Q4", "start": "2026-10-01", "end": "2026-12-31", "status": "In progress", "prio": "High", "res": ["Copyright", "Design", "Product"], "budget": "3, 5 млн ( октябрь тест 3 млн, затем поддержание работы сеошников и верстальщицы)", "goal": "Payment, Signups", "type": "Change", "owner": "Alina Reva", "target": "284 сайнапа", "stage": "Consideration, Conversion", "prioN": "High", "desc": [["h", "Объём задач по дизайну — проект «Дети и подростки»"], ["h", "1. Проект «Где мои дети» — страница спеца внутри «Все сложно»"], ["p", "<b>Задача:<\/b> подготовить страницу специалиста в рамках проекта «Где мои дети» на площадке бренд-медиа «Все сложно»."], ["p", "<b>Результат:<\/b> согласованный макет страницы спецпроекта, готовый к передаче в разработку."], ["h", "2. Правки по лендингам"], ["p", "Небольшие правки по необходимости"]], "nid": "37443fc4c393803f9863e90e4d4afcfc", "sp": 38}, {"name": "Воронка: КПТ", "note": "", "team": "Digital media & Performance", "board": "Q4", "start": "2026-10-01", "end": "2026-11-30", "status": "Planned", "prio": "Medium", "res": ["Copyright", "Design"], "budget": "р. 500 000", "goal": "Leads, Reach", "type": "Change", "owner": "Natalia Pokutnyaya", "target": "30", "stage": "Consideration", "prioN": "Medium", "nid": "3f243fc4c39380ce84d3d0def231cf0a", "sp": 28, "spGuess": true}, {"name": "Лендинг с промокодом", "note": "", "team": "Digital media & Performance", "board": "Q4", "start": "2026-10-01", "end": "2026-11-30", "status": "Planned", "prio": "High", "res": ["Copyright", "Design"], "budget": "р. 600 000", "goal": "Reach, Signups", "type": "Change", "owner": "Natalia Pokutnyaya", "target": "30", "stage": "Awareness, Consideration", "prioN": "High", "nid": "3f243fc4c39380feac8ff02716a1c535", "sp": 8, "spGuess": true}, {"name": "Ретаргет / Сегмент CRM", "note": "", "team": "Digital media & Performance", "board": "Q4", "start": "2026-11-01", "end": "2026-12-31", "status": "Planned", "prio": "High", "res": ["Copyright", "Design"], "budget": "р. 200 000", "goal": "Leads, Signups", "type": "Change", "owner": "Natalia Pokutnyaya", "target": "20", "stage": "Consideration", "prioN": "High", "nid": "3f243fc4c3938053a920efdf0bc94e40", "sp": 14, "spGuess": true}, {"name": "Воронка: Новогодний стресс или “Ненавижу Новый год”", "note": "", "team": "Digital media & Performance", "board": "Q4", "start": "2026-11-01", "end": "2026-12-31", "status": "Planned", "prio": "Medium", "res": ["Copyright", "Design"], "budget": "р. 200 000", "goal": "Leads", "type": "Change", "owner": "Natalia Pokutnyaya", "target": "10", "stage": "Consideration", "prioN": "Medium", "nid": "3f243fc4c393802a9fb4ec935442c6ed", "sp": 28, "spGuess": true}, {"name": "Воронка: мужчины (перезапуск)", "note": "", "team": "Digital media & Performance", "board": "Q4", "start": "2026-10-11", "end": "2026-11-07", "status": "Planned", "prio": "—", "res": ["Copyright", "Design"], "budget": "р. 300 000", "goal": "Leads, Reach", "type": "Change", "owner": "Natalia Pokutnyaya", "target": "15", "stage": "Awareness", "prioN": "", "nid": "3f243fc4c39380c0869fc0536bb346ba", "sp": 16, "spGuess": true}, {"name": "CRM: Промо B2C", "note": "", "team": "Growth", "board": "Q4", "start": "2026-10-11", "end": null, "status": "Backlog", "prio": "Medium", "res": ["Copyright", "Design"], "budget": "40000", "goal": "Leads, Signups", "type": "Run", "owner": "Sergey Korolev", "target": "60", "stage": "Awareness, Consideration", "prioN": "Medium", "desc": [["p", "Возможно попробовать объединиться с соцсетями, рассказать про что-то из симптомов. В общем добавить тематического под осень для клиентов — как было с выгибанием. Возможно запустить похожую инициативу с Кариной"], ["p", "<br>В цедом нужно собрать пул идей на ку4, что будем тестировать"], ["p", "дизайн: 3 письма в неделю"]], "nid": "37443fc4c393804997f5c9b75038cb35", "sp": 6}, {"name": "CRM: Новогодняя кампания", "note": "", "team": "Growth", "board": "Q4", "start": "2026-11-01", "end": "2027-01-09", "status": "Backlog", "prio": "Medium", "res": ["Copyright", "Design"], "budget": "0", "goal": "Signups", "type": "Run", "owner": "Marina Pronina", "target": "50", "stage": "Awareness", "prioN": "Medium", "desc": [["p", "дизайн: 4 контентных длинных письма"]], "nid": "37443fc4c393808f888ce7e61b5f9159", "sp": 16}, {"name": "CRM: продажа гифтов к новому году", "note": "", "team": "Growth", "board": "Q4", "start": "2026-12-01", "end": null, "status": "Planned", "prio": "Medium", "res": ["Copyright", "Design"], "budget": "10000", "goal": "Reach", "type": "Run", "owner": "Anna Kachurinets, Marina Pronina", "target": "30 гифтов", "stage": "Conversion", "prioN": "Medium", "desc": [["p", "гифты — привязать это к новому году, потом запустить на другие гендерные практики <br><br>собрать цепочку, которую можно будет перезапускать по дате — в следующем году в ноябре, на 8 марта или что-то такое"], ["p", "Подстраница в Notion: CRM: Триггерная цепочка — кросс-сейл"]], "nid": "37443fc4c3938047b4f8cc813f5671dd", "sp": 7}, {"note": "", "prio": "High", "res": ["Copyright", "Design"], "budget": "", "name": "CRM: Триггерную цепочку по симптомам", "team": "Growth", "board": "Q4", "start": "2026-11-22", "end": "2026-12-13", "status": "Backlog", "type": "Run", "goal": "Signups", "owner": "Anna Kachurinets", "target": "60", "stage": "Conversion", "prioN": "High", "desc": [["p", "дизайн:"]], "nid": "37443fc4c39380789c2ecb5750c7038a", "sp": 6, "spGuess": true}, {"note": "", "prio": "Medium", "res": ["Copyright", "Design", "Product"], "budget": "0", "name": "Перезапуск рефералки", "team": "Growth", "board": "Q4", "start": "2026-10-01", "end": "2026-11-30", "status": "In progress", "type": "Change", "goal": "Signups", "owner": "Marina Pronina, valeria.apostolova", "target": "синхронизироваться с Ромой Поповым", "stage": "Conversion", "prioN": "Medium", "desc": [["p", "дизай: 1 цепочка - три триггерных письма <br>поп-ап <br>ин-ап <br><br>"]], "nid": "37443fc4c393808daa37e1595f6101b1", "sp": 7}, {"name": "CRM: кампания на возвраты пользователей", "note": "", "team": "Growth", "board": "Q4", "start": "2026-10-01", "end": null, "status": "In progress", "prio": "High", "res": ["Copyright", "Design"], "budget": "0", "goal": "Payment, Reach", "type": "Change", "owner": "Marina Pronina", "target": "150", "stage": "Return", "prioN": "High", "desc": [["p", "Продолжаем работать с возвратами — про осень, зиму <br><br>"], ["h", "Массовые письма"], ["p", "дорабатываем цепочки и смотрим, как можем работать чер"], ["h", "Триггерные цепочки"], ["p", "дизайн: 3 письма автоматических(триггерных)"]], "nid": "37443fc4c39380e685d8d1521c4f785b", "sp": 3}, {"note": "", "prio": "High", "res": ["Copyright", "Design"], "budget": "", "name": "СRM: update цепочки онбординга по холодным лидам", "team": "Growth", "board": "Q4", "start": "2026-10-26", "end": "2026-11-30", "status": "In progress", "type": "Run", "goal": "", "owner": "Anna Kachurinets", "target": "40", "stage": "Consideration, Conversion", "prioN": "High", "nid": "3ec43fc4c393808aaee3f08eec616ff9", "sp": 5, "spGuess": true}, {"note": "", "prio": "High", "res": ["Copyright", "Design"], "budget": "", "name": "CRM: Все сложно (прогрев, работа с лидами)", "team": "Growth", "board": "Q4", "start": "2026-10-26", "end": "2026-11-15", "status": "In progress", "type": "Run", "goal": "Leads, Signups", "owner": "Marina Pronina", "target": "40", "stage": "Awareness, Consideration, Conversion", "prioN": "High", "desc": [["p", "дизайн: 6 контентных писем<br>3 автоматических письма"]], "nid": "3ed43fc4c393805d86c7d55913b8477b", "sp": 27}, {"note": "", "prio": "Medium", "res": ["Design"], "budget": "0", "name": "CRM: in-app", "team": "Growth", "board": "Q4", "start": "2026-10-01", "end": "2026-10-29", "status": "In progress", "type": "", "goal": "Signups", "owner": "Sergey Korolev", "target": "40", "stage": "", "prioN": "Medium", "nid": "3ed43fc4c3938037976ec9963f27d023", "sp": 10, "spGuess": true}, {"name": "Запуск парной терапии", "note": "", "team": "New products", "board": "Q4", "start": "2026-11-01", "end": "2026-12-31", "status": "In progress", "prio": "Medium", "res": ["Copyright", "Design", "Product"], "budget": "0", "goal": "Payment, Signups", "type": "Change", "owner": "Diana Zaiceva, Alina Reva", "target": "", "stage": "Consideration, Conversion", "prioN": "Medium", "desc": [["h", "Объём задач по дизайну — проект «Парная терапия»"], ["h", "1. Дизайн лендинга «Парная терапия»"], ["p", "<b>Задача:<\/b> разработать отдельную посадочную страницу для продукта «Парная терапия» на сервисе Ясно в рамках перезапуска продукта и обновления позиционирования."]], "nid": "3f243fc4c393802fa608e6b77a2cc980", "sp": 28, "spGuess": true}, {"name": "Курс КПТ", "note": "", "team": "Community", "board": "Q4", "start": "2026-09-01", "end": "2026-11-30", "status": "In progress", "prio": "—", "res": [], "budget": "", "goal": "", "type": "", "sp": 150}];
+const TODAY=new Date().toLocaleDateString('en-CA',{timeZone:'Europe/Moscow'}),FROM='2026-12-01',UNTIL='2027-02-28';
+const computeData=()=>ALL.filter(o=>o.status!=='canceled'&&o.start&&o.start<=UNTIL&&(o.end||o.start)>=FROM);
+let DATA=computeData();
+const TEAMS=['Digital media & Performance','New products','Growth','Brand & PR','Community'];
+/* team colors: [accent, tint] */
+const TC=[['#42b2fc','#e1f0fe'],['#5fc62f','#efffcc'],['#a88aee','#e0d0f8'],['#ee8aba','#f8d0e3'],['#ffc88a','#ffe8cc']];
+const teamStyle=t=>{const c=TC[TEAMS.indexOf(t)]||TC[0];return `--tc:${c[0]};--tb:${c[1]}`};
+const MONTHS=[['2026-12-01','2026-12-31','Декабрь','1 — 31 декабря'],['2027-01-01','2027-01-31','Январь','1 — 31 января'],['2027-02-01','2027-02-28','Февраль','1 — 28 февраля']];
+const TAGC={Design:['#c6e8fe','#1a2833'],Copyright:['#f8d0e3','#1a2833'],Product:['#efffcc','#1a2833'],CRM:['#ffe8cc','#1a2833'],Community:['#e0d0f8','#1a2833'],Development:['#1a2833','#ffffff'],Sales:['#e1f0fe','#1a2833'],Performance:['#c6e8fe','#1a2833'],Support:['#f7f7f7','#1a2833']};
+const SL={'In progress':'В работе',Planned:'Запланировано',Backlog:'Бэклог',Done:'Готово','Без статуса':'Без статуса'};
+const CLS={'In progress':'prog',Planned:'plan','Без статуса':'plan',Backlog:'back',Done:'done'};
+const PL={prog:'в работе',plan:'в планах',back:'в бэклоге',done:'готово'};
+const ORD={'In progress':0,Planned:1,'Без статуса':2,Backlog:3,Done:4},PO={High:0,Medium:1,Low:2,'—':3};
+const MON=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'];
+const fd=s=>{const d=new Date(s);return d.getDate()+' '+MON[d.getMonth()]};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const od=o=>o.end&&o.end<TODAY&&o.status!=='Done';
+const AVC=['#1a2833','#243847','#1a2833','#243847','#1a2833','#243847','#1a2833','#243847'];
+const avc=n=>AVC[[...n].reduce((a,c)=>a+c.charCodeAt(0),0)%AVC.length];
+const ini=n=>n.split(/\s+/).map(w=>w[0]).join('').slice(0,2).toUpperCase();
+let CMS={};try{CMS=JSON.parse(document.getElementById('cm-data').textContent)||{}}catch(_){CMS={}}
+const key=o=>o.id||(o.team+'|'+o.board+'|'+o.name);
+let AS={people:[],roles:{},map:{}};try{const v=JSON.parse(document.getElementById('as-data').textContent);AS={people:v.people||[],roles:v.roles||{},map:v.map||{}}}catch(_){}
+let showCont=true,onlyFree=false;const isFreeTask=o=>!(AS.map[key(o)]||o.who);const open=new Set();
+const period=o=>o.planningSource&&!dtEdited(o)?(o.planningLabel||'Декабрь · сроки уточнить'):o.end?`${fd(o.start)} → ${fd(o.end)}`:o.start?fd(o.start):'без сроков';
+const spSum=f=>DATA.filter(f).reduce((a,o)=>a+(o.sp||0),0);
+function spBtn(o){const man=o.sp!==o.spEst,has=o.sp!==undefined&&o.sp!==null;
+  const t=man?`Задано вручную. Оценка была ≈ ${o.spEst??'—'} sp. Нажмите, чтобы изменить`:o.spGuess?'Оценка требует уточнения — нажмите, чтобы изменить':'Предварительная оценка. Нажмите, чтобы изменить';
+  return `<button type="button" class="sp${man?' man':''}" data-spk="${esc(key(o))}" title="${t}">${has?`${man?'':'≈ '}${o.sp} sp${o.spGuess&&!man?' ?':''}`:'+ sp'}</button>`}
+function asgSel(o){const p=AS.map[key(o)]||o.who||'';
+  const opts=AS.people.length||p?[...AS.people,...(p&&!AS.people.includes(p)?[p]:[])].map(n=>`<option value="${esc(n)}"${n===p?' selected':''}>${esc(n)}${AS.roles[n]?' · '+esc(AS.roles[n]):''}</option>`).join(''):'<option disabled>Добавьте исполнителей в шапке</option>';
+  return `<label class="asg${p?' set':''}"><select data-k="${esc(key(o))}" aria-label="Исполнитель «${esc(o.title||o.name)}»"><option value="">${p?'— снять исполнителя':'+ исполнитель'}</option>${opts}</select></label>`}
+function card(o,cont,mi){
+  const i=DATA.indexOf(o);const nC=(CMS[key(o)]||[]).length;
+  return `<div class="card ${CLS[o.status]||'plan'} ${cont?'cont':''}" tabindex="0" data-i="${i}" id="p${i}-m${mi}" data-key="${esc(key(o))}"><button class="cbtn ${nC?'has':''}" type="button" aria-label="Комментарии к «${esc(o.title||o.name)}»${nC?': '+nC:''}" title="Комментарии"><svg viewBox="0 0 16 16"><path d="M3 3h10v7H7l-3 3v-3H3z" stroke-linejoin="round"/></svg>${nC||''}</button>
+    <h3>${esc(o.title||o.name)}</h3>
+    <div class="meta"><span>${cont?'продолжение · ':''}<button type="button" class="dt${dtEdited(o)?' man':''}" data-dtk="${esc(key(o))}" title="${dtEdited(o)?'Даты изменены вручную. Нажмите, чтобы поправить':'Нажмите, чтобы изменить даты и дедлайн'}">${period(o)}</button></span>${spBtn(o)}</div>${asgSel(o)}</div>`;
+}
+function render(){
+  DATA=computeData();
+  let h=`<div class="hdrow"><div class="cols">${TEAMS.map(t=>`<div class="hd b" style="${teamStyle(t)}"><span>${esc(t)}</span><span class="c" title="Оценка задач в декабре–феврале">≈ ${spSum(o=>o.team===t)} sp${DATA.some(o=>o.team===t&&o.sp==null)?' + без оценки':''}</span></div>`).join('')}</div>`;
+  h+=`</div>`;
+  const rows=[...MONTHS.map(([a,b,n,r],k)=>({n,r,k,f:o=>o.start&&(o.end?(o.start<=b&&o.end>=a):(o.start>=a&&o.start<=b)),c:o=>o.start<a}))];
+  for(const R of rows){
+    const items=DATA.filter(R.f).filter(o=>showCont||!R.c(o)).filter(o=>!onlyFree||isFreeTask(o));
+    if(!items.length)continue;
+    const isO=open.has(R.n);
+    h+=`<div class="row ${isO?'open':''}"><button class="rl" data-m="${esc(R.n)}" aria-expanded="${isO}"><span class="chev"></span>${R.n} / ${R.r}<span class="n">${items.length}</span></button><div class="cols">`;
+    for(const t of TEAMS){
+      const cs=items.filter(o=>o.team===t).sort((a,b)=>(R.c(a)-R.c(b))||(ORD[a.status]-ORD[b.status])||(PO[a.prio]-PO[b.prio]));
+      if(isO){h+=`<div class="cell" style="${teamStyle(t)}">${cs.map(o=>card(o,R.c(o),R.k)).join('')||'<div class="empty"></div>'}</div>`;continue}
+      const g={};cs.forEach(o=>{const k=CLS[o.status]||'plan';g[k]=(g[k]||0)+1});
+      const tc=cs.reduce((a,o)=>a+(CMS[key(o)]||[]).length,0);
+      h+=`<div class="sum">${tc?`<span class="ccount">💬 ${tc}</span>`:''}${cs.length?['prog','plan','back','done'].filter(k=>g[k]).map(k=>`<span class="pill ${k}">${g[k]} ${PL[k]}</span>`).join(''):'<span class="none">нет задач</span>'}</div>`;
+    }
+    h+=`</div></div>`;
+  }
+  document.getElementById('board').innerHTML=h;
+  setEditableBoard();
+}
+const tip=document.getElementById('tip');
+function show(el,x,y){const o=DATA[+el.dataset.i];
+  tip.innerHTML=`<h4>${esc(o.title||o.name)}</h4>${o.note?`<div class="note">${esc(o.note)}</div>`:''}<dl>
+  <dt>Период</dt><dd>${period(o)}</dd><dt>Статус</dt><dd>${SL[o.status]||o.status}${od(o)?' · <span style="color:var(--red)">срок прошёл</span>':''}</dd>
+  <dt>Приоритет</dt><dd>${o.prio}</dd><dt>Команда</dt><dd>${esc(o.team)} · доска ${o.board}</dd>
+  <dt>Бюджет</dt><dd>${esc(o.budget||'—')}</dd>${o.goal?`<dt>Цель</dt><dd>${esc(o.goal)}</dd>`:''}${o.type?`<dt>Тип</dt><dd>${esc(o.type)}</dd>`:''}</dl>`;
+  tip.hidden=false;const r=tip.getBoundingClientRect();
+  tip.style.left=Math.max(8,Math.min(x+12,innerWidth-r.width-8))+'px';tip.style.top=Math.max(8,y+12+r.height>innerHeight?y-r.height-8:y+12)+'px'}
+const B=document.getElementById('board');
+B.addEventListener('click',e=>{const m=e.target.closest('.rl');if(!m)return;const n=m.dataset.m;open.has(n)?open.delete(n):open.add(n);syncAll();render();const el=B.querySelector(`.rl[data-m="${CSS.escape(n)}"]`);el&&el.focus()});
+const allNames=()=>[...B.querySelectorAll('.rl')].map(b=>b.dataset.m);
+function syncAll(){const b=document.getElementById('t-all');const all=allNames().every(n=>open.has(n));b.textContent=all?'Свернуть все':'Развернуть все';b.setAttribute('aria-pressed',all)}
+document.getElementById('t-all').onclick=()=>{const ns=allNames();const all=ns.every(n=>open.has(n));ns.forEach(n=>all?open.delete(n):open.add(n));render();syncAll()};
+B.addEventListener('click',e=>{const btn=e.target.closest('.cbtn');
+  if(btn){e.stopPropagation();tip.hidden=true;openPop(btn.closest('.card'));return}});
+function note(t){const n=document.getElementById('note');n.textContent=t;n.hidden=false;clearTimeout(note.t);note.t=setTimeout(()=>n.hidden=true,3000)}
+/* ---- file-based comments ---- */
+const pop=document.getElementById('pop');let popKey=null,dirty=false;
+const ls={get:k=>{try{const v=localStorage.getItem(k);if(v!==null)return v}catch(_){}const d=window.BOARD_SEED;return d&&d[k]!==undefined?d[k]:null},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
+/* assignments and comments are kept in this browser between reloads */
+const TEAM_REN={'Growth и промо':'Digital media & Performance','CRM':'Growth','Продуктовый маркетинг':'New products','PR и спецпроекты':'Brand & PR'};
+const NAME_REN={'New products|Q4|Дети и подростки':'New products|Q4|Дети и подростки (+ промо в дет клиниках МЕДСИ)'};
+const renKeys=o=>{const r={};for(const k in o){const i=k.indexOf('|'),t=k.slice(0,i),nk=(TEAM_REN[t]||t)+k.slice(i);r[NAME_REN[nk]||nk]=o[k]}return r};
+try{const m=JSON.parse(ls.get('board-assign')||'null');if(m){const mm=renKeys(m);ls.set('board-assign',JSON.stringify(mm));AS.map={...AS.map,...mm}}}catch(_){}
+for(const k in AS.map)if(AS.map[k]&&!AS.people.includes(AS.map[k]))delete AS.map[k];
+/* manual story points: saved in this browser, override the estimate */
+let SPO={};try{SPO=renKeys(JSON.parse(ls.get('board-sp')||'{}')||{})}catch(_){SPO={}}
+ALL.forEach(o=>{o.spEst=o.sp;o.s0=o.start;o.e0=o.end});
+/* manual dates (start / deadline) on cards: saved in this browser, override Notion dates */
+let DT={};try{DT=renKeys(JSON.parse(ls.get('board-dates')||'{}')||{})}catch(_){DT={}}
+/* manual values (story points, dates) are laid over the Notion/base values; applySnapshot() never overwrites them */
+function applyManual(){ALL.forEach(o=>{const k=key(o),v=SPO[k],d=DT[k];
+  o.sp=typeof v==='number'?v:o.spEst;o.start=d&&d.s?d.s:o.s0;o.end=d?(d.e||null):o.e0})}
+applyManual();
+const FLD={status:'Статус',prio:'Приоритет',owner:'Ответственный',target:'Плановое значение',stage:'Этап воронки',res:'Ресурсы',budget:'Бюджет',goal:'Цель',type:'Тип',start:'Начало',end:'Дедлайн',sp:'Оценка (sp)',desc:'Описание'};
+const same=(a,b)=>JSON.stringify(a??null)===JSON.stringify(b??null);
+/* pulls Notion fields from a snapshot; fields edited by hand are kept and reported */
+function applySnapshot(snap){const rep={fetchedAt:snap&&snap.fetchedAt,changes:[],locked:[],added:[],renamed:[]};if(!snap||!snap.tasks)return rep;
+  const ch=(o,f,from,to)=>rep.changes.push({name:o.title||o.name,f,from,to});
+  const lk=(o,f,notion,board)=>rep.locked.push({name:o.title||o.name,f,notion,board});
+  snap.tasks.forEach(t=>{
+    let o=ALL.find(x=>x.nid&&x.nid===t.nid)||ALL.find(x=>x.team===t.team&&x.name.trim()===t.name.trim());
+    if(!o){o={note:'',board:'Q4',...t};ALL.push(o);o.spEst=o.sp;o.s0=o.start;o.e0=o.end;rep.added.push(t.name);return}
+    o.nid=t.nid;const k=key(o);
+    if(t.name.trim()!==o.name.trim())rep.renamed.push({from:o.name,to:t.name});
+    for(const f of ['status','prio','prioN','owner','target','stage','res','budget','goal','type','desc']){
+      if(t[f]===undefined||same(o[f],t[f]))continue;
+      if(['prioN'].includes(f)){o[f]=t[f];continue}
+      ch(o,f,o[f],t[f]);o[f]=t[f]}
+    const hand=SPO[k]!==undefined&&typeof SPO[k]==='number',dt=DT[k];
+    const lockStart=!!dt||(o.lock||[]).includes('start'),lockEnd=!!dt||(o.lock||[]).includes('end');
+    if(!same(t.start,o.start)){if(lockStart)lk(o,'start',t.start,o.start);else{ch(o,'start',o.start,t.start);o.s0=t.start;o.start=t.start}}
+    if(!same(t.end||null,o.end||null)){if(lockEnd)lk(o,'end',t.end,o.end);else{ch(o,'end',o.end,t.end||null);o.e0=t.end||null;o.end=t.end||null}}
+    if(t.sp!==undefined&&t.sp!==o.sp){if(hand)lk(o,'sp',t.sp,o.sp);else{ch(o,'sp',o.sp,t.sp);o.sp=t.sp}}
+    if(t.sp!==undefined){o.spEst=t.sp;o.spGuess=t.spGuess}
+  });
+  applyManual();DATA=computeData();return rep}
+if(window.NOTION_SNAPSHOT)applySnapshot(window.NOTION_SNAPSHOT);
+/* manual card titles (shown instead of the Notion name) */
+let TT={};try{TT=renKeys(JSON.parse(ls.get('board-titles')||'{}')||{})}catch(_){TT={}}
+ALL.forEach(o=>{o.t0=o.title;const v=TT[key(o)];if(v)o.title=v});
+let DESCO={};try{DESCO=renKeys(JSON.parse(ls.get('board-desc')||'{}')||{})}catch(_){DESCO={}}
+function dtEdited(o){return o.start!==o.s0||(o.end||'')!==(o.e0||'')}
+B.addEventListener('click',e=>{const b=e.target.closest('button.dt');if(!b)return;e.stopPropagation();
+  const k=b.dataset.dtk,o=DATA.find(x=>key(x)===k);if(!o)return;
+  const w=document.createElement('span');w.className='dt-in';
+  w.innerHTML=`<label>начало <input type="date" class="ds" value="${o.start||''}" aria-label="Начало «${esc(o.title||o.name)}»"></label><label>дедлайн <input type="date" class="de" value="${o.end||''}" aria-label="Дедлайн «${esc(o.title||o.name)}»"><button type="button" class="dr" title="Вернуть даты из Notion" aria-label="Вернуть даты из Notion">↺</button></label>`;
+  b.replaceWith(w);const de=w.querySelector('.de');de.focus();try{de.showPicker&&de.showPicker()}catch(_){}
+  let done=false;
+  const commit=mode=>{if(done)return;done=true;
+    if(mode==='reset'){delete DT[k];o.start=o.s0;o.end=o.e0}
+    else if(mode==='save'){const st=w.querySelector('.ds').value||o.s0,en=w.querySelector('.de').value||null;
+      if(en&&en<st)note('Дедлайн раньше начала — даты не изменены');
+      else if((en||st)<FROM||st>UNTIL)note('Даты вне декабря 2026 — февраля 2027 — задача пропала бы с доски, даты не изменены');
+      else{o.start=st;o.end=en;if(!dtEdited(o))delete DT[k];else DT[k]={s:st,e:en||''}}}
+    ls.set('board-dates',JSON.stringify(DT));render();syncAll();drawLoad();updTotal()};
+  w.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();commit('save')}if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();commit('cancel')}});
+  w.addEventListener('focusout',()=>setTimeout(()=>{if(!w.contains(document.activeElement))commit('save')},0));
+  w.querySelector('.dr').addEventListener('mousedown',ev=>ev.preventDefault());
+  w.querySelector('.dr').addEventListener('click',()=>commit('reset'))});
+const updTotal=()=>{const t=document.getElementById('sp-total');if(t)t.textContent=`≈ ${spSum(()=>true)} sp`};
+B.addEventListener('click',e=>{const b=e.target.closest('button.sp');if(!b)return;e.stopPropagation();
+  const k=b.dataset.spk,o=DATA.find(x=>key(x)===k);if(!o)return;
+  const w=document.createElement('span');w.className='sp-in';w.innerHTML=`<input type="number" min="0" step="1" inputmode="numeric" aria-label="Story points для «${esc(o.title||o.name)}»" title="Пусто — вернуть оценку ${o.spEst??''}"> sp`;
+  const inp=w.querySelector('input');inp.value=o.sp??'';b.replaceWith(w);inp.focus();inp.select();let done=false;
+  const commit=save=>{if(done)return;done=true;
+    if(save){const v=inp.value.trim();if(v===''){delete SPO[k];o.sp=o.spEst}else if(!isNaN(+v)){const n=Math.max(0,Math.round(+v));SPO[k]=n;o.sp=n}
+      ls.set('board-sp',JSON.stringify(SPO))}
+    render();syncAll();drawLoad();updTotal()};
+  inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();commit(true)}if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();commit(false)}});
+  inp.addEventListener('blur',()=>commit(true))});
+try{const c=JSON.parse(ls.get('board-comments')||'null');if(c)CMS=c}catch(_){}
+const persist=()=>{ls.set('board-assign',JSON.stringify(AS.map));ls.set('board-comments',JSON.stringify(CMS))};
+const meEl=document.getElementById('me');meEl.value=ls.get('board-author')||'';meEl.oninput=()=>ls.set('board-author',meEl.value.trim());
+const fdt=t=>{const d=new Date(t);return d.getDate()+' '+MON[d.getMonth()]+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+function setDirty(v){dirty=v;if(v)persist();const b=document.getElementById('save');b.classList.toggle('dirty',v);b.textContent=v?'Сохранить файл •':'Сохранить файл'}
+function drawPop(){const o=DATA.find(x=>key(x)===popKey);const list=CMS[popKey]||[];
+  pop.innerHTML=`<header><b>${esc(o?o.name:'')}</b><button class="x" type="button" aria-label="Закрыть">×</button></header>
+  <div class="thread">${list.length?list.map(c=>`<div class="cm"><div class="h"><b>${esc(c.a||'Без имени')}</b>${fdt(c.t)}<button type="button" data-del="${c.id}">удалить</button></div><p>${esc(c.x)}</p></div>`).join(''):'<div class="none2">Комментариев пока нет</div>'}</div>
+  <form><textarea id="cm-text" maxlength="2000" placeholder="Комментарий…" aria-label="Текст комментария"></textarea>
+  <div class="row2"><span>${meEl.value.trim()?'от '+esc(meEl.value.trim()):''}</span><button class="save" type="submit">Добавить</button></div></form>`;
+  const th=pop.querySelector('.thread');th.scrollTop=th.scrollHeight}
+function openPop(card){tip.hidden=true;popKey=card.dataset.key;drawPop();pop.hidden=false;
+  const r=card.getBoundingClientRect(),pw=pop.offsetWidth,ph=pop.offsetHeight;
+  let x=r.right+8;if(x+pw>innerWidth-8)x=Math.max(8,r.left-pw-8);let y=Math.min(Math.max(8,r.top),innerHeight-ph-8);
+  pop.style.left=x+'px';pop.style.top=Math.max(8,y)+'px';pop.querySelector('textarea').focus()}
+function closePop(){pop.hidden=true;popKey=null}
+pop.addEventListener('click',e=>{if(e.target.closest('.x'))return closePop();const d=e.target.closest('[data-del]');
+  if(d){if(d.dataset.sure){CMS[popKey]=(CMS[popKey]||[]).filter(c=>c.id!==d.dataset.del);if(!CMS[popKey].length)delete CMS[popKey];setDirty(true);drawPop();render();syncAll()}else{d.dataset.sure=1;d.textContent='точно удалить?'}}});
+pop.addEventListener('submit',e=>{e.preventDefault();const ta=pop.querySelector('textarea');const x=ta.value.trim();if(!x)return;
+  (CMS[popKey]=CMS[popKey]||[]).push({id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),a:meEl.value.trim(),t:Date.now(),x});
+  setDirty(true);drawPop();render();syncAll();pop.querySelector('textarea').focus()});
+pop.addEventListener('keydown',e=>{if(e.key==='Escape')closePop();if(e.key==='Enter'&&(e.metaKey||e.ctrlKey)){e.preventDefault();pop.querySelector('form').requestSubmit()}});
+document.addEventListener('mousedown',e=>{if(!pop.hidden&&!pop.contains(e.target)&&!e.target.closest('.cbtn'))closePop()});
+function cmJSON(){return JSON.stringify(CMS).replace(/</g,'\\u003c')}
+function asJSON(){return JSON.stringify(AS).replace(/</g,'\\u003c')}
+/* ---- load per person ---- */
+const CAP=136,LMON=MONTHS.map(m=>m[0].slice(0,7));
+function shares(o){if(!o.sp)return {};const a=o.start.slice(0,7),b=(o.end||o.start).slice(0,7),ms=[];
+  for(let y=+a.slice(0,4),m=+a.slice(5);`${y}-${String(m).padStart(2,'0')}`<=b;m===12?(y++,m=1):m++)ms.push(`${y}-${String(m).padStart(2,'0')}`);
+  const inq=ms.filter(k=>k>='2026-10'),use=inq.length?inq:ms;const r={};use.filter(k=>LMON.includes(k)).forEach(k=>r[k]=o.sp/use.length);return r}
+const plural=(n,a,b,c)=>{const m=n%10,h=n%100;return m===1&&h!==11?a:m>=2&&m<=4&&(h<12||h>14)?b:c};
+function drawLoad(){const el=document.getElementById('load');if(!el)return;
+  if(!el.dataset.fold){el.dataset.fold=1;el.addEventListener('toggle',e=>{if(e.target.classList.contains('loadfold'))ls.set('fold-load',e.target.open?'1':'0')},true)}
+  /* the lead is not counted in team load */
+  const skip=n=>AS.roles[n]==='лид',names=[...AS.people.filter(n=>!skip(n)),''],rows=names.map(n=>({n,m:LMON.map(()=>0),tasks:[]}));
+  DATA.forEach(o=>{if(!o.sp)return;const w=AS.map[key(o)]||o.who||'';if(skip(w))return;const row=rows.find(x=>x.n===w)||rows[rows.length-1];
+    const sh=shares(o);LMON.forEach((k,i)=>row.m[i]+=sh[k]||0);row.tasks.push(o)});
+  const R=Math.round,mon=MONTHS.map(m=>m[2]),free=rows[rows.length-1],ppl=rows.slice(0,-1),teamCap=ppl.length*CAP;
+  const pct=v=>R(v/CAP*100);
+  const tiles=mon.map((n,i)=>{const pending=DATA.filter(o=>o.sp==null&&o.start<=MONTHS[i][1]&&(o.end||o.start)>=MONTHS[i][0]).length;const need=rows.reduce((a,x)=>a+x.m[i],0),asg=need-free.m[i],p=R(need/teamCap*100);
+    return `<div class="ltile"><div class="lt-h">${n}</div><div class="lt-big">${p}%</div>
+    <div class="lt-s">нужно ${R(need)} sp из ${teamCap} возможных</div>${pending?`<div class="lt-pending">+ ${pending} ${plural(pending,'задача','задачи','задач')} без оценки</div>`:''}
+    <div class="lt-bar" title="Назначено ${R(asg)} sp, не назначено ${R(free.m[i])} sp"><i style="width:${Math.min(100,asg/teamCap*100)}%"></i><i class="u" style="width:${Math.min(100-Math.min(100,asg/teamCap*100),free.m[i]/teamCap*100)}%"></i></div>
+    <div class="lt-k"><span><i></i>назначено ${R(asg)}</span><span><i class="u"></i>не назначено ${R(free.m[i])}</span></div></div>`}).join('');
+  const line=(lbl,v,cap)=>{const p=cap?R(v/cap*100):0,over=cap&&v>cap;
+    return `<div class="lp-row"><span class="lp-m">${lbl}</span><div class="lp-bar">${v?`<i class="${cap?(over?'over':''):'u'}" style="width:${cap?Math.min(100,p):Math.min(100,v/CAP*100)}%"></i>`:''}</div>
+    <span class="lp-v${over?' over':''}">${cap?`${p}%`:''}<small>${R(v)} sp</small></span></div>`};
+  const card=x=>{const isFree=!x.n,tot=x.m.reduce((a,b)=>a+b,0),over=!isFree&&x.m.some(v=>v>CAP);
+    return `<div class="lperson${isFree?' free':''}${over?' has-over':''}"><div class="lp-h"><b>${isFree?'Не назначено':esc(x.n)}</b><span>${isFree?`${x.tasks.length} задач ждут исполнителя`:esc(AS.roles[x.n]||'')}</span>${over?'<em>перегруз</em>':''}</div>
+    ${mon.map((n,i)=>line(n.slice(0,3),x.m[i],isFree?0:CAP)).join('')}
+    ${x.tasks.length?(isFree?`<div class="lp-t">${R(tot)} sp за декабрь–февраль</div>${onlyFree?`<div class="lp-t">${x.tasks.map(o=>`<span>${esc(o.title||o.name)} <small>${o.sp}</small></span>`).join('')}</div>`:''}`:`<details class="lp-d"><summary>${x.tasks.length} ${plural(x.tasks.length,'задача','задачи','задач')} · ${R(tot)} sp</summary><div class="lp-t">${x.tasks.map(o=>`<span>${esc(o.title||o.name)} <small>${o.sp}</small></span>`).join('')}</div></details>`):'<div class="lp-t"><span class="none2">задач пока нет</span></div>'}</div>`};
+  const hint=mon.map((n,i)=>`${n.slice(0,3).toLowerCase()} ${R(rows.reduce((a,x)=>a+x.m[i],0)/teamCap*100)}%`).join(' · ');
+  el.innerHTML=`<details class="loadfold"${ls.get('fold-load')==='0'?'':' open'}><summary><h2>Загрузка команды · декабрь–февраль <small>% — доля от возможного: ${CAP} sp в месяц на человека, ${ppl.length} чел. — ${teamCap} sp в месяц на команду. Задача делит свои sp поровну на свои месяцы.</small></h2><span class="sum-hint">${hint}</span></summary>
+  <div class="ltiles">${tiles}</div>
+  <div class="lpeople">${onlyFree?'':ppl.map(card).join('')}${free.tasks.length?card(free):''}</div></details>`}
+/* ---- assignees ---- */
+const peopleEl=document.getElementById('people');
+const PLUR={'дизайнер':'дизайнеры'};
+function drawPeople(){const g=new Map();AS.people.forEach(n=>{const r=AS.roles[n]||'';g.has(r)||g.set(r,[]);g.get(r).push(n)});
+  const cnt=n=>{const c=Object.values(AS.map).filter(v=>v===n).length;return c?`<span class="c" title="Карточек: ${c}">${c}</span>`:''};
+  if(peopleEl)peopleEl.innerHTML=`<span class="lbl">Исполнители</span>${[...g].map(([r,ns])=>`<div class="grp"><span class="role">${esc(ns.length>1?PLUR[r]||r:r)||'без роли'}</span><span class="names">${ns.map(n=>esc(n)+cnt(n)).join(', ')}</span></div>`).join('')||'<span class="role">пока никого</span>'}`;drawLoad()}
+B.addEventListener('change',e=>{const s=e.target.closest('.asg select');if(!s)return;
+  AS.map[s.dataset.k]=s.value;setDirty(true);drawPeople();render();syncAll()});
+drawPeople();
+document.getElementById('save').onclick=()=>{
+  const html=SRC.replace(/(<script id="cm-data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+cmJSON()+b)
+    .replace(/(<script id="as-data" type="application\/json">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+asJSON()+b);
+  const blob=new Blob([html],{type:'text/html;charset=utf-8'});const a=document.createElement('a');
+  const d=new Date();a.download=`design-board_${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.html`;
+  a.href=URL.createObjectURL(blob);document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+  setDirty(false);note('Файл сохранён — перешлите его коллегам')};
+document.getElementById('imp').onchange=async e=>{const f=e.target.files[0];e.target.value='';if(!f)return;
+  try{const t=await f.text();const m=t.match(/<script id="cm-data" type="application\/json">([\s\S]*?)<\/script>/);if(!m)throw 0;
+    const other=JSON.parse(m[1]);let n=0,na=0;
+    for(const k in other){const cur=CMS[k]=CMS[k]||[];const ids=new Set(cur.map(c=>c.id));for(const c of other[k])if(!ids.has(c.id)){cur.push(c);n++}cur.sort((a,b)=>a.t-b.t)}
+    const ma=t.match(/<script id="as-data" type="application\/json">([\s\S]*?)<\/script>/);
+    if(ma){const o=JSON.parse(ma[1]);for(const k in o.map||{})if(!AS.map[k]&&AS.people.includes(o.map[k])){AS.map[k]=o.map[k];na++}}
+    drawPeople();render();syncAll();if(n||na)setDirty(true);
+    note(n||na?`Добавлено комментариев: ${n}, назначений: ${na}`:'Нового в файле нет')}
+  catch(_){note('В этом файле нет данных доски')}};
+const hideTip=()=>{tip.hidden=true};
+document.addEventListener('mouseleave',hideTip);addEventListener('blur',hideTip);
+document.addEventListener('keydown',e=>{if(e.key==='Escape')hideTip()});
+B.addEventListener('focusout',()=>tip.hidden=true);
+addEventListener('scroll',()=>tip.hidden=true,{passive:true});
+document.getElementById('t-free').onclick=e=>{onlyFree=!onlyFree;e.currentTarget.setAttribute('aria-pressed',onlyFree);render();drawLoad();syncAll()};
+document.getElementById('t-cont').onclick=e=>{showCont=!showCont;e.currentTarget.setAttribute('aria-pressed',showCont);render();syncAll()};
+/* ---- story point examples ----
+   Чтобы добавить примеры к строке: положите файлы в папку examples/<id строки>/ и впишите их сюда.
+   id строки — атрибут data-ex у строки таблицы на вкладке Story points.
+   type: image (jpg/png/webp/gif), video (mp4/webm), pdf, link (Figma, Notion и т.п.). */
+const EXAMPLES={
+  'mail-trigger':[{src:'examples/letters/trigger-1.jpg',title:'Триггерное письмо'},{src:'examples/letters/trigger-2.jpg',title:'Триггерное письмо'}],
+  'mail-promo-short':[1,2,3].map(i=>({src:`examples/letters/promo-short-${i}.jpg`,title:'Промо короткое'})),
+  'mail-promo-mid':[1,2,3,4].map(i=>({src:`examples/letters/promo-mid-${i}.jpg`,title:'Промо среднее'})),
+  'mail-content':[1,2].map(i=>({src:`examples/letters/content-${i}.jpg`,title:'Контентное длинное'})),
+};
+const exType=x=>x.type||(/\.(mp4|webm|mov)$/i.test(x.src)?'video':/\.pdf$/i.test(x.src)?'pdf':/^https?:/i.test(x.src)?'link':'image');
+const exThumb=x=>exType(x)==='image'?`<img src="${esc(x.src)}" alt="" loading="lazy">`:`<span class="ic">${exType(x)==='link'?'ссылка':exType(x).toUpperCase()}</span>`;
+document.querySelectorAll('.sppage tr[data-ex]').forEach(tr=>{const list=EXAMPLES[tr.dataset.ex]||[],td=tr.cells[0];const d=document.createElement('div');d.className='ex';
+  d.innerHTML=list.length?`<button type="button" data-open="${tr.dataset.ex}"><span class="th">${list.slice(0,3).map(x=>exType(x)==='image'?`<img src="${esc(x.src)}" alt="" loading="lazy">`:'').join('')}</span>${list.length} ${plural(list.length,'пример','примера','примеров')}</button>`:'<span class="none" title="Добавьте материалы в EXAMPLES">примеров пока нет</span>';
+  td.appendChild(d)});
+const exv=document.getElementById('exv');let exList=[],exI=0,exFrom=null,exName='',exSp='';
+function exShow(i){exI=i;const x=exList[i],t=exType(x),st=document.getElementById('exv-stage');
+  document.getElementById('exv-t').textContent=exName;document.getElementById('exv-c').textContent=`${exSp} sp · пример ${i+1} из ${exList.length}`;
+  const o=document.getElementById('exv-open');o.href=x.src;o.hidden=t==='link';
+  st.innerHTML=t==='image'?`<img src="${esc(x.src)}" alt="${esc(x.title||exName)}">`:t==='video'?`<video src="${esc(x.src)}" controls></video>`:t==='pdf'?`<iframe src="${esc(x.src)}" title="${esc(x.title||'PDF')}"></iframe>`:`<a class="lnk" href="${esc(x.src)}" target="_blank" rel="noopener">Открыть ${esc(x.title||x.src)} ↗</a>`;
+  st.scrollTop=0;exv.querySelector('.prev').disabled=i===0;exv.querySelector('.next').disabled=i===exList.length-1;
+  document.querySelectorAll('#exv-strip button').forEach((b,k)=>b.setAttribute('aria-current',k===i))}
+function exOpen(id,from){exList=EXAMPLES[id]||[];if(!exList.length)return;exFrom=from;const tr=from.closest('tr');
+  exName=tr.cells[0].firstChild.textContent.trim();exSp=tr.cells[1].firstChild.textContent.trim();
+  document.getElementById('exv-strip').innerHTML=exList.length>1?exList.map((x,k)=>`<button type="button" data-k="${k}" aria-label="Пример ${k+1}">${exThumb(x)}</button>`).join(''):'';
+  exv.hidden=false;exShow(0);exv.querySelector('.exv-x').focus()}
+function exClose(){exv.hidden=true;document.getElementById('exv-stage').innerHTML='';exFrom&&exFrom.focus()}
+document.querySelector('.sppage').addEventListener('click',e=>{const b=e.target.closest('[data-open]');if(b)exOpen(b.dataset.open,b)});
+exv.addEventListener('click',e=>{if(e.target.closest('.exv-x'))return exClose();if(e.target.closest('.prev'))return exShow(Math.max(0,exI-1));if(e.target.closest('.next'))return exShow(Math.min(exList.length-1,exI+1));
+  const k=e.target.closest('[data-k]');if(k)return exShow(+k.dataset.k);if(e.target===exv)exClose()});
+document.addEventListener('keydown',e=>{if(exv.hidden)return;if(e.key==='Escape')exClose();if(e.key==='ArrowLeft')exShow(Math.max(0,exI-1));if(e.key==='ArrowRight')exShow(Math.min(exList.length-1,exI+1))});
+document.querySelectorAll('.spfold').forEach(d=>{if(ls.get('fold-'+d.dataset.fold)==='1')d.open=true;d.addEventListener('toggle',()=>ls.set('fold-'+d.dataset.fold,d.open?'1':'0'))});
+/* ---- process flows (from the team's schemes) ----
+   seq: массив шагов; шаг — {t:'текст', k:'d'|'o'|'start'|'end', sp:'оценка'} или {par:[seq, seq…]} — параллельные ветки */
+const FLOWS=[
+ {title:'Запуск performance',desc:'Тест статики, медийная РК, видео-креативы и видео в нейронке',seq:[
+  {t:'Запуск performance',k:'start'},
+  {t:'Синк по брифу: сроки, бюджет',k:'o'},
+  {t:'Брейншторм',k:'d',sp:'2'},
+  {t:'Этап копирайта',k:'o'},
+  {par:[
+   [{par:[[{t:'Тест статика',k:'start'}],[{t:'Медийная РК',k:'start'}]]},
+    {t:'Черновики key visual',k:'d',sp:'4–8'},{t:'Согласование',k:'o'},{t:'Правки и повторное согласование',k:'d',sp:'2'},
+    {par:[[{t:'Чистовая генерация в нейронке',k:'d',sp:'16'}],[{t:'ТЗ подрядчику на иллюстрации',k:'d',sp:'4–6'}]]},
+    {t:'Финальное согласование',k:'o'},{t:'Ресайзы',k:'d',sp:'2 / крео'},{t:'Передача файлов',k:'end'}],
+   [{t:'Видео-крео',k:'start'},
+    {par:[[{t:'Делаем раскадровку',k:'d'}],[{t:'Записываем закадр',k:'o'}],[{t:'Готовим пэкшоты',k:'d'}]]},
+    {t:'Отдаём ТЗ подрядчику',k:'d',sp:'8'},{t:'Согласование',k:'o'},{t:'Правки',k:'d'},{t:'Финальное согласование',k:'o'},{t:'Ресайзы',k:'d',sp:'2 / крео'},{t:'Передача файлов',k:'end'}],
+   [{t:'Видео-крео в нейронке',k:'start'},{t:'Готовим раскадровку',k:'d'},{t:'Согласовываем',k:'o'},{t:'Анимируем',k:'d',sp:'8'},{t:'Передача файлов',k:'end'}]
+  ]}]},
+ {title:'Задача от EdTech',desc:'Вебинар или курс: лендинг, презентация, материалы и картинки для бота',seq:[
+  {t:'Задача от EdTech',k:'start'},
+  {par:[[{t:'Вебинар',k:'o'}],[{t:'Курс',k:'o'}]]},
+  {t:'Синк по брифу проекта: сроки, бюджет',k:'o'},
+  {par:[
+   [{t:'Бриф на лендинг',k:'o'},{t:'Копирайт',k:'o'},{t:'Дизайн веб-версии',k:'d',sp:'6–20'},{t:'Правки дизайн / копирайт',k:'d',sp:'4'},{t:'Мобильная версия',k:'d'},{t:'Вёрстка с подрядчиком',k:'o'},{t:'Финальные правки в вёрстку',k:'d',sp:'2–4'}],
+   [{t:'Бриф на презентацию',k:'o'},{t:'Копирайт',k:'o'},{t:'Дизайн',k:'d',sp:'4–16'},{t:'Правки дизайн / копирайт',k:'d',sp:'2–4'}],
+   [{t:'Бриф на материалы',k:'o'},{t:'Копирайт',k:'o'},{t:'Дизайн',k:'d'}],
+   [{t:'Бриф на картинки для бота',k:'o'},{t:'Копирайт',k:'o'},{t:'Дизайн',k:'d'}]
+  ]},
+  {t:'Готово',k:'end'}]},
+ {title:'Проект-коллаборация',desc:'Спецпроекты с партнёрами',seq:[
+  {t:'Проект-коллаборация',k:'start'},
+  {t:'Обсуждение задачи на синке',k:'o'},
+  {par:[[{t:'Брейншторм вариантов',k:'d',sp:'2'}],[{t:'Сразу черновики',k:'d',sp:'4–8'}]]},
+  {t:'Согласование с партнёром',k:'o'},{t:'Согласование с партнёром',k:'o'},{t:'Финализация',k:'end'}]}
+];
+const flNode=x=>x.par?`<div class="fpar">${x.par.map(flSeq).join('')}</div>`:`<div class="fnode ${x.k||'o'}">${esc(x.t)}${x.sp?`<span class="spb">${esc(x.sp)} sp</span>`:''}</div>`;
+const flSeq=seq=>`<div class="fseq">${seq.map(flNode).join('')}</div>`;
+document.getElementById('flows').innerHTML=FLOWS.map((f,i)=>`<details class="flcard" data-flow="${i}"${ls.get('fold-flow-'+i)==='0'?'':' open'}><summary><h2>${esc(f.title)}</h2><span class="fl-desc">${esc(f.desc)}</span></summary><div class="flscroll">${flSeq(f.seq)}</div>${f.notes?`<div class="fnote">${f.notes.map(n=>`<span class="${n.q?'q':''}">${esc(n.t)}</span>`).join('')}</div>`:''}</details>`).join('');
+document.querySelectorAll('#flows details').forEach(d=>d.addEventListener('toggle',()=>ls.set('fold-flow-'+d.dataset.flow,d.open?'1':'0')));
+/* ---- strategy task deadlines (saved in this browser) ---- */
+let DL={};try{DL=JSON.parse(ls.get('str-deadlines')||'{}')||{}}catch(_){DL={}}
+let DONE={};try{DONE=JSON.parse(ls.get('str-done')||'{}')||{}}catch(_){DONE={}}
+/* task status icon: todo → doing → done (done is stored in DONE, shared with the corner checkbox) */
+let ST={};try{ST=JSON.parse(ls.get('str-status')||'{}')||{}}catch(_){ST={}}
+const STLBL={todo:'Не начато',doing:'В работе',done:'Сделано'};
+const statusOf=id=>DONE[id]?'done':(ST[id]==='doing'?'doing':'todo');
+const MONG=['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')};
+function dlBtn(id){const v=DL[id];if(!v)return `<button type="button" class="dl" data-dl="${id}">+ дедлайн</button>`;
+  const rg=/^(\d{4})-(\d\d)\.\.(\d{4})-(\d\d)$/.exec(v);if(rg){const MS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],y2=+rg[3],m2=+rg[4];
+    const end=new Date(y2,m2,0),endISO=y2+'-'+String(m2).padStart(2,'0')+'-'+String(end.getDate()).padStart(2,'0'),late=endISO<todayISO();
+    const lbl=(rg[1]===rg[3]?`${MS[rg[2]-1]} — ${MS[m2-1]} ${y2}`:`${MS[rg[2]-1]} ${rg[1]} — ${MS[m2-1]} ${y2}`);
+    return `<button type="button" class="dl set${late?' late':''}" data-dl="${id}" title="Нажмите, чтобы указать точную дату">${late?'просрочено · ':'в '}${lbl}</button>`}
+  const q=/^Q([1-4]) (\d{4})$/.exec(v);if(q){const end=q[2]+'-'+['03-31','06-30','09-30','12-31'][q[1]-1],late=end<todayISO();
+    return `<button type="button" class="dl set${late?' late':''}" data-dl="${id}" title="Нажмите, чтобы указать точную дату">${late?'просрочено · ':'в '}${v}</button>`}
+  const [y,m,d]=v.split('-').map(Number),late=v<todayISO();
+  return `<button type="button" class="dl set${late?' late':''}" data-dl="${id}" title="Нажмите, чтобы изменить">${late?'просрочено · ':'до '}${d} ${MONG[m-1]} ${y}</button>`}
+function drawDL(){document.querySelectorAll('.strlist>li').forEach(li=>{const id=li.dataset.task||(li.dataset.task='t-'+li.querySelector('b').textContent.trim());
+  if(!(id in DL)&&li.dataset.deadline)DL[id]=li.dataset.deadline;
+  const box=li.firstElementChild,b=box.querySelector('b');let row=box.querySelector('.dlrow');
+  if(!row){row=document.createElement('div');row.className='dlrow';b.replaceWith(row);row.appendChild(b);row.insertAdjacentHTML('beforeend','<span class="dlslot"></span>')}
+  const stt=statusOf(id),done=stt==='done';li.classList.toggle('done',done);li.classList.toggle('doing',stt==='doing');
+  let sb=li.querySelector(':scope>.stb');if(!sb){sb=document.createElement('button');sb.type='button';li.appendChild(sb)}
+  sb.className='stb '+stt;sb.dataset.st=id;sb.title=STLBL[stt]+' — нажмите, чтобы сменить статус';sb.setAttribute('aria-label','Статус: '+STLBL[stt]);
+  row.querySelector('.dlslot').innerHTML=done?'<span class="dnlbl">сделано</span>':dlBtn(id)})}
+document.querySelector('.strpage').addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b)return;const id=b.dataset.dl,slot=b.parentNode;
+  slot.innerHTML=`<span class="dlin"><input type="date" value="${/^\d{4}-/.test(DL[id]||'')?DL[id]:''}" aria-label="Дедлайн задачи"></span>`;const inp=slot.querySelector('input');inp.focus();try{inp.showPicker&&inp.showPicker()}catch(_){}
+  let done=false;const fin=save=>{if(done)return;done=true;if(save){if(inp.value||!/^(Q[1-4] |\d{4}-\d\d\.\.)/.test(DL[id]||''))DL[id]=inp.value||'';ls.set('str-deadlines',JSON.stringify(DL))}drawDL()};
+  inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();fin(true)}if(ev.key==='Escape'){ev.preventDefault();fin(false)}});
+  inp.addEventListener('change',()=>{});inp.addEventListener('blur',()=>fin(true))});
+/* plan steps inside a task can be ticked off too */
+let STEPS={};try{STEPS=JSON.parse(ls.get('str-steps')||'{}')||{}}catch(_){STEPS={}}
+function drawSteps(){document.querySelectorAll('.strlist>li ol.wsl').forEach(ol=>{const tid=ol.closest('.strlist>li').dataset.task;
+  [...ol.children].forEach((li,i)=>{const k=tid+'#'+i;if(!li.querySelector('.stp')){const w=document.createElement('span');w.className='stx';while(li.firstChild)w.appendChild(li.firstChild);li.appendChild(w);li.insertAdjacentHTML('afterbegin',`<label class="stp"><input type="checkbox" data-step="${k}" aria-label="Шаг выполнен"><span></span></label>`)}
+    const on=!!STEPS[k];li.querySelector('[data-step]').checked=on;li.classList.toggle('stdone',on)})})}
+document.querySelector('.strpage').addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const id=b.dataset.st,cur=statusOf(id);
+  if(cur==='todo'){ST[id]='doing'}else if(cur==='doing'){DONE[id]=1}else{delete DONE[id];ST[id]='todo'}
+  ls.set('str-status',JSON.stringify(ST));ls.set('str-done',JSON.stringify(DONE));drawDL()});
+document.querySelector('.strpage').addEventListener('change',e=>{const c=e.target.closest('[data-step]');if(!c)return;if(c.checked)STEPS[c.dataset.step]=1;else delete STEPS[c.dataset.step];ls.set('str-steps',JSON.stringify(STEPS));drawSteps()});
+drawSteps();
+drawDL();
+/* ---- vacations (saved in this browser) ---- */
+let VAC={};try{VAC=JSON.parse(ls.get('vacations')||'{}')||{}}catch(_){VAC={}}
+/* people shown only on the vacations tab (not assignees) */
+const VAC_EXTRA={'Лера Перескокова':'дизайнер'};
+/* vacations written into the file; each is added once per browser, then edited there */
+const VAC_FILE=[{id:'lera-2026-11',n:'Лера Перескокова',s:'2026-11-09',e:'2026-11-15'},{id:'tanya-2026-11',n:'Татьяна Баженова',s:'2026-11-27',e:'2026-12-06'},{id:'anya-off-2026-11',n:'Аня Киселева',s:'2026-11-26',e:'2026-11-27',k:'off'},{id:'anya-off-2026-12a',n:'Аня Киселева',s:'2026-12-03',e:'2026-12-04',k:'off'},{id:'anya-off-2026-12b',n:'Аня Киселева',s:'2026-12-07',e:'2026-12-07',k:'off'},{id:'nastya-off-2026-10',n:'Настя Шереметьева',s:'2026-10-29',e:'2026-10-30',k:'off'}];
+{let seen=[];try{seen=JSON.parse(ls.get('vac-seeded')||'[]')}catch(_){}
+ VAC_FILE.forEach(v=>{if(seen.includes(v.id))return;(VAC[v.n]=VAC[v.n]||[]).push(v.k?{s:v.s,e:v.e,k:v.k}:{s:v.s,e:v.e});seen.push(v.id)});
+ ls.set('vac-seeded',JSON.stringify(seen));ls.set('vacations',JSON.stringify(VAC))}
+const vacPeople=()=>[...AS.people,...Object.keys(VAC_EXTRA).filter(n=>!AS.people.includes(n))];
+const vacRole=n=>AS.roles[n]||VAC_EXTRA[n]||'';
+const V0=new Date('2026-10-01'),V1=new Date('2027-01-01'),VSPAN=V1-V0;
+const vp=d=>Math.max(0,Math.min(100,(new Date(d)-V0)/VSPAN*100));
+const vfd=d=>{const [y,m,dd]=d.split('-').map(Number);return dd+' '+MON[m-1]};
+const vdays=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5)+1;
+function drawVac(){const el=document.getElementById('vac');const t=todayISO();
+  const months=[['Октябрь','2026-10-01'],['Ноябрь','2026-11-01'],['Декабрь','2026-12-01']];
+  const head=`<span class="vh">Сотрудник</span><div class="vh vline">${months.map(([n,d])=>`<i class="vm" style="left:${vp(d)}%"><span>${n}</span></i>`).join('')}</div>`;
+  el.innerHTML=`<div class="vgrid">${head}${vacPeople().map(n=>{const list=(VAC[n]||[]).slice().sort((a,b)=>a.s<b.s?-1:1);const total=list.reduce((a,v)=>a+vdays(v.s,v.e),0);
+    return `<div class="vwho"><b>${esc(n)}</b><small>${esc(vacRole(n))}${total?` · ${total} ${plural(total,'день','дня','дней')}`:''}</small>
+      <div class="vchips">${list.map(v=>`<span class="vchip${v.k==='off'?' off':''}">${v.k==='off'?'day off · ':''}${vfd(v.s)}${v.e!==v.s?' — '+vfd(v.e):''}<button type="button" data-vdel="${esc(n)}|${v.s}|${v.e}" aria-label="Удалить отпуск">×</button></span>`).join('')}<button type="button" class="vadd" data-vadd="${esc(n)}">+ отпуск</button></div></div>
+      <div class="vline">${months.map(([,d])=>`<i class="vm" style="left:${vp(d)}%"></i>`).join('')}${list.map(v=>{const a=vp(v.s),b=vp(new Date(new Date(v.e).getTime()+864e5).toISOString().slice(0,10));return b>a?`<i class="vb${v.k==='off'?' off':''}" style="left:${a}%;width:${b-a}%" title="${vfd(v.s)} — ${vfd(v.e)}"></i>`:''}).join('')}${t>='2026-10-01'&&t<'2027-01-01'?`<i class="vt" style="left:${vp(t)}%" title="Сегодня"></i>`:''}</div>`}).join('')}</div>`}
+const saveVac=()=>{ls.set('vacations',JSON.stringify(VAC));drawVac()};
+document.getElementById('vac').addEventListener('click',e=>{
+  const d=e.target.closest('[data-vdel]');if(d){const [n,s,en]=d.dataset.vdel.split('|');VAC[n]=(VAC[n]||[]).filter(v=>!(v.s===s&&v.e===en));if(!VAC[n].length)delete VAC[n];return saveVac()}
+  const a=e.target.closest('[data-vadd]');if(a){const n=a.dataset.vadd;a.outerHTML=`<span class="vform" data-vn="${esc(n)}"><input type="date" class="vs" aria-label="Начало отпуска"> — <input type="date" class="ve" aria-label="Конец отпуска"><button type="button" class="ok">Добавить</button><button type="button" class="cancel">Отмена</button></span>`;document.querySelector('.vform .vs').focus();return}
+  if(e.target.closest('.vform .cancel'))return drawVac();
+  if(e.target.closest('.vform .ok')){const f=e.target.closest('.vform'),s=f.querySelector('.vs').value;let en=f.querySelector('.ve').value||s;if(!s)return f.querySelector('.vs').focus();if(en<s)[en]=[s];(VAC[f.dataset.vn]=VAC[f.dataset.vn]||[]).push({s,e:en});saveVac()}});
+document.getElementById('vac').addEventListener('keydown',e=>{const f=e.target.closest('.vform');if(!f)return;if(e.key==='Enter'){e.preventDefault();f.querySelector('.ok').click()}if(e.key==='Escape')drawVac()});
+drawVac();
+/* ---- task details popup ---- */
+const tkbg=document.getElementById('tkbg'),tk=document.getElementById('tk');let tkFrom=null;
+const PRN={High:'Высокий',Medium:'Средний',Low:'Низкий'};
+function renderBlocks(bl){let out='',run=null;
+  const close=()=>{if(run){out+=`</${run}>`;run=null}};
+  for(const b of bl){const k=b[0];
+    if(k==='ul'||k==='ol'){if(run!==k){close();out+=`<${k} class="tkl">`;run=k}out+=`<li style="margin-left:${(b[2]||0)*18}px">${b[1]}</li>`}
+    else{close();out+=k==='h'?`<h4>${b[1]}</h4>`:`<p>${b[1]}</p>`}}
+  close();return out}
+function blocksToText(bl){const t=document.createElement('div');return (bl||[]).map(b=>{t.innerHTML=String(b[1]).replace(/<br\s*\/?>/g,'\n');const x=t.textContent.trim();return b[0]==='ul'||b[0]==='ol'?'  '.repeat(b[2]||0)+'• '+x:x}).join('\n')}
+function descHTML(o){const k=key(o),ov=DESCO[k];
+  const body=ov!==undefined?`<div class="tkbody"><p>${esc(ov).replace(/\n{2,}/g,'</p><p>').replace(/\n/g,'<br>')}</p></div>`:(o.desc&&o.desc.length?`<div class="tkbody">${renderBlocks(o.desc)}</div>`:`<div class="tkdesc none">${o.note?esc(o.note):'Описание задачи в Notion не заполнено.'}</div>`);
+  return `<div class="tkdh"><span>Описание${ov!==undefined?' · отредактировано':''}</span><button type="button" data-tkedit="${esc(k)}">Править</button></div>${body}`}
+function openTk(card){const o=DATA[+card.dataset.i];if(!o)return;tkFrom=card;
+  const who=AS.map[key(o)]||o.who||'',row=(t,v)=>v&&v!=='—'?`<dt>${t}</dt><dd>${v}</dd>`:'';
+  const pr=PRN[o.prioN]||PRN[o.prio]||'';
+  const facts=[period(o),SL[o.status]||o.status,who&&('Исполнитель: '+who),o.sp&&('≈ '+o.sp+' sp'+(o.spGuess?' (уточнить)':''))].filter(Boolean).map(esc).join(' · ');
+  tk.setAttribute('style',teamStyle(o.team));
+  tk.innerHTML=`<header><h2 id="tk-t">${esc(o.title||o.name)}</h2><button class="x" type="button" aria-label="Закрыть">×</button></header>
+  <div class="tkteam">${esc(o.team)}</div><div class="tkfacts">${facts}${od(o)?' · <span style="color:var(--red)">срок прошёл</span>':''}</div>
+  ${descHTML(o)}
+  <details class="tkprops"><summary>Свойства из Notion</summary><dl>${row('Ответственный',esc(o.owner||''))}${row('Цель',esc([o.goal,o.target&&o.target!=='-'?o.target:''].filter(Boolean).join(' · ')))}
+  ${row('Этап воронки',esc(o.stage||''))}${row('Тип',esc(o.type||''))}${row('Приоритет',esc(pr))}${row('Бюджет',esc(o.budget&&o.budget!=='0'?o.budget:''))}
+  ${row('Нужно',esc((o.res||[]).join(', ')))}</dl></details>`;
+  tkbg.hidden=false;tk.scrollTop=0;tk.querySelector('.x').focus()}
+tk.addEventListener('click',e=>{
+  const ed=e.target.closest('[data-tkedit]');
+  if(ed){const o=DATA[+tkFrom.dataset.i],k=key(o),cur=DESCO[k]!==undefined?DESCO[k]:blocksToText(o.desc);
+    const box=tk.querySelector('.tkbody,.tkdesc');const ta=document.createElement('textarea');ta.className='tkta';ta.id='tk-ta';ta.setAttribute('aria-label','Описание задачи');ta.value=cur;
+    const act=document.createElement('div');act.className='tkact';act.innerHTML=`<button type="button" class="ok" data-tksave>Сохранить</button><button type="button" data-tkcancel>Отмена</button>${DESCO[k]!==undefined?'<button type="button" data-tkrevert>Вернуть из Notion</button>':''}`;
+    box.replaceWith(ta);ta.after(act);ed.hidden=true;ta.focus();return}
+  const save=e.target.closest('[data-tksave]'),rev=e.target.closest('[data-tkrevert]'),can=e.target.closest('[data-tkcancel]');
+  if(save||rev||can){const o=DATA[+tkFrom.dataset.i],k=key(o);
+    if(save){const v=tk.querySelector('#tk-ta').value.trim();const base=blocksToText(o.desc).trim();if(!v||v===base)delete DESCO[k];else DESCO[k]=v}
+    if(rev)delete DESCO[k];
+    ls.set('board-desc',JSON.stringify(DESCO));openTk(tkFrom)}});
+function closeTk(){tkbg.hidden=true;tk.innerHTML='';if(tkFrom&&document.body.contains(tkFrom))tkFrom.focus();tkFrom=null}
+tkbg.addEventListener('click',e=>{if(e.target===tkbg||e.target.closest('.x'))closeTk()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!tkbg.hidden){e.stopPropagation();closeTk()}});
+B.addEventListener('click',e=>{const c=e.target.closest('.card');if(!c||e.target.closest('.asg,.cbtn,button.sp,.sp-in,.dt,.dt-in')||document.body.classList.contains('editing'))return;openTk(c)});
+B.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=e.target;if(!c.classList||!c.classList.contains('card'))return;e.preventDefault();openTk(c)});
+/* ---- Notion update and Q1 planning summary ---- */
+(function(){
+ const snap=window.NOTION_SNAPSHOT,panel=document.getElementById('updrep');if(!panel)return;
+ const when=snap&&snap.fetchedAt?new Date(snap.fetchedAt).toLocaleString('ru-RU',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit',timeZone:'Europe/Moscow'}):'';
+ panel.hidden=false;
+ panel.innerHTML=`<div class="notion-plan-head"><strong>Digital media & Performance · подготовка Q1 2027</strong><span id="sync-info" class="hint">Notion · ${esc(when)}</span></div>
+ <p style="margin:8px 0">Декабрь: банковский оффер, ПТСР, медийная реклама и возможные дополнительные креативы — 4 пункта для подготовки к январским запускам.</p>
+ <p style="margin:8px 0">Переносы из Notion: парная терапия — январь–февраль; мобилка — ориентировочно февраль, в январе не запускается.</p>
+ <p class="hint" style="margin:8px 0">Точные сроки и объём требуют подтверждения. Задачи без оценки sp показаны отдельно и не входят в проценты загрузки.</p>
+ <a href="https://app.notion.com/p/40043fc4c39380499cb3dd542f3ff94b" target="_blank" rel="noopener">Планирование Q1 2027 в Notion ↗</a>`;
+})();
+/* ---- Brand media: product / communication part switcher ---- */
+(function(){const card=document.getElementById('str-brandmedia');if(!card)return;
+  card.querySelectorAll('.bmpart').forEach(p=>{if(!p.querySelector('.strlist>li'))p.innerHTML='<div class="bmempty">Задач пока нет</div>'});
+  const set=v=>{if(v!=='product'&&v!=='comm')v='product';
+    card.querySelectorAll('.bmpart').forEach(p=>p.hidden=p.dataset.part!==v);
+    card.querySelectorAll('[data-bm]').forEach(b=>b.setAttribute('aria-selected',b.dataset.bm===v));ls.set('bm-part',v)};
+  card.querySelector('.bmseg').addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(b)set(b.dataset.bm)});
+  set(ls.get('bm-part'))})();
+/* ---- text editing (strategy tasks, card titles) ---- */
+let TE={};try{TE=JSON.parse(ls.get('text-edits')||'{}')||{}}catch(_){TE={}}
+const OKT=new Set(['B','STRONG','I','EM','BR','A']);
+function cleanHTML(root){const out=document.createElement('div');
+  (function walk(src,dst){src.childNodes.forEach(n=>{
+    if(n.nodeType===3){dst.appendChild(document.createTextNode(n.nodeValue))}
+    else if(n.nodeType===1){const t=n.tagName;
+      if(t==='A'){const h=n.getAttribute('href')||'';if(/^https?:/i.test(h)){const a=document.createElement('a');a.href=h;a.target='_blank';a.rel='noopener';walk(n,a);dst.appendChild(a)}else walk(n,dst)}
+      else if(OKT.has(t)){const e=document.createElement(t==='STRONG'?'b':t==='EM'?'i':t.toLowerCase());if(t!=='BR')walk(n,e);dst.appendChild(e)}
+      else{if(t==='DIV'||t==='P')dst.appendChild(document.createElement('br'));walk(n,dst)}}})})(root,out);
+  return out.innerHTML.replace(/^(<br>)+|(<br>)+$/g,'').trim()}
+function initEditables(){document.querySelectorAll('.strpage .strlist>li[data-task]').forEach(li=>{const tid=li.dataset.task;
+  const reg=(el,id,single)=>{if(!el||el.dataset.eid)return;el.classList.add('et');el.dataset.eid=tid+'|'+id;if(single)el.dataset.single='1';el.dataset.orig=el.innerHTML;
+    if(TE[el.dataset.eid]!==undefined){el.innerHTML=TE[el.dataset.eid];el.classList.add('edited')}};
+  reg(li.querySelector(':scope>div>.dlrow>b')||li.querySelector(':scope>div>b'),'t',true);
+  li.querySelectorAll('.strgoal').forEach((g,gi)=>{
+    [...g.childNodes].forEach((n,ni)=>{if(n.nodeType===3&&n.nodeValue.trim()){const sp=document.createElement('et-t');sp.textContent=n.nodeValue;n.replaceWith(sp);reg(sp,'g'+gi+'t'+ni)}else if(n.nodeType===1&&n.tagName==='ET-T')reg(n,'g'+gi+'t'+ni)});
+    g.querySelectorAll(':scope>ul>li').forEach((it,ii)=>reg(it,'g'+gi+'i'+ii))});
+  li.querySelectorAll('ol.wsl>li>.stx').forEach((x,k)=>reg(x,'s'+k))})}
+initEditables();
+document.querySelectorAll('.strpage .strgoal').forEach((g,i)=>{const l=g.firstElementChild;if(!l||l.tagName!=='SPAN'||!/^План/.test(l.textContent.trim()))return;g.classList.add('fold');const k='fold-plan-'+(g.closest('li[data-task]')||{dataset:{}}).dataset.task;
+  if(ls.get(k)==='1')g.classList.add('shut');
+  l.onclick=()=>{g.classList.toggle('shut');ls.set(k,g.classList.contains('shut')?'1':'0')}});
+function commitEt(el){const id=el.dataset.eid;let h=cleanHTML(el);
+  if(!h)h=TE[id]!==undefined?TE[id]:el.dataset.orig;
+  if(h===el.dataset.orig.trim()||h===el.dataset.orig){delete TE[id];el.classList.remove('edited');el.innerHTML=el.dataset.orig}
+  else{TE[id]=h;el.classList.add('edited');el.innerHTML=h}
+  ls.set('text-edits',JSON.stringify(TE))}
+const strp=document.querySelector('.strpage');
+strp.addEventListener('focusout',e=>{const el=e.target.closest&&e.target.closest('.et');if(el)commitEt(el)});
+strp.addEventListener('keydown',e=>{const el=e.target.closest&&e.target.closest('.et');if(!el)return;
+  if(e.key==='Enter'&&el.dataset.single){e.preventDefault();el.blur()}
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();el.innerHTML=TE[el.dataset.eid]!==undefined?TE[el.dataset.eid]:el.dataset.orig;el.blur()}});
+/* card titles on the board */
+function setEditableBoard(){const on=document.body.classList.contains('editing');document.querySelectorAll('.card h3').forEach(h=>{if(on)h.setAttribute('contenteditable','true');else h.removeAttribute('contenteditable')})}
+B.addEventListener('focusout',e=>{const h=e.target.closest&&e.target.closest('.card h3[contenteditable]');if(!h)return;
+  const c=h.closest('.card'),o=DATA[+c.dataset.i];if(!o)return;const k=key(o),v=h.textContent.replace(/\s+/g,' ').trim(),base=o.t0||o.name;
+  if(!v||v===base){delete TT[k];o.title=o.t0;h.textContent=o.title||o.name}else{TT[k]=v;o.title=v;h.textContent=v}
+  ls.set('board-titles',JSON.stringify(TT));drawLoad()});
+B.addEventListener('keydown',e=>{const h=e.target.closest&&e.target.closest('.card h3[contenteditable]');if(!h)return;
+  if(e.key==='Enter'){e.preventDefault();h.blur()}
+  if(e.key==='Escape'){e.preventDefault();e.stopPropagation();const o=DATA[+h.closest('.card').dataset.i];h.textContent=o.title||o.name;h.blur()}});
+/* edit mode switch */
+function setEdit(on){document.body.classList.toggle('editing',on);document.getElementById('t-edit').setAttribute('aria-pressed',on);document.getElementById('editbar').hidden=!on;
+  document.querySelectorAll('.et').forEach(el=>{if(on)el.setAttribute('contenteditable','true');else el.removeAttribute('contenteditable')});setEditableBoard();if(!on&&document.activeElement&&document.activeElement.blur)document.activeElement.blur()}
+document.getElementById('t-edit').onclick=()=>setEdit(!document.body.classList.contains('editing'));
+document.getElementById('eb-done').onclick=()=>setEdit(false);
+let rstArm=0;document.getElementById('eb-reset').onclick=e=>{const b=e.currentTarget;
+  if(!rstArm){rstArm=setTimeout(()=>{rstArm=0;b.textContent='Сбросить правки текста'},4000);b.textContent='Точно сбросить всё?';return}
+  clearTimeout(rstArm);rstArm=0;b.textContent='Сбросить правки текста';
+  TE={};TT={};DESCO={};['text-edits','board-titles','board-desc'].forEach(k=>ls.set(k,'{}'));
+  document.querySelectorAll('.et').forEach(el=>{el.innerHTML=el.dataset.orig;el.classList.remove('edited')});
+  ALL.forEach(o=>{o.title=o.t0});render();syncAll();drawLoad()};
+/* ---- view switcher ---- */
+const VIEWS=['board','sp','flow','b2b','strategy','vac'];
+let curView='board';
+function setView(v){if(!VIEWS.includes(v))v='board';curView=v;
+  document.querySelectorAll(VIEWS.map(x=>'.v-'+x).join(',')).forEach(e=>e.hidden=!e.classList.contains('v-'+v));
+  document.querySelectorAll('.tabs [data-view]').forEach(b=>b.setAttribute('aria-selected',(b.dataset.group||b.dataset.view).split(' ').includes(v)));
+  document.querySelectorAll('.subtabs [data-sub]').forEach(b=>b.setAttribute('aria-selected',b.dataset.sub===v));
+  const u=document.getElementById('updrep');if(u)u.hidden=!(v==='board'&&u.innerHTML.trim());
+  try{history.replaceState(null,'',v==='board'?location.pathname+location.search:'#'+v)}catch(_){}}
+document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;
+  const g=(b.dataset.group||'').split(' ');if(g.length>1&&g.includes(curView))return;const last=ls.get('sub-board');setView(g.length>1?(last&&g.includes(last)?last:g[0]):b.dataset.view)});
+document.querySelector('.subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;ls.set('sub-board',b.dataset.sub);setView(b.dataset.sub)});
+setView(location.hash.slice(1)||'board');
+updTotal();
+try{render()}catch(err){B.textContent='Ошибка: '+err.message}
+
+/* Keep independent strategy columns compact after text, tab and plan changes. */
+(function(){
+ const grid=document.querySelector('.strgrid');if(!grid)return;
+ let frame=0;
+ function schedule(){cancelAnimationFrame(frame);frame=requestAnimationFrame(()=>{
+  if(!grid.getClientRects().length)return;
+  grid.querySelectorAll(':scope>.strcard').forEach(card=>{
+   const span=Math.ceil(card.getBoundingClientRect().height+16);
+   if(card.style.gridRowEnd!=='span '+span)card.style.gridRowEnd='span '+span;
+  });
+ });}
+ const observer=new ResizeObserver(schedule);observer.observe(grid);
+ grid.querySelectorAll(':scope>.strcard').forEach(card=>observer.observe(card));
+ document.fonts.ready.then(schedule);schedule();
+})();
+</script>
