@@ -1071,6 +1071,15 @@ B.addEventListener('click',e=>{const btn=e.target.closest('.cbtn');
 function note(t){const n=document.getElementById('note');n.textContent=t;n.hidden=false;clearTimeout(note.t);note.t=setTimeout(()=>n.hidden=true,3000)}
 /* ---- file-based comments ---- */
 const pop=document.getElementById('pop');let popKey=null,dirty=false;
+/* Published task highlights: apply each published revision once, then retain local edits. */
+window.BOARD_SEED = {"str-status":"{\"marketing-tilda-builder\":\"doing\",\"marketing-email-html\":\"doing\",\"marketing-resize-plugin\":\"doing\",\"b2b-deck-builder\":\"doing\",\"b2b-landing-builder\":\"todo\",\"social-ai-post-templates\":\"todo\",\"brandmedia-vectorization-plugin\":\"todo\",\"community-ai-layout\":\"doing\",\"learning-workshops\":\"todo\",\"learning-ai-animation-course\":\"todo\",\"marketing-producer-audit\":\"todo\",\"brandmedia-usability\":\"doing\",\"brandmedia-hero-slider\":\"todo\",\"brandmedia-navigation\":\"todo\",\"brandmedia-faq\":\"todo\",\"brandmedia-medsi\":\"todo\",\"brandmedia-csat\":\"todo\",\"brandmedia-cards-block\":\"todo\",\"brandmedia-quote-block\":\"todo\",\"social-components\":\"doing\",\"social-guides\":\"todo\",\"social-notion\":\"todo\",\"community-branding\":\"todo\",\"learning-branding\":\"todo\",\"branding-research\":\"todo\",\"learning-expert-webinars\":\"todo\",\"education-b2c-courses\":\"todo\",\"education-b2t-courses\":\"todo\",\"brandmedia-guidebook\":\"doing\",\"brandmedia-covers\":\"todo\",\"brandmedia-article-illustrations\":\"todo\",\"brandmedia-about-photos\":\"todo\",\"brandmedia-bullets\":\"todo\",\"brandmedia-hero-rubrics\":\"todo\"}","str-done":"{}","str-steps":"{\"b2b-deck-builder#0\":0,\"b2b-deck-builder#1\":1,\"b2b-deck-builder#2\":1,\"b2b-deck-builder#3\":0,\"b2b-deck-builder#4\":0,\"learning-workshops#0\":1,\"learning-workshops#1\":0,\"learning-workshops#2\":0,\"learning-branding#0\":0,\"learning-branding#1\":0,\"learning-branding#2\":0,\"learning-branding#3\":0,\"learning-branding#4\":0}"};
+try {
+  const revision = '2026-12-09-highlights-v1';
+  if (localStorage.getItem('board-published-revision') !== revision) {
+    for (const [key, value] of Object.entries(window.BOARD_SEED)) localStorage.setItem(key, value);
+    localStorage.setItem('board-published-revision', revision);
+  }
+} catch (_) {}
 const ls={get:k=>{try{const v=localStorage.getItem(k);if(v!==null)return v}catch(_){}const d=window.BOARD_SEED;return d&&d[k]!==undefined?d[k]:null},set:(k,v)=>{try{localStorage.setItem(k,v)}catch(_){}}};
 /* assignments and comments are kept in this browser between reloads */
 const TEAM_REN={'Growth и промо':'Digital media & Performance','CRM':'Growth','Продуктовый маркетинг':'New products','PR и спецпроекты':'Brand & PR'};
