@@ -410,6 +410,19 @@ body.editing .card{cursor:default}
 .asg:focus-within{outline:2px solid var(--blue);outline-offset:1px}
 .asg select:focus{outline:none}
 .foot{padding-inline:24px;padding-block:0 28px;color:var(--muted);font-size:12px;max-width:100ch}
+
+.strategy-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:12px}
+.strategy-toolbar .stlegend{margin-left:auto}
+.quarter-filter{width:350px;max-width:100%;font-size:12px;color:var(--ink)}
+.quarter-filter-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
+.quarter-filter output{font-weight:500}
+.quarter-filter input{display:block;width:100%;margin:0;accent-color:var(--edu-brand);cursor:pointer}
+.quarter-ticks{display:flex;justify-content:space-between;margin-top:3px}
+.quarter-ticks button{font:inherit;border:0;background:transparent;color:var(--muted);padding:3px 4px;cursor:pointer;border-radius:5px}
+.quarter-ticks button[aria-pressed="true"]{background:var(--edu-card-blue);color:var(--ink)}
+.quarter-filter small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.v-strategy .quarter-hidden{display:none!important}
+.quarter-empty{padding:24px;text-align:center;color:var(--muted);background:var(--sheet);border-radius:16px}
 </style>
 <style id="education-theme">
 /* Education brand: Presentation constructor/src/app/globals.css and EduSlides.module.css.
@@ -764,7 +777,16 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
   <div id="flows"></div>
 </main>
 <main class="strpage v-strategy" hidden>
+  <div class="strategy-toolbar">
+    <div class="quarter-filter">
+      <div class="quarter-filter-head"><label for="strategy-quarter">Квартал · 2027</label><output id="strategy-quarter-label" for="strategy-quarter">Все кварталы</output></div>
+      <input id="strategy-quarter" type="range" min="0" max="4" step="1" value="0" aria-label="Квартал дизайн-стратегии за 2027 год" aria-valuetext="Все кварталы">
+      <div class="quarter-ticks"><button type="button" data-quarter="0" aria-pressed="true">Все</button><button type="button" data-quarter="1" aria-pressed="false">Q1</button><button type="button" data-quarter="2" aria-pressed="false">Q2</button><button type="button" data-quarter="3" aria-pressed="false">Q3</button><button type="button" data-quarter="4" aria-pressed="false">Q4</button></div>
+      <small>По дедлайну · задачи без срока видны во всех кварталах</small>
+    </div>
   <div class="stlegend"><span><i class="stb todo"></i>не начато</span><span><i class="stb doing"></i>в работе</span><span><i class="stb done"></i>сделано</span></div>
+  </div>
+  <div class="quarter-empty" id="strategy-quarter-empty" hidden>На этот квартал задач нет</div>
   <div class="strgrid">
     <section class="strcard" id="str-marketing"><h2>Маркетинг</h2>
       <h3>Задачи</h3>
@@ -1336,6 +1358,39 @@ function dlBtn(id){const v=DL[id];if(!v)return `<button type="button" class="dl"
     return `<button type="button" class="dl set${late?' late':''}" data-dl="${id}" title="Нажмите, чтобы указать точную дату">${late?'просрочено · ':'в '}${v}</button>`}
   const [y,m,d]=v.split('-').map(Number),late=v<todayISO();
   return `<button type="button" class="dl set${late?' late':''}" data-dl="${id}" title="Нажмите, чтобы изменить">${late?'просрочено · ':'до '}${d} ${MONG[m-1]} ${y}</button>`}
+/* Strategy quarter filter: date deadlines and month ranges, with undated work retained. */
+function applyStrategyQuarter(){
+  const slider=document.getElementById('strategy-quarter');if(!slider)return;
+  const quarter=Number(slider.value),year=2027;
+  const label=quarter?'Q'+quarter+' · '+year:'Все кварталы';
+  document.getElementById('strategy-quarter-label').textContent=label;
+  slider.setAttribute('aria-valuetext',label);
+  document.querySelectorAll('[data-quarter]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.quarter)===quarter));
+  const start=year+'-'+String(quarter*3-2).padStart(2,'0')+'-01';
+  const end=year+'-'+String(quarter*3).padStart(2,'0')+'-31';
+  document.querySelectorAll('.v-strategy .strlist>li').forEach(li=>{
+    const deadline=DL[li.dataset.task]||'';let match=true;
+    if(quarter&&deadline){
+      const q=/^Q([1-4]) (\d{4})$/.exec(deadline);
+      const range=/^(\d{4}-\d{2})\.\.(\d{4}-\d{2})$/.exec(deadline);
+      if(q)match=Number(q[1])===quarter&&Number(q[2])===year;
+      else if(range)match=range[1]+'-01'<=end&&range[2]+'-31'>=start;
+      else if(/^\d{4}-\d{2}-\d{2}$/.test(deadline))match=deadline>=start&&deadline<=end;
+    }
+    li.classList.toggle('quarter-hidden',!match);
+  });
+  let shown=0;
+  document.querySelectorAll('.v-strategy .strcard').forEach(card=>{
+    const lists=[...card.querySelectorAll('.strlist')].filter(list=>!list.closest('.bmpart[hidden]'));
+    const hasTasks=lists.some(list=>list.querySelector(':scope>li:not(.quarter-hidden)'));
+    const hide=!!quarter&&!hasTasks;card.classList.toggle('quarter-hidden',hide);if(!hide)shown++;
+  });
+  document.getElementById('strategy-quarter-empty').hidden=shown>0;
+}
+const quarterSlider=document.getElementById('strategy-quarter');
+quarterSlider.value=['0','1','2','3','4'].includes(ls.get('strategy-quarter'))?ls.get('strategy-quarter'):'0';
+quarterSlider.addEventListener('input',()=>{ls.set('strategy-quarter',quarterSlider.value);applyStrategyQuarter()});
+document.querySelectorAll('[data-quarter]').forEach(b=>b.addEventListener('click',()=>{quarterSlider.value=b.dataset.quarter;ls.set('strategy-quarter',quarterSlider.value);applyStrategyQuarter()}));
 function drawDL(){document.querySelectorAll('.strlist>li').forEach(li=>{const id=li.dataset.task||(li.dataset.task='t-'+li.querySelector('b').textContent.trim());
   if(!(id in DL)&&li.dataset.deadline)DL[id]=li.dataset.deadline;
   const box=li.firstElementChild,b=box.querySelector('b');let row=box.querySelector('.dlrow');
@@ -1343,7 +1398,7 @@ function drawDL(){document.querySelectorAll('.strlist>li').forEach(li=>{const id
   const stt=statusOf(id),done=stt==='done';li.classList.toggle('done',done);li.classList.toggle('doing',stt==='doing');
   let sb=li.querySelector(':scope>.stb');if(!sb){sb=document.createElement('button');sb.type='button';li.appendChild(sb)}
   sb.className='stb '+stt;sb.dataset.st=id;sb.title=STLBL[stt]+' — нажмите, чтобы сменить статус';sb.setAttribute('aria-label','Статус: '+STLBL[stt]);
-  row.querySelector('.dlslot').innerHTML=done?'<span class="dnlbl">сделано</span>':dlBtn(id)})}
+  row.querySelector('.dlslot').innerHTML=done?'<span class="dnlbl">сделано</span>':dlBtn(id)});applyStrategyQuarter()}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b)return;const id=b.dataset.dl,slot=b.parentNode;
   slot.innerHTML=`<span class="dlin"><input type="date" value="${/^\d{4}-/.test(DL[id]||'')?DL[id]:''}" aria-label="Дедлайн задачи"></span>`;const inp=slot.querySelector('input');inp.focus();try{inp.showPicker&&inp.showPicker()}catch(_){}
   let done=false;const fin=save=>{if(done)return;done=true;if(save){if(inp.value||!/^(Q[1-4] |\d{4}-\d\d\.\.)/.test(DL[id]||''))DL[id]=inp.value||'';ls.set('str-deadlines',JSON.stringify(DL))}drawDL()};
@@ -1447,7 +1502,7 @@ B.addEventListener('keydown',e=>{if(e.key!=='Enter'&&e.key!==' ')return;const c=
   card.querySelectorAll('.bmpart').forEach(p=>{if(!p.querySelector('.strlist>li'))p.innerHTML='<div class="bmempty">Задач пока нет</div>'});
   const set=v=>{if(v!=='product'&&v!=='comm')v='product';
     card.querySelectorAll('.bmpart').forEach(p=>p.hidden=p.dataset.part!==v);
-    card.querySelectorAll('[data-bm]').forEach(b=>b.setAttribute('aria-selected',b.dataset.bm===v));ls.set('bm-part',v)};
+    card.querySelectorAll('[data-bm]').forEach(b=>b.setAttribute('aria-selected',b.dataset.bm===v));ls.set('bm-part',v);applyStrategyQuarter()};
   card.querySelector('.bmseg').addEventListener('click',e=>{const b=e.target.closest('[data-bm]');if(b)set(b.dataset.bm)});
   set(ls.get('bm-part'))})();
 /* ---- text editing (strategy tasks, card titles) ---- */
