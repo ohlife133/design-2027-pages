@@ -1,5 +1,5 @@
 <meta charset="utf-8">
-<title>Доска дизайна Q4 2026 – Q1 2027</title>
+<title>Доска дизайна 2027</title>
 <style>
 /* Layout: sprint-board — team columns, month rows, cards with resource tags and owner chips (light-only, mirrors the team's planning board) */
 :root{
@@ -413,16 +413,39 @@ body.editing .card{cursor:default}
 
 .strategy-toolbar{display:flex;align-items:center;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-bottom:12px}
 .strategy-toolbar .stlegend{margin-left:auto}
-.quarter-filter{width:350px;max-width:100%;font-size:12px;color:var(--ink)}
-.quarter-filter-head{display:flex;justify-content:space-between;gap:12px;margin-bottom:6px}
-.quarter-filter output{font-weight:500}
-.quarter-filter input{display:block;width:100%;margin:0;accent-color:var(--edu-brand);cursor:pointer}
-.quarter-ticks{display:flex;justify-content:space-between;margin-top:3px}
-.quarter-ticks button{font:inherit;border:0;background:transparent;color:var(--muted);padding:3px 4px;cursor:pointer;border-radius:5px}
-.quarter-ticks button[aria-pressed="true"]{background:var(--edu-card-blue);color:var(--ink)}
-.quarter-filter small{display:block;color:var(--muted);font-size:10px;margin-top:5px}
+.quarter-filter{max-width:100%;font-size:12px;color:var(--ink)}
+.quarter-tabs{display:inline-flex;gap:2px;padding:3px;background:#e8eef4;border-radius:11px;max-width:100%}
+.quarter-tabs button{font:inherit;font-weight:450;border:0;background:transparent;color:var(--muted);padding:7px 13px;cursor:pointer;border-radius:8px;transition:background .18s,color .18s,box-shadow .18s}
+.quarter-tabs button:hover{background:#f5f9fc;color:var(--ink)}
+.quarter-tabs button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #192a3612}
+.quarter-tabs button:focus-visible{outline:2px solid var(--edu-brand);outline-offset:2px}
+@media(max-width:480px){.quarter-tabs{display:flex}.quarter-tabs button{flex:1;padding:7px 12px}}
 .v-strategy .quarter-hidden{display:none!important}
 .quarter-empty{padding:24px;text-align:center;color:var(--muted);background:var(--sheet);border-radius:16px}
+
+.deadline-picker{position:fixed;z-index:3000;box-sizing:border-box;width:304px;max-width:calc(100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:16px;background:#fff;border:1px solid #e3eaf0;border-radius:18px;box-shadow:0 12px 40px #192a3629;color:var(--ink);font-size:13px}
+.deadline-picker button,.deadline-picker select{font:inherit;color:inherit;cursor:pointer}
+.deadline-picker button{border:0;background:transparent;border-radius:9px;padding:7px}
+.deadline-picker button:hover{background:#edf5fc}
+.deadline-picker :focus-visible{outline:2px solid var(--edu-brand);outline-offset:2px}
+.dp-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-weight:500;font-size:15px}
+.dp-head button{font-size:20px;line-height:20px;padding:2px 6px;color:var(--muted)}
+.dp-modes{display:flex;gap:3px;padding:3px;background:#e8eef4;border-radius:11px;margin-bottom:14px}
+.dp-modes button{flex:1;padding:7px 12px;color:var(--muted)}
+.dp-modes button[aria-pressed="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 4px #192a3612}
+.dp-nav{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+.dp-period{display:flex;gap:4px;align-items:center;font-weight:500}
+.dp-period select{border:0;border-radius:6px;padding:4px;background:#f3f6f9}
+.dp-nav>button{width:30px;font-size:18px;line-height:18px}
+.dp-week,.dp-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
+.dp-week{font-size:10px;color:var(--muted);margin-bottom:5px}
+.dp-days button{height:32px;padding:4px;border-radius:8px}
+.dp-days button.dp-today{box-shadow:inset 0 0 0 1px #9acff2}
+.dp-days button[aria-pressed="true"],.dp-quarters button[aria-pressed="true"]{background:var(--edu-card-blue);color:var(--ink)}
+.dp-quarters{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.dp-quarters button{padding:14px 10px;background:#f3f6f9;text-align:left;font-weight:500}
+.dp-quarters small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:3px}
+.dp-foot{border-top:1px solid #edf1f4;margin-top:14px;padding-top:10px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
 </style>
 <style id="education-theme">
 /* Education brand: Presentation constructor/src/app/globals.css and EduSlides.module.css.
@@ -664,7 +687,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
   <div class="head">
     <div>
       <div class="brand-lockup"><svg class="brand-logo" viewBox="0 0 200 48" fill="none" role="img" aria-label="Ясно" xmlns="http://www.w3.org/2000/svg"><path d="M85.1183 19.3083C84.7495 16.3609 83.4741 14.1053 81.2922 12.5414C79.141 10.9474 76.5134 10.1504 73.4096 10.1504C69.814 10.1504 66.8484 11.4286 64.5128 13.985C62.1772 16.5414 61.0094 19.8797 61.0094 24C61.0094 28.1203 62.1772 31.4586 64.5128 34.015C66.8484 36.5714 69.814 37.8496 73.4096 37.8496C76.5134 37.8496 79.1717 36.9774 81.3844 35.2331C83.6278 33.4586 84.9646 30.9474 85.3948 27.6992H97.1035C96.8269 33.7444 94.4606 38.6466 90.0046 42.406C85.5792 46.1353 80.0476 48 73.4096 48C66.5564 48 60.8865 45.7594 56.3997 41.2782C51.9436 36.7669 49.7156 31.0075 49.7156 24C49.7156 16.9925 51.9436 11.2481 56.3997 6.76692C60.8865 2.25564 66.5564 0 73.4096 0C79.8017 0 85.1797 1.78947 89.5436 5.36842C93.9382 8.91729 96.4274 13.5639 97.0113 19.3083H85.1183Z" fill="currentColor" /><path d="M134.853 47.0977V29.0075H115.031V47.0977H103.691V0.902256H115.031V18.812H134.853V0.902256H146.193V47.0977H134.853Z" fill="currentColor" /><path d="M193.178 41.2782C188.629 45.7594 182.883 48 175.937 48C168.992 48 163.245 45.7594 158.697 41.2782C154.149 36.7669 151.874 31.0075 151.874 24C151.874 16.9925 154.149 11.2481 158.697 6.76692C163.245 2.25564 168.992 0 175.937 0C182.883 0 188.629 2.25564 193.178 6.76692C197.726 11.2481 200 16.9925 200 24C200 31.0075 197.726 36.7669 193.178 41.2782ZM166.764 34.015C169.192 36.5714 172.249 37.8496 175.937 37.8496C179.625 37.8496 182.667 36.5714 185.064 34.015C187.462 31.4586 188.66 28.1203 188.66 24C188.66 19.8797 187.462 16.5414 185.064 13.985C182.667 11.4286 179.625 10.1504 175.937 10.1504C172.249 10.1504 169.192 11.4436 166.764 14.0301C164.367 16.5865 163.168 19.9098 163.168 24C163.168 28.0902 164.367 31.4286 166.764 34.015Z" fill="currentColor" /><path d="M44.0567 0.902256V47.0977H32.518V31.3326H26.547L13.4618 47.0977H0L13.7442 30.691C10.418 29.7133 7.71933 27.9107 5.64829 25.2832C3.64001 22.6557 2.63587 19.6004 2.63587 16.1174C2.63587 13.3066 3.32622 10.7402 4.70691 8.41819C6.15036 6.09619 8.09588 4.26304 10.5435 2.91872C12.9911 1.57441 15.6897 0.902256 18.6394 0.902256H44.0567ZM32.518 21.8919V10.5263H20.1456C18.1373 10.5263 16.5369 11.0457 15.3445 12.0845C14.2149 13.0622 13.65 14.437 13.65 16.2091C13.65 17.92 14.2149 19.2949 15.3445 20.3337C16.5369 21.3725 18.1373 21.8919 20.1456 21.8919H32.518Z" fill="currentColor" /></svg><span class="brand-label">Дизайн-команда</span></div>
-      <h1 class="title">Доска дизайна Q4 2026 – Q1 2027</h1>
+      <h1 class="title">Доска дизайна 2027</h1>
     </div>
 
     <div class="headr">
@@ -779,10 +802,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
 <main class="strpage v-strategy" hidden>
   <div class="strategy-toolbar">
     <div class="quarter-filter">
-      <div class="quarter-filter-head"><label for="strategy-quarter">Квартал · 2027</label><output id="strategy-quarter-label" for="strategy-quarter">Все кварталы</output></div>
-      <input id="strategy-quarter" type="range" min="0" max="4" step="1" value="0" aria-label="Квартал дизайн-стратегии за 2027 год" aria-valuetext="Все кварталы">
-      <div class="quarter-ticks"><button type="button" data-quarter="0" aria-pressed="true">Все</button><button type="button" data-quarter="1" aria-pressed="false">Q1</button><button type="button" data-quarter="2" aria-pressed="false">Q2</button><button type="button" data-quarter="3" aria-pressed="false">Q3</button><button type="button" data-quarter="4" aria-pressed="false">Q4</button></div>
-      <small>По дедлайну · задачи без срока видны во всех кварталах</small>
+      <div class="quarter-tabs" id="strategy-quarter" data-value="0" role="group" aria-label="Квартал дизайн-стратегии за 2027 год"><button type="button" data-quarter="0" aria-pressed="true">Все</button><button type="button" data-quarter="1" aria-pressed="false">Q1</button><button type="button" data-quarter="2" aria-pressed="false">Q2</button><button type="button" data-quarter="3" aria-pressed="false">Q3</button><button type="button" data-quarter="4" aria-pressed="false">Q4</button></div>
     </div>
   <div class="stlegend"><span><i class="stb todo"></i>не начато</span><span><i class="stb doing"></i>в работе</span><span><i class="stb done"></i>сделано</span></div>
   </div>
@@ -1361,10 +1381,7 @@ function dlBtn(id){const v=DL[id];if(!v)return `<button type="button" class="dl"
 /* Strategy quarter filter: date deadlines and month ranges, with undated work retained. */
 function applyStrategyQuarter(){
   const slider=document.getElementById('strategy-quarter');if(!slider)return;
-  const quarter=Number(slider.value),year=2027;
-  const label=quarter?'Q'+quarter+' · '+year:'Все кварталы';
-  document.getElementById('strategy-quarter-label').textContent=label;
-  slider.setAttribute('aria-valuetext',label);
+  const quarter=Number(slider.dataset.value),year=2027;
   document.querySelectorAll('[data-quarter]').forEach(b=>b.setAttribute('aria-pressed',Number(b.dataset.quarter)===quarter));
   const start=year+'-'+String(quarter*3-2).padStart(2,'0')+'-01';
   const end=year+'-'+String(quarter*3).padStart(2,'0')+'-31';
@@ -1388,9 +1405,8 @@ function applyStrategyQuarter(){
   document.getElementById('strategy-quarter-empty').hidden=shown>0;
 }
 const quarterSlider=document.getElementById('strategy-quarter');
-quarterSlider.value=['0','1','2','3','4'].includes(ls.get('strategy-quarter'))?ls.get('strategy-quarter'):'0';
-quarterSlider.addEventListener('input',()=>{ls.set('strategy-quarter',quarterSlider.value);applyStrategyQuarter()});
-document.querySelectorAll('[data-quarter]').forEach(b=>b.addEventListener('click',()=>{quarterSlider.value=b.dataset.quarter;ls.set('strategy-quarter',quarterSlider.value);applyStrategyQuarter()}));
+quarterSlider.dataset.value=['0','1','2','3','4'].includes(ls.get('strategy-quarter'))?ls.get('strategy-quarter'):'0';
+document.querySelectorAll('[data-quarter]').forEach(b=>b.addEventListener('click',()=>{quarterSlider.dataset.value=b.dataset.quarter;ls.set('strategy-quarter',quarterSlider.dataset.value);applyStrategyQuarter()}));
 function drawDL(){document.querySelectorAll('.strlist>li').forEach(li=>{const id=li.dataset.task||(li.dataset.task='t-'+li.querySelector('b').textContent.trim());
   if(!(id in DL)&&li.dataset.deadline)DL[id]=li.dataset.deadline;
   const box=li.firstElementChild,b=box.querySelector('b');let row=box.querySelector('.dlrow');
@@ -1399,11 +1415,77 @@ function drawDL(){document.querySelectorAll('.strlist>li').forEach(li=>{const id
   let sb=li.querySelector(':scope>.stb');if(!sb){sb=document.createElement('button');sb.type='button';li.appendChild(sb)}
   sb.className='stb '+stt;sb.dataset.st=id;sb.title=STLBL[stt]+' — нажмите, чтобы сменить статус';sb.setAttribute('aria-label','Статус: '+STLBL[stt]);
   row.querySelector('.dlslot').innerHTML=done?'<span class="dnlbl">сделано</span>':dlBtn(id)});applyStrategyQuarter()}
-document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(!b)return;const id=b.dataset.dl,slot=b.parentNode;
-  slot.innerHTML=`<span class="dlin"><input type="date" value="${/^\d{4}-/.test(DL[id]||'')?DL[id]:''}" aria-label="Дедлайн задачи"></span>`;const inp=slot.querySelector('input');inp.focus();try{inp.showPicker&&inp.showPicker()}catch(_){}
-  let done=false;const fin=save=>{if(done)return;done=true;if(save){if(inp.value||!/^(Q[1-4] |\d{4}-\d\d\.\.)/.test(DL[id]||''))DL[id]=inp.value||'';ls.set('str-deadlines',JSON.stringify(DL))}drawDL()};
-  inp.addEventListener('keydown',ev=>{if(ev.key==='Enter'){ev.preventDefault();fin(true)}if(ev.key==='Escape'){ev.preventDefault();fin(false)}});
-  inp.addEventListener('change',()=>{});inp.addEventListener('blur',()=>fin(true))});
+/* The themed deadline popover supports either a day or an entire quarter. */
+let deadlinePicker=null;
+function closeDeadlinePicker(restore=false){
+  if(!deadlinePicker)return;
+  const anchor=deadlinePicker.anchor;
+  deadlinePicker.panel.remove();deadlinePicker=null;
+  if(restore&&anchor.isConnected)anchor.focus();
+}
+function openDeadlinePicker(anchor){
+  closeDeadlinePicker();
+  const id=anchor.dataset.dl,value=DL[id]||'',now=new Date();
+  const q=/^Q([1-4]) (\d{4})$/.exec(value),date=/^(\d{4})-(\d{2})-(\d{2})$/.exec(value),range=/^(\d{4})-(\d{2})\.\./.exec(value);
+  const panel=document.createElement('div');panel.className='deadline-picker';panel.setAttribute('role','dialog');panel.setAttribute('aria-label','Выбор дедлайна');
+  deadlinePicker={panel,anchor,id,value,mode:q?'quarter':'date',year:Number(q?.[2]||date?.[1]||range?.[1]||now.getFullYear()),month:date?Number(date[2])-1:range?Number(range[2])-1:now.getMonth()};
+  document.body.appendChild(panel);
+  function position(){
+    const r=anchor.getBoundingClientRect(),width=panel.offsetWidth,height=panel.offsetHeight;
+    panel.style.left=Math.max(12,Math.min(r.left,innerWidth-width-12))+'px';
+    const below=r.bottom+8,above=r.top-height-8;
+    panel.style.top=Math.max(12,Math.min(below+height<=innerHeight-12?below:above,innerHeight-height-12))+'px';
+  }
+  function commit(value){
+    DL[id]=value;ls.set('str-deadlines',JSON.stringify(DL));const view=anchor.closest('main');closeDeadlinePicker();drawDL();
+    view?.querySelector('[data-dl="'+CSS.escape(id)+'"]')?.focus();
+  }
+  function render(focusKey){
+    if(!deadlinePicker)return;const state=deadlinePicker,{mode,year,month}=state;
+    const months=['Январь','Февраль','Март','Апрель','Май','Июнь','Июль','Август','Сентябрь','Октябрь','Ноябрь','Декабрь'];
+    const years=Array.from({length:Math.max(year+5,now.getFullYear()+8)-Math.min(year-5,2024)+1},(_,i)=>Math.min(year-5,2024)+i);
+    const yearSelect='<select aria-label="Год дедлайна">'+years.map(y=>'<option value="'+y+'"'+(y===year?' selected':'')+'>'+y+'</option>').join('')+'</select>';
+    let content='';
+    if(mode==='date'){
+      const first=(new Date(year,month,1).getDay()+6)%7,total=new Date(year,month+1,0).getDate();
+      const days=Array.from({length:first},()=>'<span aria-hidden="true"></span>');
+      for(let d=1;d<=total;d++){
+        const iso=year+'-'+String(month+1).padStart(2,'0')+'-'+String(d).padStart(2,'0');
+        days.push('<button type="button" data-pick-date="'+iso+'" aria-label="'+d+' '+MONG[month]+' '+year+'" aria-pressed="'+(value===iso)+'" class="'+(iso===todayISO()?'dp-today':'')+'">'+d+'</button>');
+      }
+      content='<div class="dp-week" aria-hidden="true">'+['Пн','Вт','Ср','Чт','Пт','Сб','Вс'].map(d=>'<span>'+d+'</span>').join('')+'</div><div class="dp-days">'+days.join('')+'</div>';
+    }else{
+      content='<div class="dp-quarters">'+['Январь — март','Апрель — июнь','Июль — сентябрь','Октябрь — декабрь'].map((m,i)=>'<button type="button" data-pick-quarter="'+(i+1)+'" aria-label="Q'+(i+1)+' '+year+'" aria-pressed="'+(value==='Q'+(i+1)+' '+year)+'">Q'+(i+1)+'<small>'+m+'</small></button>').join('')+'</div>';
+    }
+    panel.innerHTML='<div class="dp-head"><span>Дедлайн</span><button type="button" data-dp-close aria-label="Закрыть календарь">×</button></div><div class="dp-modes" role="group" aria-label="Тип дедлайна"><button type="button" data-dp-mode="date" aria-pressed="'+(mode==='date')+'">Дата</button><button type="button" data-dp-mode="quarter" aria-pressed="'+(mode==='quarter')+'">Квартал</button></div><div class="dp-nav"><button type="button" data-dp-nav="-1" aria-label="'+(mode==='date'?'Предыдущий месяц':'Предыдущий год')+'">‹</button><div class="dp-period">'+(mode==='date'?'<select aria-label="Месяц дедлайна">'+months.map((m,i)=>'<option value="'+i+'"'+(i===month?' selected':'')+'>'+m+'</option>').join('')+'</select>':'')+yearSelect+'</div><button type="button" data-dp-nav="1" aria-label="'+(mode==='date'?'Следующий месяц':'Следующий год')+'">›</button></div>'+content+'<div class="dp-foot"><button type="button" data-dp-clear>Без срока</button><button type="button" data-dp-cancel>Отмена</button></div>';
+    position();
+    if(focusKey)panel.querySelector(focusKey)?.focus();
+  }
+  panel.addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b.hasAttribute('data-dp-close')||b.hasAttribute('data-dp-cancel'))return closeDeadlinePicker(true);
+    if(b.hasAttribute('data-dp-clear'))return commit('');
+    if(b.dataset.pickDate)return commit(b.dataset.pickDate);
+    if(b.dataset.pickQuarter)return commit('Q'+b.dataset.pickQuarter+' '+deadlinePicker.year);
+    if(b.dataset.dpMode){deadlinePicker.mode=b.dataset.dpMode;return render('[data-dp-mode="'+b.dataset.dpMode+'"]')}
+    if(b.dataset.dpNav){
+      const n=Number(b.dataset.dpNav);
+      if(deadlinePicker.mode==='quarter')deadlinePicker.year+=n;
+      else{const next=new Date(deadlinePicker.year,deadlinePicker.month+n,1);deadlinePicker.year=next.getFullYear();deadlinePicker.month=next.getMonth()}
+      render('[data-dp-nav="'+n+'"]');
+    }
+  });
+  panel.addEventListener('change',e=>{
+    if(e.target.matches('[aria-label="Год дедлайна"]'))deadlinePicker.year=Number(e.target.value);
+    if(e.target.matches('[aria-label="Месяц дедлайна"]'))deadlinePicker.month=Number(e.target.value);
+    render('[aria-label="'+e.target.getAttribute('aria-label')+'"]');
+  });
+  render();panel.querySelector('[data-dp-mode][aria-pressed="true"]').focus();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-dl]');if(b){openDeadlinePicker(b);return}if(deadlinePicker&&!e.composedPath().includes(deadlinePicker.panel))closeDeadlinePicker()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&deadlinePicker){e.preventDefault();closeDeadlinePicker(true)}});
+window.addEventListener('resize',()=>closeDeadlinePicker());
+window.addEventListener('scroll',e=>{if(deadlinePicker&&!deadlinePicker.panel.contains(e.target))closeDeadlinePicker()},true);
 /* plan steps inside a task can be ticked off too */
 let STEPS={};try{STEPS=JSON.parse(ls.get('str-steps')||'{}')||{}}catch(_){STEPS={}}
 function drawSteps(){document.querySelectorAll('.strlist>li ol.wsl').forEach(ol=>{const tid=ol.closest('.strlist>li').dataset.task;
