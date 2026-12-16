@@ -249,7 +249,7 @@ button.stb:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .vline{position:relative;height:28px;align-self:center;margin-left:16px}
 .vline .vm{position:absolute;top:0;bottom:0;border-left:1px solid var(--rule)}
 .vline .vm span{position:absolute;top:-2px;left:6px;font-size:10px;color:var(--muted);white-space:nowrap}
-.vh.vline{height:auto;align-self:end}
+.vh.vline{height:20px;align-self:end}.vh.vline .vm{font-style:normal}.vh.vline .vm span{font-size:11px;top:0}
 .vline .vb{position:absolute;top:8px;height:14px;border-radius:4px;background:#5cc45f}
 .vchip.off{background:#fff4e0;border-color:#f3d6a2;color:#7a4b00}
 .vline .vb.off{background:#f2b04a}
@@ -544,6 +544,48 @@ a:hover{color:var(--ink)}
 .b2bstats{gap:12px}
 .b2bstats div{background:var(--edu-card-blue);border-radius:14px;padding:16px}
 .b2bstats b{font-size:28px;font-weight:500;letter-spacing:-.03em}
+.team-roster{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
+.team-roster>li{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--sheet);border-radius:20px;padding:24px 12px}
+.team-roster .initials{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--edu-card-blue);font-size:20px;font-weight:500;letter-spacing:-.02em;margin-bottom:16px}
+.team-roster b{font-size:16px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
+.team-roster small{color:var(--muted);font-size:13px;margin-top:4px}
+.team-roster small::first-letter{text-transform:uppercase}
+.areas{grid-column:1/-1;width:100%;min-width:0;margin-top:16px;padding-top:14px;border-top:1px solid #e8eef4}
+.area-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
+.areas button{border-radius:8px;font:inherit;font-size:12px;padding:5px 9px;color:var(--ink);background:var(--edu-card-blue);overflow-wrap:anywhere}
+.areas button{border:0;cursor:pointer}
+.areas .area-add{border:1px dashed var(--grey);background:var(--sheet);color:var(--muted)}
+.areas button:hover{background:var(--edu-tint-blue);color:var(--ink)}
+.areas textarea{display:block;box-sizing:border-box;width:100%;resize:vertical;font:inherit;font-size:13px;color:var(--ink);padding:8px;border:1px solid var(--grey);border-radius:10px;margin-bottom:8px}
+.areas .area-cancel{background:transparent;color:var(--muted)}
+.member-toggle{display:flex;flex-direction:column;align-items:center;width:100%;position:relative;font:inherit;background:transparent;color:inherit;border:0;padding:0;cursor:pointer;border-radius:10px}
+.member-toggle::after{content:"";position:absolute;right:9px;top:3px;width:8px;height:8px;border:solid var(--muted);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.member-toggle[aria-expanded=true]::after{transform:rotate(225deg);top:7px}
+.member-toggle:hover .initials,.member-toggle[aria-expanded=true] .initials{background:var(--edu-tint-blue)}
+.member-details{grid-column:1/-1;width:100%;min-width:0;margin-top:16px;border-top:1px solid #e8eef4;text-align:left;padding:0 6px;overflow-wrap:anywhere;font-size:13px}
+.member-details h3,.member-details label{display:block;font:inherit;font-weight:500;margin:14px 0 6px}
+.member-details ul{padding:0 0 0 17px;margin:0}
+.member-details li+li{margin-top:5px}
+.member-details li.zone-change{list-style:none;margin:8px -6px 8px -17px;background:#e8f7ee;border-radius:10px}
+.member-details button.zone-help{display:block;width:100%;padding:9px 12px;text-align:left;background:transparent;color:var(--ink);border-radius:10px}
+.member-details button.zone-help:hover{background:#dcf3e5;color:var(--ink)}
+.zone-help span{display:flex;align-items:center;gap:7px;margin-top:3px;color:#196b43;font-size:12px;font-weight:500}
+.zone-help span::after{content:'';width:5px;height:5px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:translateY(-1px) rotate(45deg)}
+.zone-help[aria-expanded=true] span::after{transform:translateY(1px) rotate(225deg)}
+.zone-note{margin:0 12px;padding:8px 0 11px;border-top:1px solid #c7e7d4;color:#204e37;font-size:12px;line-height:1.5}
+.member-details button{font:inherit;border:0;color:var(--muted);background:transparent;cursor:pointer;padding:5px 8px;border-radius:7px}
+.member-details button:hover,.member-details button[type=submit]{background:var(--edu-card-blue);color:var(--ink)}
+.member-details .details-edit{float:right;margin-top:8px;font-size:18px;line-height:20px}
+.member-details .empty-list{color:var(--muted);padding:3px 0;font-size:12px}
+.member-details textarea{display:block;font:inherit;width:100%;resize:vertical;border:1px solid var(--grey);border-radius:8px;padding:8px;margin:6px 0 10px}
+@media(max-width:1000px){.team-roster{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:700px){
+ .team-roster{grid-template-columns:1fr;gap:12px}
+ .team-roster>li{padding:16px;text-align:left}
+ .member-toggle{display:grid;grid-template-columns:auto 1fr;column-gap:14px;text-align:left;padding-right:24px}
+ .area-tags{justify-content:flex-start}
+ .team-roster .initials{grid-row:span 2;width:48px;height:48px;margin:0;font-size:16px}
+}
 .vgrid>*{padding-block:16px}
 .vwho b{font-size:15px;font-weight:500}
 .vchip{background:var(--edu-scheme-green-light);border-color:var(--edu-scheme-green);color:var(--ink);padding:4px 6px 4px 10px;border-radius:8px}
@@ -697,7 +739,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
       <button type="button" role="tab" data-view="b2b" aria-selected="false">Education</button>
       <button type="button" role="tab" data-view="strategy" aria-selected="false">Дизайн-стратегия</button>
       <button type="button" role="tab" data-view="ai" aria-selected="false">Внедрение ИИ</button>
-      <button type="button" role="tab" data-view="vac" aria-selected="false">Отпуска</button>
+      <button type="button" role="tab" data-view="team" data-group="team vac" aria-selected="false">Команда</button>
     </nav>
     </div>
     <div class="actions" hidden>
@@ -708,10 +750,14 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     </div>
   </div>
   <div class="editbar" id="editbar" hidden><span>Режим правки: нажмите на текст задачи и печатайте. На доске можно править названия карточек, в окне задачи нажмите «Править» у описания. Правки хранятся в этом браузере.</span><button type="button" id="eb-reset">Сбросить правки текста</button><button type="button" id="eb-done">Готово</button></div>
-  <nav class="subtabs v-board v-sp v-flow" role="tablist" aria-label="Разделы доски задач">
+  <nav class="subtabs v-board v-sp v-flow" data-parent="board" role="tablist" aria-label="Разделы доски задач">
     <button type="button" role="tab" data-sub="board" aria-selected="true">Доска</button>
     <button type="button" role="tab" data-sub="sp" aria-selected="false">Story points</button>
     <button type="button" role="tab" data-sub="flow" aria-selected="false">Процессы</button>
+  </nav>
+  <nav class="subtabs v-team v-vac" data-parent="team" role="tablist" aria-label="Разделы команды" hidden>
+    <button type="button" role="tab" data-sub="team" id="team-tab" aria-controls="team-panel" aria-selected="false">Состав команды</button>
+    <button type="button" role="tab" data-sub="vac" id="vac-tab" aria-controls="vac-panel" aria-selected="false">Отпуска</button>
   </nav>
   <div class="toolbar v-board">
     <div class="view">
@@ -1014,8 +1060,11 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     <p class="src">Источник: встреча «EdTech Content and Design Planning», 22.10.2026.</p>
   </section>
 </main>
-<main class="vacpage v-vac" hidden>
-  <section class="vaccard"><h2>Отпуска команды на Q4</h2><p class="vac-hint">Нажмите «+ отпуск», выберите даты начала и конца. Отпуска сохраняются в этом браузере.</p><div id="vac"></div></section>
+<main class="vacpage v-team" id="team-panel" aria-labelledby="team-tab" hidden>
+  <ul class="team-roster" id="team-roster"></ul>
+</main>
+<main class="vacpage v-vac" id="vac-panel" aria-labelledby="vac-tab" hidden>
+  <section class="vaccard"><h2>График отпусков на 2027 год</h2><p class="vac-hint">Нажмите «+ отпуск», выберите даты начала и конца. Отпуска сохраняются в этом браузере.</p><div id="vac"></div></section>
 </main>
 <div class="tkbg" id="tkbg" hidden><div class="tk" id="tk" role="dialog" aria-modal="true" aria-labelledby="tk-t"></div></div>
 <div class="exv" id="exv" hidden role="dialog" aria-modal="true" aria-labelledby="exv-t">
@@ -1499,32 +1548,230 @@ drawSteps();
 drawDL();
 /* ---- vacations (saved in this browser) ---- */
 let VAC={};try{VAC=JSON.parse(ls.get('vacations')||'{}')||{}}catch(_){VAC={}}
-/* people shown only on the vacations tab (not assignees) */
-const VAC_EXTRA={'Лера Перескокова':'дизайнер'};
+/* Shared roster for team cards and vacations. */
+const teamRoles=new Map(AS.people.map(name=>[name,AS.roles[name]||'']));
+teamRoles.set('Лера Перескокова','дизайнер');
+teamRoles.set('Вадим Парамонов','дизайнер');
+teamRoles.set('Виктория Стародубова','дизайнер · парт-тайм');
+teamRoles.set('Нина Салоид','аниматор');
 /* vacations written into the file; each is added once per browser, then edited there */
 const VAC_FILE=[{id:'lera-2026-11',n:'Лера Перескокова',s:'2026-11-09',e:'2026-11-15'},{id:'tanya-2026-11',n:'Татьяна Баженова',s:'2026-11-27',e:'2026-12-06'},{id:'anya-off-2026-11',n:'Аня Киселева',s:'2026-11-26',e:'2026-11-27',k:'off'},{id:'anya-off-2026-12a',n:'Аня Киселева',s:'2026-12-03',e:'2026-12-04',k:'off'},{id:'anya-off-2026-12b',n:'Аня Киселева',s:'2026-12-07',e:'2026-12-07',k:'off'},{id:'nastya-off-2026-10',n:'Настя Шереметьева',s:'2026-10-29',e:'2026-10-30',k:'off'}];
 {let seen=[];try{seen=JSON.parse(ls.get('vac-seeded')||'[]')}catch(_){}
  VAC_FILE.forEach(v=>{if(seen.includes(v.id))return;(VAC[v.n]=VAC[v.n]||[]).push(v.k?{s:v.s,e:v.e,k:v.k}:{s:v.s,e:v.e});seen.push(v.id)});
  ls.set('vac-seeded',JSON.stringify(seen));ls.set('vacations',JSON.stringify(VAC))}
-const vacPeople=()=>[...AS.people,...Object.keys(VAC_EXTRA).filter(n=>!AS.people.includes(n))];
-const vacRole=n=>AS.roles[n]||VAC_EXTRA[n]||'';
-const V0=new Date('2026-10-01'),V1=new Date('2027-01-01'),VSPAN=V1-V0;
+const roster=document.getElementById('team-roster');
+const teamAreas={
+  'Саша Морозова':['Планирование','Арт-дирекшн','Пипл-менеджмент'],
+  'Настя Шереметьева':['Growth','Performance','CRM'],
+  'Аня Киселева':['Performance','Спецпроекты','Менеджмент подрядчиков'],
+  'Татьяна Баженова':['Бренд-медиа','Менеджмент подрядчиков'],
+  'Лера Перескокова':['Социальные сети','Контент','People'],
+  'Вадим Парамонов':['B2B'],
+  'Виктория Стародубова':['B2B'],
+  'Нина Салоид':['Контент']
+};
+const normalizeAreaText=text=>text.replace(/перформанс/gi,'Performance');
+const areaOverrides=new Map();
+try{
+  const saved=JSON.parse(ls.get('team-area-overrides')||'{}');
+  for(const name of teamRoles.keys()){
+    if(Array.isArray(saved[name]))areaOverrides.set(name,[...new Set(saved[name].filter(x=>typeof x==='string').map(normalizeAreaText))]);
+  }
+}catch(_){}
+const nastya='Настя Шереметьева';
+if(areaOverrides.get(nastya)?.includes('Дизайн писем')){
+  areaOverrides.set(nastya,[...new Set(areaOverrides.get(nastya).map(x=>x==='Дизайн писем'?'Growth':x))]);
+  ls.set('team-area-overrides',JSON.stringify(Object.fromEntries(areaOverrides)));
+}
+const areasFor=name=>areaOverrides.get(name)||teamAreas[name]||[];
+function drawAreas(card){
+  const name=card.dataset.name, areas=areasFor(name);
+  card.querySelector('.areas').innerHTML=areas.length
+    ? `<div class="area-tags">${areas.map(area=>`<button type="button" class="area-edit" aria-label="${esc(area)} · Редактировать направления · ${esc(name)}">${esc(area)}</button>`).join('')}</div>`
+    : `<button type="button" class="area-edit area-add" aria-label="Добавить направление · ${esc(name)}">+</button>`;
+}
+const areaDescriptions={
+  'Планирование':'Планирование задач и загрузки команды',
+  'Арт-дирекшн':'Визуальное направление проектов',
+  'Пипл-менеджмент':'Развитие сотрудников',
+  'Growth':'Дизайн для Growth-кампаний',
+  'CRM':'Дизайн для CRM-кампаний',
+  'Performance':'Рекламные креативы для Performance-кампаний',
+  'Спецпроекты':'Визуальные решения для спецпроектов',
+  'Менеджмент подрядчиков':'Координация работы подрядчиков',
+  'Бренд-медиа':'Оформление бренд-медиа',
+  'Социальные сети':'Оформление публикаций для соцсетей',
+  'People':'Дизайн для People-команды',
+  'B2B':'Дизайн материалов для B2B'
+};
+const detailLines=text=>text.split('\n').map(line=>line.trim()).filter(Boolean);
+function memberData(name){
+  const defaults=areasFor(name).flatMap(area=>{
+    if(name==='Лера Перескокова'){
+      if(area==='Социальные сети')return [
+        '4 Telegram-канала',
+        'ВК',
+        'Инстаграм'
+      ];
+      if(area==='People')return [
+        'Внутренние HR-коммуникации (отдел People)',
+        'Презентации Monthly (подготовка шаблонов и финальная редактура каждой презентации)'
+      ];
+    }
+    if(name===nastya&&area==='CRM')return [
+      'Развитие дизайн-системы и шаблонов для CRM, автоматизация процессов',
+      'Дизайн для CRM-кампаний: 30–40 писем в месяц'
+    ];
+    if(name===nastya&&area==='Performance')return 'Рекламные креативы для тестовых Performance-кампаний';
+    if(name==='Аня Киселева'){
+      if(area==='Performance')return [
+        'Подготовка крупных медийных кампаний',
+        'Креативы для средних Performance-кампаний',
+        'Продающие лендинги для Performance и вёрстка на Тильде',
+        'Поддержка новых продуктов и инициатив со стороны маркетинга'
+      ];
+      if(area==='Спецпроекты')return 'Упаковка партнерских спецпроектов и PR-проектов';
+      if(area==='Менеджмент подрядчиков')return 'Координация работы подрядчиков для проектов маркетинга';
+    }
+    if(name==='Татьяна Баженова'&&area==='Менеджмент подрядчиков')return 'Менеджмент и супервизия иллюстратора бренд-медиа, редактура иллюстраций';
+    if(name==='Татьяна Баженова'&&area==='Бренд-медиа')return [
+      'Развитие бренд-медиа',
+      '40–50 обложек для статей в месяц',
+      'Оформление 2 тестов в месяц, по ~10 изображений',
+      'Оформление статей и иллюстраций внутрь статей до 20 в месяц',
+      'Оформление новых разделов бренд-медиа',
+      'Верстка рекламных баннеров',
+      'Партнёрские материалы для бренд-медиа, спецпроекты, лендинги и дополнительные материалы',
+      'Подготовка гайдов по бренд-медиа для партнеров'
+    ];
+    if(name==='Виктория Стародубова'&&area==='B2B')return [
+      areaDescriptions[area],
+      'Материалы и презентации для Education (?)'
+    ];
+    if(name==='Нина Салоид'&&area==='Контент')return [
+      'Самостоятельное создание роликов',
+      'Иллюстрации для маркетинга',
+      'Работа с 4 фрилансерами и супервизия их роликов (около 11)',
+      'Ситуативная анимация для продукта (Lottie)',
+      'Брейнштормы и идеи новых рубрик и тестовых анимаций для контент-плана',
+      'Исполнение, продюсирование и арт-дирекшн'
+    ];
+    return area==='Контент'
+    ? (teamRoles.get(name)==='аниматор'?'Анимация для контента':'Визуальные материалы для контента')
+    : areaDescriptions[area]||area;
+  });
+  let saved={};
+  try{saved=JSON.parse(ls.get('team-details:'+name)||'{}')||{}}catch(_){}
+  return {zones:saved.zones?.map(normalizeAreaText)??defaults,saved,defaults};
+}
+function drawMember(card,edit=false){
+  const name=card.dataset.name, panel=card.querySelector('.member-details');
+  const {zones,saved,defaults}=memberData(name);
+  const list=lines=>`<ul>${lines.map((line,i)=>{
+    if(name!=='Аня Киселева'||!/лендинг.*тильд/i.test(line))return `<li>${esc(line)}</li>`;
+    const id=`${panel.id}-note-${i}`;
+    return `<li class="zone-change"><button type="button" class="zone-help" aria-expanded="false" aria-controls="${id}">${esc(line)}<span>Что изменилось?</span></button>
+      <div class="zone-note" id="${id}" hidden>Теперь Аня сама переносит макеты на Тильду. Внешнего верстальщика подключаем только для особо сложных задач, при сжатых сроках или высокой загрузке команды.</div></li>`;
+  }).join('')}</ul>`;
+  const group=(title,lines,placeholder)=>`<h3>${title}</h3>${lines.length?list(lines):`<button type="button" class="empty-list" data-edit-details>+ ${placeholder}</button>`}`;
+  panel.innerHTML=(edit?`<form>
+    <label>Зоны ответственности<textarea name="zones" rows="5" placeholder="По одной в строке">${esc(zones.join('\n'))}</textarea></label>
+    <button type="submit">Сохранить</button><button type="button" class="cancel-details">Отмена</button>
+  </form>`:`
+    <button type="button" class="details-edit" data-edit-details aria-label="Редактировать подробности · ${esc(name)}">✎</button>
+    ${group(name==='Нина Салоид'&&areasFor(name).includes('Контент')&&!saved.zones?'Зоны ответственности · апрель — сентябрь 2026':'Зоны ответственности',zones,'зона ответственности')}`);
+  if(!edit)return;
+  const form=panel.querySelector('form');
+  const finish=()=>{drawMember(card);panel.querySelector('.details-edit').focus()};
+  form.querySelector('.cancel-details').onclick=finish;
+  form.onkeydown=e=>{if(e.key==='Escape')finish()};
+  form.onsubmit=e=>{
+    e.preventDefault();
+    const zones=detailLines(form.elements.zones.value);
+    const custom=JSON.stringify(zones)!==JSON.stringify(defaults);
+    ls.set('team-details:'+name,JSON.stringify({...saved,zones:custom?zones:undefined}));
+    finish();
+  };
+}
+roster.innerHTML=[...teamRoles].map(([n,role],i)=>
+  `<li data-name="${esc(n)}">
+    <button type="button" class="member-toggle" aria-expanded="false" aria-controls="member-${i}">
+      <span class="initials" aria-hidden="true">${esc(ini(n))}</span><b>${esc(n)}</b><small>${esc(role)}</small>
+    </button>
+    <div class="areas"></div><div class="member-details" id="member-${i}" hidden></div>
+  </li>`
+).join('');
+for(const card of roster.children)drawAreas(card);
+roster.addEventListener('click',e=>{
+  const member=e.target.closest('li[data-name]');if(!member)return;
+  const panel=member.querySelector('.member-details');
+  const toggle=e.target.closest('.member-toggle');
+  if(toggle){
+    panel.hidden=!panel.hidden;
+    toggle.setAttribute('aria-expanded',String(!panel.hidden));
+    if(!panel.hidden&&!panel.querySelector('form'))drawMember(member);
+    return;
+  }
+  const help=e.target.closest('.zone-help');
+  if(help){
+    const note=document.getElementById(help.getAttribute('aria-controls'));
+    note.hidden=!note.hidden;
+    help.setAttribute('aria-expanded',String(!note.hidden));
+    return;
+  }
+  const editor=e.target.closest('[data-edit-details]');
+  if(editor){
+    drawMember(member,true);
+    panel.querySelector('[name=zones]').focus();
+    return;
+  }
+  if(!e.target.closest('.area-edit'))return;
+  const card=e.target.closest('li'), name=card.dataset.name;
+  const box=card.querySelector('.areas');
+  box.innerHTML=`<form>
+    <textarea rows="3" placeholder="По одному в строке" aria-label="Направления · ${esc(name)}"></textarea>
+    <button type="submit">Сохранить</button><button type="button" class="area-cancel">Отмена</button>
+  </form>`;
+  const field=box.querySelector('textarea');
+  field.value=areasFor(name).join('\n');
+  field.focus();
+  const close=()=>{drawAreas(card);box.querySelector('.area-edit').focus()};
+  box.querySelector('.area-cancel').onclick=close;
+  field.onkeydown=ev=>{if(ev.key==='Escape')close()};
+  box.querySelector('form').onsubmit=ev=>{
+    ev.preventDefault();
+    areaOverrides.set(name,[...new Set(normalizeAreaText(field.value).split(/[,;\n]/).map(s=>s.trim()).filter(Boolean))]);
+    ls.set('team-area-overrides',JSON.stringify(Object.fromEntries(areaOverrides)));
+    if(!panel.hidden&&!panel.querySelector('form'))drawMember(card);
+    close();
+  };
+});
+const vacStart='2027-01-01',vacEnd='2027-12-31';
+const V0=new Date(vacStart),VSPAN=Date.parse(vacEnd)+864e5-V0;
+const vacMonths='Янв Фев Мар Апр Май Июн Июл Авг Сен Окт Ноя Дек'.split(' ').map((label,i)=>[label,'2027-'+String(i+1).padStart(2,'0')+'-01']);
 const vp=d=>Math.max(0,Math.min(100,(new Date(d)-V0)/VSPAN*100));
 const vfd=d=>{const [y,m,dd]=d.split('-').map(Number);return dd+' '+MON[m-1]};
 const vdays=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5)+1;
 function drawVac(){const el=document.getElementById('vac');const t=todayISO();
-  const months=[['Октябрь','2026-10-01'],['Ноябрь','2026-11-01'],['Декабрь','2026-12-01']];
+  const months=vacMonths;
+  const lastName='Виктория Стародубова';
+  const roster=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===lastName));
   const head=`<span class="vh">Сотрудник</span><div class="vh vline">${months.map(([n,d])=>`<i class="vm" style="left:${vp(d)}%"><span>${n}</span></i>`).join('')}</div>`;
-  el.innerHTML=`<div class="vgrid">${head}${vacPeople().map(n=>{const list=(VAC[n]||[]).slice().sort((a,b)=>a.s<b.s?-1:1);const total=list.reduce((a,v)=>a+vdays(v.s,v.e),0);
-    return `<div class="vwho"><b>${esc(n)}</b><small>${esc(vacRole(n))}${total?` · ${total} ${plural(total,'день','дня','дней')}`:''}</small>
-      <div class="vchips">${list.map(v=>`<span class="vchip${v.k==='off'?' off':''}">${v.k==='off'?'day off · ':''}${vfd(v.s)}${v.e!==v.s?' — '+vfd(v.e):''}<button type="button" data-vdel="${esc(n)}|${v.s}|${v.e}" aria-label="Удалить отпуск">×</button></span>`).join('')}<button type="button" class="vadd" data-vadd="${esc(n)}">+ отпуск</button></div></div>
-      <div class="vline">${months.map(([,d])=>`<i class="vm" style="left:${vp(d)}%"></i>`).join('')}${list.map(v=>{const a=vp(v.s),b=vp(new Date(new Date(v.e).getTime()+864e5).toISOString().slice(0,10));return b>a?`<i class="vb${v.k==='off'?' off':''}" style="left:${a}%;width:${b-a}%" title="${vfd(v.s)} — ${vfd(v.e)}"></i>`:''}).join('')}${t>='2026-10-01'&&t<'2027-01-01'?`<i class="vt" style="left:${vp(t)}%" title="Сегодня"></i>`:''}</div>`}).join('')}</div>`}
+  el.innerHTML=`<div class="vgrid">${head}${roster.map(([n,role])=>{const list=(VAC[n]||[])
+      .filter(v=>v.s<=vacEnd&&v.e>=vacStart)
+      .map(v=>({...v,original:v,s:v.s<vacStart?vacStart:v.s,e:v.e>vacEnd?vacEnd:v.e}))
+      .sort((a,b)=>a.s.localeCompare(b.s));const total=list.reduce((a,v)=>a+vdays(v.s,v.e),0);
+    return `<div class="vwho"><b>${esc(n)}</b><small>${esc(role)}${total?` · ${total} ${plural(total,'день','дня','дней')}`:''}</small>
+      <div class="vchips">${list.map(v=>`<span class="vchip${v.k==='off'?' off':''}">${v.k==='off'?'day off · ':''}${vfd(v.s)}${v.e!==v.s?' — '+vfd(v.e):''}<button type="button" data-vdel="${esc(n)}|${v.original.s}|${v.original.e}" aria-label="Удалить отпуск">×</button></span>`).join('')}<button type="button" class="vadd" data-vadd="${esc(n)}">+ отпуск</button></div></div>
+      <div class="vline">${months.map(([,d])=>`<i class="vm" style="left:${vp(d)}%"></i>`).join('')}${list.map(v=>{const a=vp(v.s),b=vp(new Date(new Date(v.e).getTime()+864e5).toISOString().slice(0,10));return b>a?`<i class="vb${v.k==='off'?' off':''}" style="left:${a}%;width:${b-a}%" title="${vfd(v.s)} — ${vfd(v.e)}"></i>`:''}).join('')}${t>=vacStart&&t<=vacEnd?`<i class="vt" style="left:${vp(t)}%" title="Сегодня"></i>`:''}</div>`}).join('')}</div>`}
 const saveVac=()=>{ls.set('vacations',JSON.stringify(VAC));drawVac()};
 document.getElementById('vac').addEventListener('click',e=>{
   const d=e.target.closest('[data-vdel]');if(d){const [n,s,en]=d.dataset.vdel.split('|');VAC[n]=(VAC[n]||[]).filter(v=>!(v.s===s&&v.e===en));if(!VAC[n].length)delete VAC[n];return saveVac()}
-  const a=e.target.closest('[data-vadd]');if(a){const n=a.dataset.vadd;a.outerHTML=`<span class="vform" data-vn="${esc(n)}"><input type="date" class="vs" aria-label="Начало отпуска"> — <input type="date" class="ve" aria-label="Конец отпуска"><button type="button" class="ok">Добавить</button><button type="button" class="cancel">Отмена</button></span>`;document.querySelector('.vform .vs').focus();return}
+  const a=e.target.closest('[data-vadd]');if(a){const n=a.dataset.vadd;a.outerHTML=`<span class="vform" data-vn="${esc(n)}"><input type="date" min="${vacStart}" max="${vacEnd}" class="vs" required aria-label="Начало отпуска"> — <input type="date" min="${vacStart}" max="${vacEnd}" class="ve" aria-label="Конец отпуска"><button type="button" class="ok">Добавить</button><button type="button" class="cancel">Отмена</button></span>`;const start=el.querySelectorAll('.vform .vs');const field=[...start].find(x=>x.closest('.vform').dataset.vn===n);field.oninput=()=>field.nextElementSibling.min=field.value||vacStart;field.focus();return}
   if(e.target.closest('.vform .cancel'))return drawVac();
-  if(e.target.closest('.vform .ok')){const f=e.target.closest('.vform'),s=f.querySelector('.vs').value;let en=f.querySelector('.ve').value||s;if(!s)return f.querySelector('.vs').focus();if(en<s)[en]=[s];(VAC[f.dataset.vn]=VAC[f.dataset.vn]||[]).push({s,e:en});saveVac()}});
+  if(e.target.closest('.vform .ok')){const f=e.target.closest('.vform'),s=f.querySelector('.vs').value;let en=f.querySelector('.ve').value||s;const end=f.querySelector('.ve');end.min=s||vacStart;
+    if(!f.querySelector('.vs').reportValidity()||!end.reportValidity())return;
+    (VAC[f.dataset.vn]=VAC[f.dataset.vn]||[]).push({s,e:en});saveVac()}});
 document.getElementById('vac').addEventListener('keydown',e=>{const f=e.target.closest('.vform');if(!f)return;if(e.key==='Enter'){e.preventDefault();f.querySelector('.ok').click()}if(e.key==='Escape')drawVac()});
 drawVac();
 /* ---- task details popup ---- */
@@ -1641,17 +1888,39 @@ let rstArm=0;document.getElementById('eb-reset').onclick=e=>{const b=e.currentTa
   document.querySelectorAll('.et').forEach(el=>{el.innerHTML=el.dataset.orig;el.classList.remove('edited')});
   ALL.forEach(o=>{o.title=o.t0});render();syncAll();drawLoad()};
 /* ---- view switcher ---- */
-const VIEWS=['board','sp','flow','b2b','strategy','ai','vac'];
+const VIEWS=['board','sp','flow','b2b','strategy','ai','team','vac'];
 let curView='board';
 function setView(v){if(!VIEWS.includes(v))v='board';curView=v;
   document.querySelectorAll(VIEWS.map(x=>'.v-'+x).join(',')).forEach(e=>e.hidden=!e.classList.contains('v-'+v));
   document.querySelectorAll('.tabs [data-view]').forEach(b=>b.setAttribute('aria-selected',(b.dataset.group||b.dataset.view).split(' ').includes(v)));
-  document.querySelectorAll('.subtabs [data-sub]').forEach(b=>b.setAttribute('aria-selected',b.dataset.sub===v));
+  document.querySelectorAll('.subtabs [data-sub]').forEach(b=>{
+    const active=b.dataset.sub===v;
+    b.setAttribute('aria-selected',active);
+    b.tabIndex=active?0:-1;
+  });
   const u=document.getElementById('updrep');if(u)u.hidden=!(v==='board'&&u.innerHTML.trim());
   try{history.replaceState(null,'',v==='board'?location.pathname+location.search:'#'+v)}catch(_){}}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;
-  const g=(b.dataset.group||'').split(' ');if(g.length>1&&g.includes(curView))return;const last=ls.get('sub-board');setView(g.length>1?(last&&g.includes(last)?last:g[0]):b.dataset.view)});
-document.querySelector('.subtabs').addEventListener('click',e=>{const b=e.target.closest('[data-sub]');if(!b)return;ls.set('sub-board',b.dataset.sub);setView(b.dataset.sub)});
+  if(!b.dataset.group)return setView(b.dataset.view);
+  const group=b.dataset.group.split(' ');
+  if(group.includes(curView))return;
+  const last=ls.get('sub-'+b.dataset.view);
+  setView(group.includes(last)?last:b.dataset.view);
+});
+document.querySelectorAll('.subtabs').forEach(nav=>{
+  const tabs=[...nav.querySelectorAll('[data-sub]')];
+  nav.addEventListener('click',e=>{
+    const b=e.target.closest('[data-sub]');if(!b)return;
+    ls.set('sub-'+nav.dataset.parent,b.dataset.sub);
+    setView(b.dataset.sub);
+  });
+  nav.addEventListener('keydown',e=>{
+    const i=tabs.indexOf(e.target);if(i<0)return;
+    const next={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
+    if(next===undefined)return;
+    e.preventDefault();tabs[next].click();tabs[next].focus();
+  });
+});
 setView(location.hash.slice(1)||'board');
 updTotal();
 try{render()}catch(err){B.textContent='Ошибка: '+err.message}
