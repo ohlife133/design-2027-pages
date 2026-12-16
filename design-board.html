@@ -1606,7 +1606,10 @@ const areaDescriptions={
 };
 const detailLines=text=>text.split('\n').map(line=>line.trim()).filter(Boolean);
 function memberData(name){
-  const defaults=areasFor(name).flatMap(area=>{
+  const areas=areasFor(name);
+  const orderedAreas=name===nastya&&areas.includes('Growth')
+    ? [...areas.filter(area=>area!=='Growth'),'Growth'] : areas;
+  const defaults=orderedAreas.flatMap(area=>{
     if(name==='Лера Перескокова'){
       if(area==='Социальные сети')return [
         '4 Telegram-канала',
