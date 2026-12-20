@@ -485,6 +485,9 @@ a:hover{color:var(--ink)}
 .tabs button:hover{background:color-mix(in srgb,var(--edu-card) 8%,transparent)}
 .tabs button[aria-selected=true]{background:var(--edu-brand);color:var(--ink);font-weight:500;box-shadow:none}
 .subtabs{gap:8px;flex-wrap:wrap}
+.subtabs[data-parent="board"]{gap:4px}
+.subtabs[data-parent="board"] button{padding:6px 12px;font-size:13px;border-radius:8px}
+.subtabs[data-parent="board"] button[aria-selected=true]{background:var(--edu-card-blue);color:var(--ink)}
 .subtabs button{border:0;border-radius:10px;padding:9px 16px;margin:0;font-size:14px;color:var(--muted)}
 .subtabs button:hover{background:var(--edu-card-blue)}
 .subtabs button[aria-selected=true]{background:var(--edu-dark);color:var(--sheet);font-weight:500}
@@ -724,6 +727,17 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
 .strlist>li>.stb{top:14px;right:11px}
 .strpage .bmhead{margin-bottom:13px}
 @media(max-width:760px){.strgrid>.strcard{padding:18px}}
+
+.ai-tools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-bottom:16px}
+.ai-tool{display:flex;gap:14px;align-items:center;padding:18px 20px;border-radius:16px;background:var(--sheet);color:#203240;line-height:1.35;font-size:16px;font-weight:600}
+.ai-tool small{display:block;color:#546575;font-size:12px;font-weight:400;margin-top:4px}
+.ai-tool svg{width:26px;height:26px;flex:none}
+.ai-tool.vector-link{background:#fff;box-shadow:inset 0 0 0 1px #b7dfff;text-decoration:none}
+.vector-link:hover,.vector-link:focus-visible{box-shadow:inset 0 0 0 2px #0496f6;background:#f6fbff}
+.vector-link strong{font:750 15px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;letter-spacing:.7px;text-transform:uppercase}
+.vector-link small,.vector-link .launch{color:#006cb5}
+.vector-link .launch{margin-left:auto;width:20px;height:20px}
+@media(max-width:850px){.ai-tools{grid-template-columns:1fr;gap:8px}.ai-tool{padding:12px 16px}}
 </style>
 <header class="top">
   <div class="head">
@@ -735,8 +749,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     <div class="headr">
     <button type="button" class="toggle" id="t-edit" hidden aria-pressed="false" title="Править текст задач: названия на карточках, описания, пункты стратегии">✎ Править текст</button>
     <nav class="tabs" role="tablist" aria-label="Разделы">
-      <button type="button" role="tab" data-view="board" data-group="board sp flow" aria-selected="true">Маркетинг</button>
-      <button type="button" role="tab" data-view="b2b" aria-selected="false">Education</button>
+      <button type="button" role="tab" data-view="board" data-group="board sp flow b2b" data-memory="tasks" aria-selected="true">Задачи</button>
       <button type="button" role="tab" data-view="strategy" aria-selected="false">Дизайн-стратегия</button>
       <button type="button" role="tab" data-view="ai" aria-selected="false">Внедрение ИИ</button>
       <button type="button" role="tab" data-view="team" data-group="team vac" aria-selected="false">Команда</button>
@@ -750,6 +763,10 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     </div>
   </div>
   <div class="editbar" id="editbar" hidden><span>Режим правки: нажмите на текст задачи и печатайте. На доске можно править названия карточек, в окне задачи нажмите «Править» у описания. Правки хранятся в этом браузере.</span><button type="button" id="eb-reset">Сбросить правки текста</button><button type="button" id="eb-done">Готово</button></div>
+  <nav class="subtabs v-board v-sp v-flow v-b2b" data-parent="tasks" role="tablist" aria-label="Задачи отделов">
+    <button type="button" role="tab" data-sub="board" data-group="board sp flow" aria-selected="true">Маркетинг</button>
+    <button type="button" role="tab" data-sub="b2b" aria-selected="false">Education</button>
+  </nav>
   <nav class="subtabs v-board v-sp v-flow" data-parent="board" role="tablist" aria-label="Разделы доски задач">
     <button type="button" role="tab" data-sub="board" aria-selected="true">Доска</button>
     <button type="button" role="tab" data-sub="sp" aria-selected="false">Story points</button>
@@ -869,7 +886,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     </section>
     <section class="strcard" id="str-brandmedia"><div class="bmhead"><h2>Бренд-медиа</h2>
       <div class="bmseg" role="tablist" aria-label="Часть бренд-медиа">
-        <button type="button" role="tab" data-bm="product" aria-selected="true">Продуктовая часть <small>8</small></button>
+        <button type="button" role="tab" data-bm="product" aria-selected="true">Продуктовая часть <small>10</small></button>
         <button type="button" role="tab" data-bm="comm" aria-selected="false">Коммуникационная часть <small>7</small></button>
       </div></div>
       <h3>Задачи</h3>
@@ -885,6 +902,12 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
         <li data-task="brandmedia-csat"><div><b>Опрос CSAT: точки входа</b></div></li>
         <li data-task="brandmedia-cards-block"><div><b>Блок с карточками «Всё сложно»: доработать и доделать</b></div></li>
         <li data-task="brandmedia-quote-block"><div><b>Сделать блок «Цитата»</b></div></li>
+        <li data-task="brandmedia-lottie-upload" data-deadline="2027-01..2027-01"><div><b>Проверить загрузку анимированных обложек в формате Lottie JSON</b>
+          <div class="strgoal"><span>Что делаем</span>Обсудить с Дианой и разработчиками, можно ли загружать JSON через админку. Уточнить ограничения по размеру файла и какие доработки понадобятся для показа анимации на сайте.</div>
+        </div></li>
+        <li data-task="brandmedia-lottie-size" data-deadline="2027-01..2027-01"><div><b>Протестировать сжатие Lottie-анимаций для обложек</b>
+          <div class="strgoal"><span>Что делаем</span>Взять векторную обложку без фотографий, сравнить размер и качество анимации до и после сжатия. Оценить, нужна ли платная подписка для оптимизации файлов.</div>
+        </div></li>
       </ol>
       </div>
       <div class="bmpart" data-part="comm" hidden>
@@ -936,7 +959,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
           <div class="strgoal"><span>Цель</span>Упростить работу и ускорить вёрстку, когда дизайнера нет на месте или нужно подключить дополнительные силы: другие дизайнеры смогут быстро подхватить задачи, включиться в процессы и закрыть задачи по соцсетям.</div>
         </div></li>
         <li data-task="social-notion" data-deadline="2026-12-16"><div><b>Обновить Notion</b>
-          <div class="strgoal"><span>Что делаем</span>Обновить и подчистить Notion, чтобы всё было актуально, и положить туда готовые гайды.</div>
+          <div class="strgoal"><span>Что делаем</span>Обновить и подчистить Notion, чтобы всё было актуально, и положить туда готовые гайды. Подготовить новую доску на 2027 год.</div>
         </div></li>
       </ol>
     </section>
@@ -993,6 +1016,21 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
   </div>
 </main>
 <main class="strpage v-ai" hidden>
+  <section class="ai-tools" aria-label="ИИ-инструменты команды">
+    <a class="ai-tool vector-link" href="https://vector-illustrator-lab-sasha.yasno-0677.chatgpt.site/" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="-2 -2 29 30" aria-hidden="true"><rect x="1" y="3" width="16" height="20" rx="1" fill="#0496f6" transform="rotate(-12 9 13)"/><path d="M7 0 23 4 18.2 20 7 15Z" fill="#ee8aba" transform="rotate(15 15 10)"/></svg>
+      <span><strong>Vector Lab</strong><small>Открыть инструмент</small></span>
+      <svg class="launch" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+    </a>
+    <div class="ai-tool">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="4" width="24" height="17" rx="4" fill="#eae5ff"/><path d="M5 4h18M14 21v4m-5 0h10M8 16l4-5 4 3 4-5" fill="none" stroke="#7661c5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>Presentation maker<small lang="en">Work in progress</small></span>
+    </div>
+    <div class="ai-tool">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="3" width="24" height="22" rx="4" fill="#d4f4eb"/><path d="M2 9h24M7 6h1m-1 8h6m-6 4h4" fill="none" stroke="#17816e" stroke-width="1.8" stroke-linecap="round"/><rect x="16" y="13" width="6" height="8" rx="1.5" fill="#35ad91"/></svg>
+      <span>Landing maker<small lang="en">Work in progress</small></span>
+    </div>
+  </section>
   <div class="strgrid">
     <section class="strcard" id="ai-marketing"><h2>Маркетинг</h2><h3>Задачи</h3><ol class="strlist" data-mirror-tasks="marketing-tilda-builder marketing-email-html marketing-resize-plugin"></ol></section>
     <section class="strcard" id="ai-b2b"><h2>B2B</h2><h3>Задачи</h3><ol class="strlist" data-mirror-tasks="b2b-deck-builder b2b-landing-builder"></ol></section>
@@ -1421,6 +1459,10 @@ const todayISO=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMo
 function dlBtn(id){const v=DL[id];if(!v)return `<button type="button" class="dl" data-dl="${id}">+ дедлайн</button>`;
   const rg=/^(\d{4})-(\d\d)\.\.(\d{4})-(\d\d)$/.exec(v);if(rg){const MS=['янв','фев','мар','апр','мая','июн','июл','авг','сен','окт','ноя','дек'],y2=+rg[3],m2=+rg[4];
     const end=new Date(y2,m2,0),endISO=y2+'-'+String(m2).padStart(2,'0')+'-'+String(end.getDate()).padStart(2,'0'),late=endISO<todayISO();
+    if(rg[1]===rg[3]&&rg[2]===rg[4]){
+      const month=end.toLocaleString('ru-RU',{month:'long'});
+      return `<button type="button" class="dl set${late?' late':''}" data-dl="${id}" title="Нажмите, чтобы изменить">${late?'просрочено · ':''}${month} ${y2}</button>`;
+    }
     const lbl=(rg[1]===rg[3]?`${MS[rg[2]-1]} — ${MS[m2-1]} ${y2}`:`${MS[rg[2]-1]} ${rg[1]} — ${MS[m2-1]} ${y2}`);
     return `<button type="button" class="dl set${late?' late':''}" data-dl="${id}" title="Нажмите, чтобы указать точную дату">${late?'просрочено · ':'в '}${lbl}</button>`}
   const q=/^Q([1-4]) (\d{4})$/.exec(v);if(q){const end=q[2]+'-'+['03-31','06-30','09-30','12-31'][q[1]-1],late=end<todayISO();
@@ -1897,7 +1939,7 @@ function setView(v){if(!VIEWS.includes(v))v='board';curView=v;
   document.querySelectorAll(VIEWS.map(x=>'.v-'+x).join(',')).forEach(e=>e.hidden=!e.classList.contains('v-'+v));
   document.querySelectorAll('.tabs [data-view]').forEach(b=>b.setAttribute('aria-selected',(b.dataset.group||b.dataset.view).split(' ').includes(v)));
   document.querySelectorAll('.subtabs [data-sub]').forEach(b=>{
-    const active=b.dataset.sub===v;
+    const active=(b.dataset.group||b.dataset.sub).split(' ').includes(v);
     b.setAttribute('aria-selected',active);
     b.tabIndex=active?0:-1;
   });
@@ -1907,15 +1949,20 @@ document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.cl
   if(!b.dataset.group)return setView(b.dataset.view);
   const group=b.dataset.group.split(' ');
   if(group.includes(curView))return;
-  const last=ls.get('sub-'+b.dataset.view);
+  const last=ls.get('sub-'+(b.dataset.memory||b.dataset.view));
   setView(group.includes(last)?last:b.dataset.view);
 });
 document.querySelectorAll('.subtabs').forEach(nav=>{
   const tabs=[...nav.querySelectorAll('[data-sub]')];
   nav.addEventListener('click',e=>{
     const b=e.target.closest('[data-sub]');if(!b)return;
-    ls.set('sub-'+nav.dataset.parent,b.dataset.sub);
-    setView(b.dataset.sub);
+    const group=(b.dataset.group||b.dataset.sub).split(' ');
+    if(group.includes(curView))return;
+    const last=b.dataset.group&&ls.get('sub-'+b.dataset.sub);
+    const target=group.includes(last)?last:b.dataset.sub;
+    ls.set('sub-'+nav.dataset.parent,target);
+    if(nav.dataset.parent==='board')ls.set('sub-tasks',target);
+    setView(target);
   });
   nav.addEventListener('keydown',e=>{
     const i=tabs.indexOf(e.target);if(i<0)return;
