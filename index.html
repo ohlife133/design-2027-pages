@@ -1081,7 +1081,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     <section class="strcard" id="ai-brandmedia"><h2>Бренд-медиа</h2><h3>Задачи</h3><ol class="strlist" data-mirror-tasks="brandmedia-vectorization-plugin"></ol></section>
     <section class="strcard" id="ai-education"><h2>Education</h2><h3>Задачи</h3>
       <ol class="strlist">
-        <li data-task="community-ai-layout" data-deadline="2026-12-15"><div><b>Автоматизировать вёрстку через нейросети</b>
+        <li data-task="community-ai-layout" data-deadline="2027-01-31"><div><b>Автоматизировать вёрстку через нейросети</b>
           <div class="strgoal"><span>Что делаем</span>Автоматизировать вёрстку презентаций и других шаблонных материалов через нейросети.</div>
           <div class="strgoal"><span>Цель</span><ul><li>Ускорить процессы вёрстки.</li><li>Экономить время на рутинных задачах.</li><li>Дать менеджерам курсов возможность самостоятельно вносить изменения.</li></ul></div>
         </div></li>
@@ -1242,10 +1242,20 @@ function note(t){const n=document.getElementById('note');n.textContent=t;n.hidde
 /* ---- file-based comments ---- */
 const pop=document.getElementById('pop');let popKey=null,dirty=false;
 /* Published task highlights: apply each published revision once, then retain local edits. */
-window.BOARD_SEED = {"str-status":"{\"marketing-tilda-builder\":\"doing\",\"marketing-email-html\":\"doing\",\"marketing-resize-plugin\":\"doing\",\"b2b-deck-builder\":\"doing\",\"b2b-landing-builder\":\"todo\",\"social-ai-post-templates\":\"todo\",\"brandmedia-vectorization-plugin\":\"todo\",\"community-ai-layout\":\"doing\",\"learning-workshops\":\"todo\",\"learning-ai-animation-course\":\"todo\",\"marketing-producer-audit\":\"todo\",\"brandmedia-usability\":\"doing\",\"brandmedia-hero-slider\":\"todo\",\"brandmedia-navigation\":\"todo\",\"brandmedia-faq\":\"todo\",\"brandmedia-medsi\":\"todo\",\"brandmedia-csat\":\"todo\",\"brandmedia-cards-block\":\"todo\",\"brandmedia-quote-block\":\"todo\",\"social-components\":\"doing\",\"social-guides\":\"todo\",\"social-notion\":\"todo\",\"community-branding\":\"todo\",\"learning-branding\":\"todo\",\"branding-research\":\"todo\",\"learning-expert-webinars\":\"todo\",\"education-b2c-courses\":\"todo\",\"education-b2t-courses\":\"todo\",\"brandmedia-guidebook\":\"doing\",\"brandmedia-covers\":\"todo\",\"brandmedia-article-illustrations\":\"todo\",\"brandmedia-about-photos\":\"todo\",\"brandmedia-bullets\":\"todo\",\"brandmedia-hero-rubrics\":\"todo\"}","str-done":"{}","str-steps":"{\"b2b-deck-builder#0\":0,\"b2b-deck-builder#1\":1,\"b2b-deck-builder#2\":1,\"b2b-deck-builder#3\":0,\"b2b-deck-builder#4\":0,\"learning-workshops#0\":1,\"learning-workshops#1\":0,\"learning-workshops#2\":0,\"learning-branding#0\":0,\"learning-branding#1\":0,\"learning-branding#2\":0,\"learning-branding#3\":0,\"learning-branding#4\":0}"};
+window.BOARD_SEED = {
+  "str-status": "{\"marketing-tilda-builder\":\"doing\",\"marketing-email-html\":\"doing\",\"marketing-resize-plugin\":\"doing\",\"marketing-producer-audit\":\"todo\",\"brandmedia-usability\":\"doing\",\"brandmedia-hero-slider\":\"todo\",\"brandmedia-navigation\":\"todo\",\"brandmedia-faq\":\"todo\",\"brandmedia-medsi\":\"todo\",\"brandmedia-csat\":\"todo\",\"brandmedia-cards-block\":\"todo\",\"brandmedia-quote-block\":\"todo\",\"brandmedia-lottie-upload\":\"todo\",\"brandmedia-lottie-size\":\"todo\",\"brandmedia-guidebook\":\"doing\",\"brandmedia-covers\":\"todo\",\"brandmedia-article-illustrations\":\"todo\",\"brandmedia-about-photos\":\"todo\",\"brandmedia-bullets\":\"todo\",\"brandmedia-hero-rubrics\":\"todo\",\"brandmedia-vectorization-plugin\":\"todo\",\"b2b-deck-builder\":\"doing\",\"b2b-landing-builder\":\"doing\",\"social-components\":\"doing\",\"social-guides\":\"todo\",\"social-notion\":\"todo\",\"community-branding\":\"todo\",\"learning-branding\":\"todo\",\"branding-research\":\"todo\",\"learning-expert-webinars\":\"todo\",\"education-b2c-courses\":\"todo\",\"education-b2t-courses\":\"todo\",\"marketing-html-banners\":\"todo\",\"social-ai-post-templates\":\"todo\",\"community-ai-layout\":\"doing\",\"learning-workshops\":\"todo\",\"learning-ai-animation-course\":\"todo\"}",
+  "str-done": "{\"learning-workshops\":1,\"brandmedia-vectorization-plugin\":1}",
+  "str-steps": "{\"b2b-deck-builder#1\":1,\"b2b-deck-builder#2\":1,\"learning-workshops#0\":1}",
+  "str-deadlines": "{}"
+};
 try {
-  const revision = '2026-12-09-highlights-v1';
+  const revision = '2026-12-21-strategy-ai-v2';
   if (localStorage.getItem('board-published-revision') !== revision) {
+    const backupKey='board-before-'+revision;
+    const previous=Object.fromEntries(Object.keys(window.BOARD_SEED).map(k=>[k,localStorage.getItem(k)]));
+    if(Object.values(previous).some(v=>v!==null) && !localStorage.getItem(backupKey)){
+      localStorage.setItem(backupKey,JSON.stringify(previous));
+    }
     for (const [key, value] of Object.entries(window.BOARD_SEED)) localStorage.setItem(key, value);
     localStorage.setItem('board-published-revision', revision);
   }
@@ -1491,14 +1501,6 @@ document.querySelectorAll('[data-mirror-tasks]').forEach(list=>{
 });
 /* ---- strategy task deadlines (saved in this browser) ---- */
 let DL={};try{DL=JSON.parse(ls.get('str-deadlines')||'{}')||{}}catch(_){DL={}}
-// Earlier saves included the old default along with manually edited deadlines.
-if(!ls.get('social-notion-q1-2027')){
-  if(DL['social-notion']==='2026-12-16'){
-    delete DL['social-notion'];
-    ls.set('str-deadlines',JSON.stringify(DL));
-  }
-  ls.set('social-notion-q1-2027','1');
-}
 let DONE={};try{DONE=JSON.parse(ls.get('str-done')||'{}')||{}}catch(_){DONE={}}
 /* task status icon: todo → doing → done (done is stored in DONE, shared with the corner checkbox) */
 let ST={};try{ST=JSON.parse(ls.get('str-status')||'{}')||{}}catch(_){ST={}}
