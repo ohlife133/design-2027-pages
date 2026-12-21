@@ -921,12 +921,12 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     </section>
     <section class="strcard" id="str-brandmedia"><div class="bmhead"><h2>Бренд-медиа</h2>
       <div class="bmseg" role="tablist" aria-label="Часть бренд-медиа">
-        <button type="button" role="tab" data-bm="product" aria-selected="true">Продуктовая часть <small>10</small></button>
+        <button type="button" role="tab" data-bm="product" aria-selected="true">Продуктовая часть <small>11</small></button>
         <button type="button" role="tab" data-bm="comm" aria-selected="false">Коммуникационная часть <small>7</small></button>
       </div></div>
       <h3>Задачи</h3>
       <div class="bmpart" data-part="product">
-      <ol class="strlist">
+      <ol class="strlist" data-mirror-tasks="brandmedia-article-illustrations" data-mirror-end>
         <li data-task="brandmedia-usability"><div><b>Исследование юзабилити сайта</b>
           <div class="strgoal"><span>Что делаем</span>Провести исследование юзабилити дизайна сайта бренд-медиа.</div>
         </div></li>
@@ -959,8 +959,8 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
           <div class="strgoal"><span>Цель</span>Быстрее делать обложки: формат определяется подрубрикой.</div>
           <div class="strgoal"><span>Статус</span>Пока гипотеза, нужно проверить на практике.</div>
         </div></li>
-        <li data-task="brandmedia-article-illustrations"><div><b>Иллюстрации внутри статей</b>
-          <div class="strgoal"><span>Что делаем</span>Расширить возможности оформления внутри статей, продумать использование гифок.</div>
+        <li data-task="brandmedia-article-illustrations" data-deadline="Q1 2027"><div><b>Иллюстрации внутри статей</b>
+          <div class="strgoal"><span>Что делаем</span>Расширить возможности оформления внутри статей, продумать использование гифок. Согласовать с продуктовой командой форматы иллюстраций и способы их размещения в статьях.</div>
         </div></li>
         <li data-task="brandmedia-about-photos"><div><b>Заменить иллюстрацию на странице «О нас» и продумать вёрстку фото</b></div></li>
         <li data-task="brandmedia-bullets"><div><b>Контентные буллиты: убрать Васёк, заменить на рисованные</b></div></li>
@@ -1501,9 +1501,9 @@ const flNode=x=>x.par?`<div class="fpar">${x.par.map(flSeq).join('')}</div>`:`<d
 const flSeq=seq=>`<div class="fseq">${seq.map(flNode).join('')}</div>`;
 document.getElementById('flows').innerHTML=FLOWS.map((f,i)=>`<details class="flcard" data-flow="${i}"${ls.get('fold-flow-'+i)==='0'?'':' open'}><summary><h2>${esc(f.title)}</h2><span class="fl-desc">${esc(f.desc)}</span></summary><div class="flscroll">${flSeq(f.seq)}</div>${f.notes?`<div class="fnote">${f.notes.map(n=>`<span class="${n.q?'q':''}">${esc(n.t)}</span>`).join('')}</div>`:''}</details>`).join('');
 document.querySelectorAll('#flows details').forEach(d=>d.addEventListener('toggle',()=>ls.set('fold-flow-'+d.dataset.flow,d.open?'1':'0')));
-/* Reuse selected strategy tasks in AI adoption; task IDs share status, dates and plan progress. */
+/* Reuse selected strategy tasks across sections; task IDs share status, dates and plan progress. */
 document.querySelectorAll('[data-mirror-tasks]').forEach(list=>{
- const firstLocalTask=list.firstElementChild;
+ const firstLocalTask=list.hasAttribute('data-mirror-end')?null:list.firstElementChild;
  list.dataset.mirrorTasks.split(' ').forEach(id=>{
   const task=document.querySelector('.v-strategy [data-task="'+CSS.escape(id)+'"]');
   if(task)list.insertBefore(task.cloneNode(true),firstLocalTask);
@@ -1590,7 +1590,7 @@ function openDeadlinePicker(anchor){
     panel.style.top=Math.max(12,Math.min(below+height<=innerHeight-12?below:above,innerHeight-height-12))+'px';
   }
   function commit(value){
-    DL[id]=value;queueTaskEdit('deadline:'+id,value);ls.set('str-deadlines',JSON.stringify(DL));const view=anchor.closest('main');closeDeadlinePicker();drawDL();
+    DL[id]=value;queueTaskEdit('deadline:'+id,value);ls.set('str-deadlines',JSON.stringify(DL));const view=anchor.closest('.strlist');closeDeadlinePicker();drawDL();
     view?.querySelector('[data-dl="'+CSS.escape(id)+'"]')?.focus();
   }
   function render(focusKey){
