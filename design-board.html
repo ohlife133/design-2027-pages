@@ -1069,7 +1069,11 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     </div>
   </section>
   <div class="strgrid">
-    <section class="strcard" id="ai-marketing"><h2>Маркетинг</h2><h3>Задачи</h3><ol class="strlist" data-mirror-tasks="marketing-tilda-builder marketing-email-html marketing-resize-plugin"></ol></section>
+    <section class="strcard" id="ai-marketing"><h2>Маркетинг</h2><h3>Задачи</h3><ol class="strlist" data-mirror-tasks="marketing-tilda-builder marketing-email-html marketing-resize-plugin">
+        <li data-task="marketing-html-banners"><div><b>Вёрстка HTML-баннеров с помощью ИИ</b>
+          <div class="strgoal"><span>Что делаем</span>Настроить вёрстку HTML-баннеров с помощью ИИ и передать производство баннеров дизайн-команде.</div>
+        </div></li>
+      </ol></section>
     <section class="strcard" id="ai-b2b"><h2>B2B</h2><h3>Задачи</h3><ol class="strlist" data-mirror-tasks="b2b-deck-builder b2b-landing-builder"></ol></section>
     <section class="strcard" id="ai-social"><h2>Соцсети</h2><h3>Задачи</h3><ol class="strlist">
         <li data-task="social-ai-post-templates"><div><b>Подготовка шаблонов постов в ИИ (есть ли в этом целесообразность?)</b></div></li>
@@ -1479,9 +1483,10 @@ document.getElementById('flows').innerHTML=FLOWS.map((f,i)=>`<details class="flc
 document.querySelectorAll('#flows details').forEach(d=>d.addEventListener('toggle',()=>ls.set('fold-flow-'+d.dataset.flow,d.open?'1':'0')));
 /* Reuse selected strategy tasks in AI adoption; task IDs share status, dates and plan progress. */
 document.querySelectorAll('[data-mirror-tasks]').forEach(list=>{
+ const firstLocalTask=list.firstElementChild;
  list.dataset.mirrorTasks.split(' ').forEach(id=>{
   const task=document.querySelector('.v-strategy [data-task="'+CSS.escape(id)+'"]');
-  if(task)list.appendChild(task.cloneNode(true));
+  if(task)list.insertBefore(task.cloneNode(true),firstLocalTask);
  });
 });
 /* ---- strategy task deadlines (saved in this browser) ---- */
