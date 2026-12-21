@@ -1,5 +1,49 @@
 {
   "fields": {
+    "deadline:brandmedia-bullets": {
+      "value": "Q1 2027",
+      "version": 3
+    },
+    "deadline:brandmedia-covers": {
+      "value": "Q1 2027",
+      "version": 3
+    },
+    "deadline:brandmedia-guidebook": {
+      "value": "Q1 2027",
+      "version": 3
+    },
+    "deadline:brandmedia-hero-rubrics": {
+      "value": "Q1 2027",
+      "version": 3
+    },
+    "deadline:community-branding": {
+      "value": "Q2 2027",
+      "version": 3
+    },
+    "deadline:learning-branding": {
+      "value": "Q2 2027",
+      "version": 3
+    },
+    "deadline:marketing-email-html": {
+      "value": "Q1 2027",
+      "version": 3
+    },
+    "deadline:marketing-resize-plugin": {
+      "value": "Q1 2027",
+      "version": 3
+    },
+    "deadline:marketing-tilda-builder": {
+      "value": "Q1 2027",
+      "version": 3
+    },
+    "deadline:social-components": {
+      "value": "Q1 2027",
+      "version": 3
+    },
+    "deadline:social-guides": {
+      "value": "Q1 2027",
+      "version": 3
+    },
     "deadline:social-notion": {
       "value": "Q1 2027",
       "version": 1
@@ -29,5 +73,5 @@
       "version": 1
     }
   },
-  "version": 2
+  "version": 3
 }
