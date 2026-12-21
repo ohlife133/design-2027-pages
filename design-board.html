@@ -738,8 +738,8 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
 .scroll.v-board,.foot.v-board,.sppage.v-sp,.flowpage.v-flow{display:none!important}
 .ai-tools{min-width:0;margin-bottom:16px;padding-top:16px;border-radius:20px;background:#eaf0f5}
 .ai-tools h2{margin:0;padding-left:20px;font-size:16px;line-height:1.35;font-weight:500;color:#435969}
-.ai-tools-row{display:flex;gap:12px;padding:12px 16px 16px;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
-.ai-tool{display:flex;flex:1 0 max-content;white-space:nowrap;box-sizing:border-box;gap:10px;align-items:center;padding:18px 14px;border-radius:16px;background:var(--sheet);color:#203240;line-height:1.35;font-size:16px;font-weight:600}
+.ai-tools-row{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(180px,1fr);gap:12px;padding:12px 16px 16px;overflow-x:auto;scrollbar-width:thin;overscroll-behavior-x:contain}
+.ai-tool{display:flex;white-space:nowrap;box-sizing:border-box;gap:10px;align-items:center;padding:18px 14px;border-radius:16px;background:var(--sheet);color:#203240;line-height:1.35;font-size:16px;font-weight:600}
 .ai-tool small{display:block;color:#546575;font-size:12px;font-weight:400;margin-top:4px}
 .ai-tool svg{width:26px;height:26px;flex:none}
 .ai-tool:not(a){background:#f5f7f9;color:#627181;cursor:default}
