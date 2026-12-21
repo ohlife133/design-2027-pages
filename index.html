@@ -1580,7 +1580,7 @@ function openDeadlinePicker(anchor){
     panel.style.top=Math.max(12,Math.min(below+height<=innerHeight-12?below:above,innerHeight-height-12))+'px';
   }
   function commit(value){
-    DL[id]=value;ls.set('str-deadlines',JSON.stringify(DL));const view=anchor.closest('main');closeDeadlinePicker();drawDL();
+    DL[id]=value;queueTaskEdit('deadline:'+id,value);ls.set('str-deadlines',JSON.stringify(DL));const view=anchor.closest('main');closeDeadlinePicker();drawDL();
     view?.querySelector('[data-dl="'+CSS.escape(id)+'"]')?.focus();
   }
   function render(focusKey){
@@ -1636,10 +1636,87 @@ function drawSteps(){document.querySelectorAll('.strlist>li ol.wsl').forEach(ol=
     const on=!!STEPS[k];li.querySelector('[data-step]').checked=on;li.classList.toggle('stdone',on)})})}
 document.addEventListener('click',e=>{const b=e.target.closest('[data-st]');if(!b)return;const id=b.dataset.st,cur=statusOf(id);
   if(cur==='todo'){ST[id]='doing'}else if(cur==='doing'){DONE[id]=1}else{delete DONE[id];ST[id]='todo'}
+  queueTaskEdit('status:'+id,statusOf(id));
   ls.set('str-status',JSON.stringify(ST));ls.set('str-done',JSON.stringify(DONE));drawDL()});
-document.addEventListener('change',e=>{const c=e.target.closest('[data-step]');if(!c)return;if(c.checked)STEPS[c.dataset.step]=1;else delete STEPS[c.dataset.step];ls.set('str-steps',JSON.stringify(STEPS));drawSteps()});
+document.addEventListener('change',e=>{const c=e.target.closest('[data-step]');if(!c)return;if(c.checked)STEPS[c.dataset.step]=1;else delete STEPS[c.dataset.step];queueTaskEdit('step:'+c.dataset.step,c.checked);ls.set('str-steps',JSON.stringify(STEPS));drawSteps()});
 drawSteps();
 drawDL();
+// Only the loopback editor sends changes. The shared site reads published fields.
+const taskEditor=['http://127.0.0.1:8765','http://localhost:8765'].includes(location.origin);
+const pendingKey='design-2027-outbox';
+const versionKey='design-2027-task-version';
+let pendingTasks={}, sendingTasks=false, taskTimer, seenVersion=Number(ls.get(versionKey)||0);
+if(taskEditor){
+  try{pendingTasks=JSON.parse(ls.get(pendingKey)||'{}')}catch{}
+}
+function queueTaskEdit(key,value){
+  if(!taskEditor)return;
+  pendingTasks[key]=value;
+  ls.set(pendingKey,JSON.stringify(pendingTasks));
+  note('Сохранено в Codex. Готовим публикацию…');
+  clearTimeout(taskTimer);
+  taskTimer=setTimeout(sendTasks,2000);
+}
+function applyPublishedTasks(state){
+  if(!state || !Number.isInteger(state.version) || state.version<=seenVersion)return;
+  for(const [key,entry] of Object.entries(state.fields)){
+    if(entry.version<=seenVersion || key in pendingTasks)continue;
+    const [field,id]=key.split(':'), value=entry.value;
+    if(field==='deadline')DL[id]=value;
+    if(field==='status'){
+      ST[id]=value==='doing'?'doing':'todo';
+      if(value==='done')DONE[id]=1;else delete DONE[id];
+    }
+    if(field==='step'){
+      if(value)STEPS[id]=1;else delete STEPS[id];
+    }
+  }
+  for(const [key,obj] of Object.entries({'str-status':ST,'str-done':DONE,'str-deadlines':DL,'str-steps':STEPS}))
+    ls.set(key,JSON.stringify(obj));
+  seenVersion=state.version;
+  ls.set(versionKey,String(seenVersion));
+  drawSteps();drawDL();
+}
+async function sendTasks(){
+  if(!taskEditor||sendingTasks||!Object.keys(pendingTasks).length)return;
+  sendingTasks=true;
+  const batch={...pendingTasks};
+  let retry=2000;
+  try{
+    const response=await fetch('/publish-tasks',{method:'POST',headers:{'Content-Type':'application/json','X-Board-Edit':'1'},body:JSON.stringify(batch),keepalive:true});
+    if(!response.ok)throw Error();
+    const state=await response.json();
+    for(const [key,value] of Object.entries(batch))
+      if(pendingTasks[key]===value)delete pendingTasks[key];
+    ls.set(pendingKey,JSON.stringify(pendingTasks));
+    applyPublishedTasks(state);
+    if(!Object.keys(pendingTasks).length)note('Отправлено на сайт. Обновление займёт немного времени.');
+  }catch{
+    retry=60000;
+    note('Сохранено в Codex. Повторим отправку через минуту.');
+  }finally{
+    sendingTasks=false;
+    if(Object.keys(pendingTasks).length){
+      clearTimeout(taskTimer);taskTimer=setTimeout(sendTasks,retry);
+    }
+  }
+}
+async function refreshPublishedTasks(){
+  if(document.hidden||location.protocol==='file:'||sendingTasks)return;
+  try{
+    const res=await fetch('./task-state.json?v='+Math.floor(Date.now()/60000),{cache:'no-store'});
+    if(res.ok)applyPublishedTasks(await res.json());
+  }catch{} // Keep the last known state offline.
+}
+if(taskEditor){
+  addEventListener('online',sendTasks);
+  addEventListener('pagehide',sendTasks);
+  if(Object.keys(pendingTasks).length)sendTasks();
+}
+document.addEventListener('visibilitychange',refreshPublishedTasks);
+setInterval(refreshPublishedTasks,60000);
+refreshPublishedTasks();
+
 /* ---- vacations (saved in this browser) ---- */
 let VAC={};try{VAC=JSON.parse(ls.get('vacations')||'{}')||{}}catch(_){VAC={}}
 /* Shared roster for team cards and vacations. */
