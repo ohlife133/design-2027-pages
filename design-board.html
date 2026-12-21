@@ -759,8 +759,8 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     <div class="headr">
     <button type="button" class="toggle" id="t-edit" hidden aria-pressed="false" title="Править текст задач: названия на карточках, описания, пункты стратегии">✎ Править текст</button>
     <nav class="tabs" role="tablist" aria-label="Разделы">
-      <button type="button" role="tab" data-view="board" data-group="board sp flow b2b" data-memory="tasks" aria-selected="true">Задачи</button>
-      <button type="button" role="tab" data-view="strategy" aria-selected="false">Дизайн-стратегия</button>
+      <button type="button" role="tab" data-view="board" data-group="board sp flow b2b" data-memory="tasks" aria-selected="false">Задачи</button>
+      <button type="button" role="tab" data-view="strategy" aria-selected="true">Дизайн-стратегия</button>
       <button type="button" role="tab" data-view="ai" aria-selected="false">Внедрение ИИ</button>
       <button type="button" role="tab" data-view="team" data-group="team vac" aria-selected="false">Команда</button>
     </nav>
@@ -773,7 +773,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     </div>
   </div>
   <div class="editbar" id="editbar" hidden><span>Режим правки: нажмите на текст задачи и печатайте. На доске можно править названия карточек, в окне задачи нажмите «Править» у описания. Правки хранятся в этом браузере.</span><button type="button" id="eb-reset">Сбросить правки текста</button><button type="button" id="eb-done">Готово</button></div>
-  <nav class="subtabs v-board v-sp v-flow v-b2b" data-parent="tasks" role="tablist" aria-label="Задачи отделов">
+  <nav class="subtabs v-board v-sp v-flow v-b2b" data-parent="tasks" hidden role="tablist" aria-label="Задачи отделов">
     <button type="button" role="tab" data-sub="board" data-group="board sp flow" aria-selected="true">Маркетинг</button>
     <button type="button" role="tab" data-sub="b2b" aria-selected="false">Education</button>
   </nav>
@@ -781,7 +781,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     <button type="button" role="tab" data-sub="team" id="team-tab" aria-controls="team-panel" aria-selected="false">Состав команды</button>
     <button type="button" role="tab" data-sub="vac" id="vac-tab" aria-controls="vac-panel" aria-selected="false">Отпуска</button>
   </nav>
-  <section class="marketing-wip v-board v-sp v-flow" aria-labelledby="wip-title">
+  <section class="marketing-wip v-board v-sp v-flow" aria-labelledby="wip-title" hidden>
     <div class="marketing-preview" inert aria-hidden="true">
   <nav class="subtabs v-board v-sp v-flow" data-parent="board" role="tablist" aria-label="Разделы доски задач">
     <button type="button" role="tab" data-sub="board" aria-selected="true">Доска</button>
@@ -885,7 +885,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
   <div class="fl-legend"><span><i class="d"></i>работа дизайнера</span><span><i class="o"></i>другие участники: синки, копирайт, согласования, подрядчики</span><span><b class="spb">2 sp</b>оценка по таблице story points</span></div>
   <div id="flows"></div>
 </main>
-<main class="strpage v-strategy" hidden>
+<main class="strpage v-strategy">
   <div class="strategy-toolbar">
     <div class="quarter-filter">
       <div class="quarter-tabs" id="strategy-quarter" data-value="0" role="group" aria-label="Квартал дизайн-стратегии за 2027 год"><button type="button" data-quarter="0" aria-pressed="true">Все</button><button type="button" data-quarter="1" aria-pressed="false">Q1</button><button type="button" data-quarter="2" aria-pressed="false">Q2</button><button type="button" data-quarter="3" aria-pressed="false">Q3</button><button type="button" data-quarter="4" aria-pressed="false">Q4</button></div>
@@ -1966,8 +1966,9 @@ let rstArm=0;document.getElementById('eb-reset').onclick=e=>{const b=e.currentTa
   ALL.forEach(o=>{o.title=o.t0});render();syncAll();drawLoad()};
 /* ---- view switcher ---- */
 const VIEWS=['board','sp','flow','b2b','strategy','ai','team','vac'];
-let curView='board';
-function setView(v){if(!VIEWS.includes(v))v='board';curView=v;
+const DEFAULT_VIEW='strategy';
+let curView=DEFAULT_VIEW;
+function setView(v){if(!VIEWS.includes(v))v=DEFAULT_VIEW;curView=v;
   document.querySelectorAll(VIEWS.map(x=>'.v-'+x).join(',')).forEach(e=>e.hidden=!e.classList.contains('v-'+v));
   document.querySelectorAll('.tabs [data-view]').forEach(b=>b.setAttribute('aria-selected',(b.dataset.group||b.dataset.view).split(' ').includes(v)));
   document.querySelectorAll('.subtabs [data-sub]').forEach(b=>{
@@ -1976,7 +1977,7 @@ function setView(v){if(!VIEWS.includes(v))v='board';curView=v;
     b.tabIndex=active?0:-1;
   });
   const u=document.getElementById('updrep');if(u)u.hidden=!(v==='board'&&u.innerHTML.trim());
-  try{history.replaceState(null,'',v==='board'?location.pathname+location.search:'#'+v)}catch(_){}}
+  try{history.replaceState(null,'','#'+v)}catch(_){}}
 document.querySelector('.tabs').addEventListener('click',e=>{const b=e.target.closest('[data-view]');if(!b)return;
   if(!b.dataset.group)return setView(b.dataset.view);
   const group=b.dataset.group.split(' ');
@@ -2003,7 +2004,7 @@ document.querySelectorAll('.subtabs').forEach(nav=>{
     e.preventDefault();tabs[next].click();tabs[next].focus();
   });
 });
-setView(location.hash.slice(1)||'board');
+setView(location.hash.slice(1));
 updTotal();
 try{render()}catch(err){B.textContent='Ошибка: '+err.message}
 
