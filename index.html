@@ -1557,7 +1557,7 @@ function drawDL(){document.querySelectorAll('.strlist>li').forEach(li=>{const id
   const stt=statusOf(id),done=stt==='done';li.classList.toggle('done',done);li.classList.toggle('doing',stt==='doing');
   let sb=li.querySelector(':scope>.stb');if(!sb){sb=document.createElement('button');sb.type='button';li.appendChild(sb)}
   sb.className='stb '+stt;sb.dataset.st=id;sb.title=STLBL[stt]+' — нажмите, чтобы сменить статус';sb.setAttribute('aria-label','Статус: '+STLBL[stt]);
-  row.querySelector('.dlslot').innerHTML=done?'<span class="dnlbl">сделано</span>':dlBtn(id)});applyStrategyQuarter()}
+  const slot=row.querySelector('.dlslot');slot.hidden=done;slot.innerHTML=done?'':dlBtn(id)});applyStrategyQuarter()}
 /* The themed deadline popover supports either a day or an entire quarter. */
 let deadlinePicker=null;
 function closeDeadlinePicker(restore=false){

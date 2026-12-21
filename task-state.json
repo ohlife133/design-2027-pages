@@ -4,6 +4,22 @@
       "value": "Q1 2027",
       "version": 1
     },
+    "status:brandmedia-about-photos": {
+      "value": "done",
+      "version": 2
+    },
+    "status:brandmedia-csat": {
+      "value": "done",
+      "version": 2
+    },
+    "status:brandmedia-faq": {
+      "value": "done",
+      "version": 2
+    },
+    "status:brandmedia-navigation": {
+      "value": "done",
+      "version": 2
+    },
     "status:social-notion": {
       "value": "todo",
       "version": 1
@@ -13,5 +29,5 @@
       "version": 1
     }
   },
-  "version": 1
+  "version": 2
 }
