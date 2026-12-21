@@ -1,1 +1,17 @@
-{"version":0,"fields":{}}
+{
+  "fields": {
+    "deadline:social-notion": {
+      "value": "Q1 2027",
+      "version": 1
+    },
+    "status:social-notion": {
+      "value": "todo",
+      "version": 1
+    },
+    "step:b2b-deck-builder#1": {
+      "value": true,
+      "version": 1
+    }
+  },
+  "version": 1
+}
