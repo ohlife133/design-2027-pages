@@ -985,7 +985,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
           <div class="strgoal"><span>Что делаем</span>Создать брендбук по соцсетям и прописать гайды для каждой соцсети.</div>
           <div class="strgoal"><span>Цель</span>Упростить работу и ускорить вёрстку, когда дизайнера нет на месте или нужно подключить дополнительные силы: другие дизайнеры смогут быстро подхватить задачи, включиться в процессы и закрыть задачи по соцсетям.</div>
         </div></li>
-        <li data-task="social-notion" data-deadline="2026-12-16"><div><b>Обновить Notion</b>
+        <li data-task="social-notion" data-deadline="Q1 2027"><div><b>Обновить Notion</b>
           <div class="strgoal"><span>Что делаем</span>Обновить и подчистить Notion, чтобы всё было актуально, и положить туда готовые гайды. Подготовить новую доску на 2027 год.</div>
         </div></li>
       </ol>
@@ -1491,6 +1491,14 @@ document.querySelectorAll('[data-mirror-tasks]').forEach(list=>{
 });
 /* ---- strategy task deadlines (saved in this browser) ---- */
 let DL={};try{DL=JSON.parse(ls.get('str-deadlines')||'{}')||{}}catch(_){DL={}}
+// Earlier saves included the old default along with manually edited deadlines.
+if(!ls.get('social-notion-q1-2027')){
+  if(DL['social-notion']==='2026-12-16'){
+    delete DL['social-notion'];
+    ls.set('str-deadlines',JSON.stringify(DL));
+  }
+  ls.set('social-notion-q1-2027','1');
+}
 let DONE={};try{DONE=JSON.parse(ls.get('str-done')||'{}')||{}}catch(_){DONE={}}
 /* task status icon: todo → doing → done (done is stored in DONE, shared with the corner checkbox) */
 let ST={};try{ST=JSON.parse(ls.get('str-status')||'{}')||{}}catch(_){ST={}}
