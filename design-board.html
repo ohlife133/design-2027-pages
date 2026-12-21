@@ -548,7 +548,7 @@ a:hover{color:var(--ink)}
 .b2bstats div{background:var(--edu-card-blue);border-radius:14px;padding:16px}
 .b2bstats b{font-size:28px;font-weight:500;letter-spacing:-.03em}
 .team-roster{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
-.team-roster>li{display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--sheet);border-radius:20px;padding:24px 12px}
+.team-roster>li{min-height:var(--card-min,auto);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--sheet);border-radius:20px;padding:24px 12px}
 .team-roster .initials{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--edu-card-blue);font-size:20px;font-weight:500;letter-spacing:-.02em;margin-bottom:16px}
 .team-roster b{font-size:16px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
 .team-roster small{color:var(--muted);font-size:13px;margin-top:4px}
@@ -1789,6 +1789,17 @@ roster.innerHTML=[...teamRoles].map(([n,role],i)=>
   </li>`
 ).join('');
 for(const card of roster.children)drawAreas(card);
+// Match collapsed heights without including expanded responsibility lists.
+const sizeRoster=new ResizeObserver(()=>{
+  if(!roster.offsetWidth)return;
+  const heights=Array.from(roster.children,card=>{
+    const areas=card.querySelector('.areas');
+    return areas.getBoundingClientRect().bottom-card.getBoundingClientRect().top+
+      parseFloat(getComputedStyle(card).paddingBottom);
+  });
+  roster.style.setProperty('--card-min',Math.ceil(Math.max(0,...heights))+'px');
+});
+roster.querySelectorAll('.member-toggle,.areas').forEach(el=>sizeRoster.observe(el));
 roster.addEventListener('click',e=>{
   const member=e.target.closest('li[data-name]');if(!member)return;
   const panel=member.querySelector('.member-details');
