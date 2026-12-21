@@ -741,8 +741,12 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
 .ai-tool{display:flex;flex:1 1 222px;box-sizing:border-box;gap:10px;align-items:center;padding:18px 14px;border-radius:16px;background:var(--sheet);color:#203240;line-height:1.35;font-size:16px;font-weight:600}
 .ai-tool small{display:block;color:#546575;font-size:12px;font-weight:400;margin-top:4px}
 .ai-tool svg{width:26px;height:26px;flex:none}
-.ai-tool.vector-link{background:#fff;box-shadow:inset 0 0 0 1px #b7dfff;text-decoration:none}
-.vector-link:hover,.vector-link:focus-visible{box-shadow:inset 0 0 0 2px #0496f6;background:#f6fbff}
+.ai-tool:not(a){background:#f5f7f9;color:#627181;cursor:default}
+.ai-tool:not(a) small{color:inherit}
+.ai-tool:not(a) svg{filter:grayscale(100%);opacity:.75}
+.ai-tool.vector-link{background:#fff;box-shadow:inset 0 0 0 2px #45b4ff,0 0 12px #0496f64d;text-decoration:none}
+.vector-link:hover,.vector-link:focus-visible{box-shadow:inset 0 0 0 2px #008ae6,0 0 16px #0496f680;background:#f6fbff}
+@media(prefers-reduced-motion:no-preference){.ai-tool.vector-link{transition:box-shadow .18s ease,background-color .18s ease}}
 .vector-link small,.vector-link .launch{color:#006cb5}
 .vector-link .launch{margin-left:auto;width:20px;height:20px}
 @media(max-width:1240px){.ai-tool{flex-basis:30%}}
@@ -1046,6 +1050,11 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
       <span>Vector lab<small>Открыть инструмент</small></span>
       <svg class="launch" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
     </a>
+    <a class="ai-tool vector-link" href="https://ohlife133.github.io/html5-maker/" target="_blank" rel="noopener noreferrer">
+      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="3" width="24" height="22" rx="4" fill="#ffe5d4"/><path d="m9 10-4 4 4 4m10-8 4 4-4 4m-3-11-4 14" stroke="#cf5b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
+      <span>HTML5 maker<small>Открыть инструмент</small></span>
+      <svg class="launch" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 16 16 4M5 4h11v11"/></svg>
+    </a>
     <div class="ai-tool">
       <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="4" width="24" height="17" rx="4" fill="#eae5ff"/><path d="M5 4h18M14 21v4m-5 0h10M8 16l4-5 4 3 4-5" fill="none" stroke="#7661c5" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       <span>Presentation maker<small lang="en">Work in progress</small></span>
@@ -1053,10 +1062,6 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     <div class="ai-tool">
       <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="3" width="24" height="22" rx="4" fill="#d4f4eb"/><path d="M2 9h24M7 6h1m-1 8h6m-6 4h4" fill="none" stroke="#17816e" stroke-width="1.8" stroke-linecap="round"/><rect x="16" y="13" width="6" height="8" rx="1.5" fill="#35ad91"/></svg>
       <span>Landing maker<small lang="en">Work in progress</small></span>
-    </div>
-    <div class="ai-tool">
-      <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="3" width="24" height="22" rx="4" fill="#ffe5d4"/><path d="m9 10-4 4 4 4m10-8 4 4-4 4m-3-11-4 14" stroke="#cf5b22" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-      <span>HTML5 maker<small lang="en">Work in progress</small></span>
     </div>
     <div class="ai-tool">
       <svg viewBox="0 0 28 28" aria-hidden="true"><rect x="2" y="5" width="24" height="18" rx="4" fill="#fce0ec"/><path d="m4 8 10 8L24 8M4 20l6-6m14 6-6-6" fill="none" stroke="#c54780" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round"/></svg>
