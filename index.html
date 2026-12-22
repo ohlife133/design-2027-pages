@@ -1747,7 +1747,7 @@ const teamAreas={
   'Настя Шереметьева':['Growth','Performance','CRM'],
   'Аня Киселева':['Performance','Спецпроекты','Менеджмент подрядчиков'],
   'Татьяна Баженова':['Бренд-медиа','Менеджмент подрядчиков'],
-  'Лера Перескокова':['Социальные сети','Контент','People'],
+  'Лера Перескокова':['Социальные сети','Контент','People','Community'],
   'Вадим Парамонов':['B2B'],
   'Виктория Стародубова':['B2B'],
   'Нина Салоид':['Контент']
@@ -1793,6 +1793,7 @@ function memberData(name){
     ? [...areas.filter(area=>area!=='Growth'),'Growth'] : areas;
   const defaults=orderedAreas.flatMap(area=>{
     if(name==='Лера Перескокова'){
+      if(area==='Community')return [];
       if(area==='Социальные сети')return [
         '4 Telegram-канала',
         'ВК',
