@@ -559,6 +559,8 @@ a:hover{color:var(--ink)}
 .areas button{border:0;cursor:pointer}
 .areas .area-add{border:1px dashed var(--grey);background:var(--sheet);color:var(--muted)}
 .areas button:hover{background:var(--edu-tint-blue);color:var(--ink)}
+.areas .area-growth{background:var(--edu-scheme-pink-light)}
+.areas .area-growth:hover{background:var(--edu-scheme-pink)}
 .areas textarea{display:block;box-sizing:border-box;width:100%;resize:vertical;font:inherit;font-size:13px;color:var(--ink);padding:8px;border:1px solid var(--grey);border-radius:10px;margin-bottom:8px}
 .areas .area-cancel{background:transparent;color:var(--muted)}
 .member-toggle{display:flex;flex-direction:column;align-items:center;width:100%;position:relative;font:inherit;background:transparent;color:inherit;border:0;padding:0;cursor:pointer;border-radius:10px}
@@ -1783,7 +1785,7 @@ const areasFor=name=>areaOverrides.get(name)||teamAreas[name]||[];
 function drawAreas(card){
   const name=card.dataset.name, areas=areasFor(name);
   card.querySelector('.areas').innerHTML=areas.length
-    ? `<div class="area-tags">${areas.map(area=>`<button type="button" class="area-edit" aria-label="${esc(area)} · Редактировать направления · ${esc(name)}">${esc(area)}</button>`).join('')}</div>`
+    ? `<div class="area-tags">${areas.map(area=>`<button type="button" class="area-edit${name===nastya&&area==='Growth'?' area-growth':''}" aria-label="${esc(area)} · Редактировать направления · ${esc(name)}">${esc(area)}</button>`).join('')}</div>`
     : `<button type="button" class="area-edit area-add" aria-label="Добавить направление · ${esc(name)}">+</button>`;
 }
 const areaDescriptions={
