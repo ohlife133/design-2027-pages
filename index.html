@@ -559,10 +559,8 @@ a:hover{color:var(--ink)}
 .areas{grid-column:1/-1;width:100%;min-width:0;margin-top:16px;padding-top:14px;border-top:1px solid #e8eef4}
 #area-info{position:fixed;z-index:1100;box-sizing:border-box;width:min(300px,100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;background:var(--sheet);color:var(--ink);border:1px solid #dfe8ef;border-radius:16px;padding:16px;box-shadow:0 8px 28px #172f4626;font-size:14px;line-height:1.45}
 #area-info strong{display:block;padding-right:25px;overflow-wrap:anywhere;font-size:15px}
-#area-info p{margin:8px 0 12px}
+#area-info p{margin:8px 0 0}
 #area-info button{border:0;background:transparent;cursor:pointer;font:inherit;padding:0;color:#0069ab}
-#area-info .area-manage{font-size:12px}
-#area-info .area-manage:hover{text-decoration:underline}
 #area-info .area-dismiss{position:absolute;right:8px;top:8px;width:32px;height:32px;font-size:21px;color:var(--muted)}
 .area-tags button[aria-expanded=true]{box-shadow:0 0 0 2px #76bce9}
 .area-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
@@ -1954,7 +1952,7 @@ areaPopup.id='area-info';
 areaPopup.hidden=true;
 areaPopup.setAttribute('role','dialog');
 areaPopup.setAttribute('aria-labelledby','area-title');
-areaPopup.innerHTML='<button type="button" class="area-dismiss" aria-label="Закрыть">×</button><strong id="area-title"></strong><p></p><button type="button" class="area-manage">Редактировать направления</button>';
+areaPopup.innerHTML='<button type="button" class="area-dismiss" aria-label="Закрыть">×</button><strong id="area-title"></strong><p></p>';
 document.body.append(areaPopup);
 let areaAnchor=null;
 function closeAreaInfo(restore=false){
@@ -1985,11 +1983,6 @@ function showAreaInfo(btn,name){
   areaPopup.querySelector('.area-dismiss').focus({preventScroll:true});
 }
 areaPopup.querySelector('.area-dismiss').onclick=()=>closeAreaInfo(true);
-areaPopup.querySelector('.area-manage').onclick=()=>{
-  const card=areaAnchor.closest('li[data-name]');
-  closeAreaInfo();
-  editAreas(card);
-};
 document.addEventListener('click',e=>{
   if(areaAnchor&&!areaPopup.contains(e.target)&&!areaAnchor.contains(e.target))closeAreaInfo();
 },true);
