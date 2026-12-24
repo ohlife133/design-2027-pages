@@ -557,6 +557,14 @@ a:hover{color:var(--ink)}
 .team-roster small{color:var(--muted);font-size:13px;margin-top:4px}
 .team-roster small::first-letter{text-transform:uppercase}
 .areas{grid-column:1/-1;width:100%;min-width:0;margin-top:16px;padding-top:14px;border-top:1px solid #e8eef4}
+#area-info{position:fixed;z-index:1100;box-sizing:border-box;width:min(300px,100vw - 24px);max-height:calc(100dvh - 24px);overflow:auto;background:var(--sheet);color:var(--ink);border:1px solid #dfe8ef;border-radius:16px;padding:16px;box-shadow:0 8px 28px #172f4626;font-size:14px;line-height:1.45}
+#area-info strong{display:block;padding-right:25px;overflow-wrap:anywhere;font-size:15px}
+#area-info p{margin:8px 0 12px}
+#area-info button{border:0;background:transparent;cursor:pointer;font:inherit;padding:0;color:#0069ab}
+#area-info .area-manage{font-size:12px}
+#area-info .area-manage:hover{text-decoration:underline}
+#area-info .area-dismiss{position:absolute;right:8px;top:8px;width:32px;height:32px;font-size:21px;color:var(--muted)}
+.area-tags button[aria-expanded=true]{box-shadow:0 0 0 2px #76bce9}
 .area-tags{display:flex;justify-content:center;flex-wrap:wrap;gap:6px}
 .areas button{border-radius:8px;font:inherit;font-size:12px;padding:5px 9px;color:var(--ink);background:var(--edu-card-blue);overflow-wrap:anywhere}
 .areas button{border:0;cursor:pointer}
@@ -1789,7 +1797,7 @@ const areasFor=name=>areaOverrides.get(name)||teamAreas[name]||[];
 function drawAreas(card){
   const name=card.dataset.name, areas=areasFor(name);
   card.querySelector('.areas').innerHTML=areas.length
-    ? `<div class="area-tags">${areas.map(area=>`<button type="button" class="area-edit${name===nastya&&area==='Growth'?' area-growth':''}" aria-label="${esc(area)} · Редактировать направления · ${esc(name)}">${esc(area)}</button>`).join('')}</div>`
+    ? `<div class="area-tags">${areas.map(area=>`<button type="button" class="area-edit${name===nastya&&area==='Growth'?' area-growth':''}" aria-haspopup="dialog" aria-controls="area-info" aria-expanded="false" aria-label="${esc(area)} · ${esc(name)}">${esc(area)}</button>`).join('')}</div>`
     : `<button type="button" class="area-edit area-add" aria-label="Добавить направление · ${esc(name)}">+</button>`;
 }
 const areaDescriptions={
@@ -1921,6 +1929,78 @@ const sizeRoster=new ResizeObserver(()=>{
   roster.style.setProperty('--card-min',Math.ceil(Math.max(0,...heights))+'px');
 });
 roster.querySelectorAll('.member-toggle,.areas').forEach(el=>sizeRoster.observe(el));
+const areaNotes=new Map(Object.entries({
+  'Саша Морозова|Планирование':'Саша распределяет задачи между дизайнерами и планирует загрузку команды по месяцам.',
+  'Саша Морозова|Арт-дирекшн':'Саша задаёт визуальное направление проектов и помогает команде выбирать дизайн-решения.',
+  'Саша Морозова|Пипл-менеджмент':'Саша помогает дизайнерам определять цели развития и отслеживать прогресс.',
+  'Настя Шереметьева|Growth':'Настя готовит дизайн для Growth-кампаний. Набор макетов зависит от гипотезы и форматов кампании.',
+  'Настя Шереметьева|CRM':'Настя развивает дизайн-систему и шаблоны для рассылок, автоматизирует подготовку писем. Объём — 30–40 писем в месяц.',
+  'Аня Киселева|Спецпроекты':'Аня оформляет партнёрские спецпроекты и PR-проекты. Состав материалов зависит от формата запуска.',
+  'Татьяна Баженова|Бренд-медиа':'Татьяна оформляет статьи, обложки и тесты. В месяц — 40–50 обложек, до 20 статей с иллюстрациями и 2 теста примерно по 10 изображений.',
+  'Лера Перескокова|Социальные сети':'Лера оформляет публикации для четырёх Telegram-каналов, ВК и Инстаграма.',
+  'Лера Перескокова|People':'Лера оформляет внутренние HR-коммуникации, готовит шаблоны Monthly и редактирует каждую презентацию перед выпуском.',
+  'Лера Перескокова|Community':'Лера обновляет визуальный стиль Community и оформление материалов для терапевтов.',
+  'Вадим Парамонов|B2B':'Вадим готовит материалы для корпоративных клиентов, включая презентации и лендинги для лид-магнитов.',
+  'Виктория Стародубова|B2B':'Виктория работает над дизайном материалов для корпоративных клиентов на условиях частичной занятости.',
+  'Настя Шереметьева|Performance':'Настя готовит рекламные креативы для тестовых кампаний. Объём зависит от числа гипотез и форматов.',
+  'Аня Киселева|Performance':'Аня готовит креативы для средних кампаний и лендинги для Performance. Сама разрабатывает дизайн и верстает страницы на Тильде.',
+  'Аня Киселева|Менеджмент подрядчиков':'Аня координирует подрядчиков в маркетинговых проектах. Вёрстку отдаёт подрядчику только для сложных страниц или при сжатых сроках.',
+  'Татьяна Баженова|Менеджмент подрядчиков':'Татьяна курирует одного иллюстратора бренд-медиа, проверяет работы и редактирует иллюстрации для публикаций.',
+  'Лера Перескокова|Контент':'Лера готовит визуальные материалы для контент-плана и адаптирует их под форматы публикаций.',
+  'Нина Салоид|Контент':'Нина создаёт ролики, иллюстрации и Lottie-анимации. С апреля по сентябрь 2026 года курировала 4 фрилансеров и около 11 их роликов.'
+}));
+const areaPopup=document.createElement('div');
+areaPopup.id='area-info';
+areaPopup.hidden=true;
+areaPopup.setAttribute('role','dialog');
+areaPopup.setAttribute('aria-labelledby','area-title');
+areaPopup.innerHTML='<button type="button" class="area-dismiss" aria-label="Закрыть">×</button><strong id="area-title"></strong><p></p><button type="button" class="area-manage">Редактировать направления</button>';
+document.body.append(areaPopup);
+let areaAnchor=null;
+function closeAreaInfo(restore=false){
+  if(!areaAnchor)return;
+  areaAnchor.setAttribute('aria-expanded','false');
+  if(restore)areaAnchor.focus({preventScroll:true});
+  areaAnchor=null;
+  areaPopup.hidden=true;
+}
+function positionAreaInfo(){
+  if(!areaAnchor)return;
+  const r=areaAnchor.getBoundingClientRect(), w=areaPopup.offsetWidth,h=areaPopup.offsetHeight;
+  const below=innerHeight-r.bottom;
+  const y=below>=h+20||below>r.top?r.bottom+8:r.top-h-8;
+  areaPopup.style.left=Math.max(12,Math.min(innerWidth-w-12,r.left+(r.width-w)/2))+'px';
+  areaPopup.style.top=Math.max(12,Math.min(innerHeight-h-12,y))+'px';
+}
+function showAreaInfo(btn,name){
+  if(btn===areaAnchor)return closeAreaInfo(true);
+  closeAreaInfo();
+  const area=btn.textContent;
+  areaAnchor=btn;
+  areaPopup.querySelector('strong').textContent=area;
+  areaPopup.querySelector('p').textContent=areaNotes.get(name+'|'+area)||'Описание задач и объём пока не указаны.';
+  btn.setAttribute('aria-expanded','true');
+  areaPopup.hidden=false;
+  positionAreaInfo();
+  areaPopup.querySelector('.area-dismiss').focus({preventScroll:true});
+}
+areaPopup.querySelector('.area-dismiss').onclick=()=>closeAreaInfo(true);
+areaPopup.querySelector('.area-manage').onclick=()=>{
+  const card=areaAnchor.closest('li[data-name]');
+  closeAreaInfo();
+  editAreas(card);
+};
+document.addEventListener('click',e=>{
+  if(areaAnchor&&!areaPopup.contains(e.target)&&!areaAnchor.contains(e.target))closeAreaInfo();
+},true);
+document.addEventListener('keydown',e=>{
+  if(areaAnchor&&e.key==='Escape')closeAreaInfo(true);
+});
+document.addEventListener('focusin',e=>{
+  if(areaAnchor&&!areaPopup.contains(e.target)&&areaAnchor!==e.target)closeAreaInfo();
+});
+window.addEventListener('resize',positionAreaInfo);
+window.addEventListener('scroll',()=>closeAreaInfo(),{passive:true});
 roster.addEventListener('click',e=>{
   const member=e.target.closest('li[data-name]');if(!member)return;
   const panel=member.querySelector('.member-details');
@@ -1944,8 +2024,13 @@ roster.addEventListener('click',e=>{
     panel.querySelector('[name=zones]').focus();
     return;
   }
-  if(!e.target.closest('.area-edit'))return;
-  const card=e.target.closest('li'), name=card.dataset.name;
+  const tag=e.target.closest('.area-edit');
+  if(!tag)return;
+  if(tag.classList.contains('area-add'))editAreas(member);
+  else showAreaInfo(tag,member.dataset.name);
+});
+function editAreas(card){
+  const name=card.dataset.name,panel=card.querySelector('.member-details');
   const box=card.querySelector('.areas');
   box.innerHTML=`<form>
     <textarea rows="3" placeholder="По одному в строке" aria-label="Направления · ${esc(name)}"></textarea>
@@ -1964,7 +2049,7 @@ roster.addEventListener('click',e=>{
     if(!panel.hidden&&!panel.querySelector('form'))drawMember(card);
     close();
   };
-});
+}
 const vacStart='2027-01-01',vacEnd='2027-12-31';
 const V0=new Date(vacStart),VSPAN=Date.parse(vacEnd)+864e5-V0;
 const vacMonths='Янв Фев Мар Апр Май Июн Июл Авг Сен Окт Ноя Дек'.split(' ').map((label,i)=>[label,'2027-'+String(i+1).padStart(2,'0')+'-01']);
