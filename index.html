@@ -547,6 +547,37 @@ a:hover{color:var(--ink)}
 .b2bstats{gap:12px}
 .b2bstats div{background:var(--edu-card-blue);border-radius:14px;padding:16px}
 .b2bstats b{font-size:28px;font-weight:500;letter-spacing:-.03em}
+.work-sheet{background:var(--sheet);border-radius:20px;padding:24px;color:var(--ink);font-size:14px;line-height:1.45}
+.work-head{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
+.work-head h2{margin:0 auto 0 0;font-size:21px;font-weight:500;letter-spacing:-.03em}
+.work-head select{font:inherit;color:inherit;background:var(--edu-card-blue);border:none;border-radius:10px;padding:9px 12px;max-width:100%;cursor:pointer}
+.work-head label{display:flex;gap:7px;align-items:center;cursor:pointer}
+.work-head input{accent-color:var(--edu-dark);width:16px;height:16px;margin:0}
+.work-note{margin:12px 0 20px;font-size:13px;color:var(--muted)}
+.work-sheet table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.work-sheet th,.work-sheet td{padding:14px 12px;vertical-align:top;text-align:left;border-bottom:1px solid #e8eef4;overflow-wrap:anywhere}
+.work-sheet thead th{background:#eef3f7;color:#435969;font-size:12px;font-weight:500}
+.work-sheet thead th:first-child{width:18%;border-radius:10px 0 0 10px}
+.work-sheet thead th:nth-child(3){width:23%}
+.work-sheet thead th:last-child{width:22%;border-radius:0 10px 10px 0}
+.work-sheet tbody th{font-weight:500;font-size:16px;letter-spacing:-.02em}
+.work-sheet td b,.work-sheet td small,.work-owner{display:block}
+.work-sheet td b{font-weight:500}
+.work-sheet td small{color:var(--muted);font-size:13px;margin-top:3px}
+.work-owner+.work-owner{margin-top:5px}
+.work-count{display:inline-block;background:var(--edu-card-blue);border-radius:8px;padding:4px 9px;font-weight:500}
+.work-sheet .work-missing{color:var(--muted)}
+@media(max-width:800px){
+ .work-sheet{padding:16px}
+ .work-sheet table,.work-sheet tbody,.work-sheet tr,.work-sheet tbody th,.work-sheet td{display:block;width:auto}
+ .work-sheet thead{display:none}
+ .work-sheet tbody th{background:#eef3f7;border-radius:10px;padding:10px;margin:12px 0 4px}
+ .work-sheet td{border:0;padding:5px 8px}
+ .work-sheet td:nth-last-child(-n+2){display:grid;grid-template-columns:94px 1fr;align-items:baseline}
+ .work-sheet td:nth-last-child(-n+2)::before{content:attr(data-label);color:var(--muted);font-size:12px}
+ .work-sheet tr{border-bottom:1px solid #e8eef4;padding:6px 0}
+ .work-head h2{width:100%}
+}
 .team-roster{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
 .team-roster>li{min-height:var(--card-min,auto);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--sheet);border-radius:20px;padding:24px 12px}
 .team-roster>li.part-time{background:#eef0f2;color:#43515e;--edu-card-blue:#dfe4e8;--edu-tint-blue:#d1d8de}
@@ -791,7 +822,7 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
       <button type="button" role="tab" data-view="board" data-group="board sp flow b2b" data-memory="tasks" aria-selected="false">Задачи</button>
       <button type="button" role="tab" data-view="strategy" aria-selected="true">Дизайн-стратегия</button>
       <button type="button" role="tab" data-view="ai" aria-selected="false">Внедрение ИИ</button>
-      <button type="button" role="tab" data-view="team" data-group="team vac" aria-selected="false">Команда</button>
+      <button type="button" role="tab" data-view="team" data-group="team volumes vac" aria-selected="false">Команда</button>
     </nav>
     </div>
     <div class="actions" hidden>
@@ -806,8 +837,9 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     <button type="button" role="tab" data-sub="board" data-group="board sp flow" aria-selected="true">Маркетинг</button>
     <button type="button" role="tab" data-sub="b2b" aria-selected="false">Education</button>
   </nav>
-  <nav class="subtabs v-team v-vac" data-parent="team" role="tablist" aria-label="Разделы команды" hidden>
+  <nav class="subtabs v-team v-volumes v-vac" data-parent="team" role="tablist" aria-label="Разделы команды" hidden>
     <button type="button" role="tab" data-sub="team" id="team-tab" aria-controls="team-panel" aria-selected="false">Состав команды</button>
+    <button type="button" role="tab" data-sub="volumes" id="volumes-tab" aria-controls="volumes-panel" aria-selected="false">Объёмы задач</button>
     <button type="button" role="tab" data-sub="vac" id="vac-tab" aria-controls="vac-panel" aria-selected="false">Отпуска</button>
   </nav>
   <section class="marketing-wip v-board v-sp v-flow" aria-labelledby="wip-title" hidden>
@@ -1178,6 +1210,21 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
 </main>
 <main class="vacpage v-team" id="team-panel" aria-labelledby="team-tab" hidden>
   <ul class="team-roster" id="team-roster"></ul>
+</main>
+<main class="vacpage v-volumes" id="volumes-panel" aria-labelledby="volumes-tab" hidden>
+  <section class="work-sheet">
+    <div class="work-head">
+      <h2>Объёмы задач</h2>
+      <select id="work-direction" aria-label="Направление"><option value="">Все направления</option></select>
+      <label><input id="work-quantified" type="checkbox"> Только с объёмом</label>
+    </div>
+    <p class="work-note">Объём указан за месяц, если не отмечен другой период. Прочерк означает, что объём пока не указан.</p>
+    <table aria-label="Задачи по направлениям">
+      <thead><tr><th>Направление</th><th>Область и задачи</th><th>Объём</th><th>Кто отвечает</th></tr></thead>
+      <tbody></tbody>
+    </table>
+    <p id="work-empty" role="status" hidden>Для этого направления объёмы пока не указаны. Снимите фильтр «Только с объёмом», чтобы увидеть задачи.</p>
+  </section>
 </main>
 <main class="vacpage v-vac" id="vac-panel" aria-labelledby="vac-tab" hidden>
   <section class="vaccard"><h2>График отпусков на 2027 год</h2><p class="vac-hint">Нажмите «+ отпуск», выберите даты начала и конца. Отпуска сохраняются в этом браузере.</p><div id="vac"></div></section>
@@ -1907,6 +1954,84 @@ function drawMember(card,edit=false){
 }
 const lastName='Виктория Стародубова';
 const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===lastName));
+// Объёмы по направлениям. Пустое значение означает отсутствие оценки.
+{
+  const owner=area=>teamOrder.filter(([name])=>teamAreas[name]?.includes(area)).map(([name])=>name);
+  const [nastyaCRM]=owner('CRM'),[anya]=owner('Спецпроекты'),[tanya]=owner('Бренд-медиа');
+  const [lera]=owner('Социальные сети'),[lead]=owner('Планирование');
+  const nina='Нина Салоид';
+  const work=[
+    ['CRM',[
+      ['Письма','Дизайн рассылок для CRM-кампаний','30–40 писем',nastyaCRM],
+      ['Дизайн-система','Развитие шаблонов и автоматизация подготовки писем','',nastyaCRM]
+    ]],
+    ['Бренд-медиа',[
+      ['Обложки','Оформление обложек для статей','40–50 обложек',tanya],
+      ['Статьи','Вёрстка материалов и иллюстрации внутри статей','До 20 статей',tanya],
+      ['Тесты','Подбор и оформление изображений','2 теста',tanya,'Около 10 изображений на тест'],
+      ['Иллюстрации','Супервизия и редактура работ подрядчика','1 иллюстратор',tanya,'В команде подрядчиков'],
+      ['Новые разделы и партнёрские проекты','Баннеры, лендинги, материалы для спецпроектов и гайды','',tanya]
+    ]],
+    ['Performance',[
+      ['Тестовые кампании','Рекламные креативы для проверки гипотез','',nastyaCRM],
+      ['Средние кампании','Креативы, дизайн продающих лендингов и вёрстка на Тильде','',anya]
+    ]],
+    ['Growth',[['Кампании','Дизайн и адаптация макетов под форматы кампании','',nastyaCRM]]],
+    ['Маркетинг',[
+      ['Медийные кампании','Подготовка крупных запусков и поддержка новых продуктов','',anya],
+      ['Спецпроекты и PR','Оформление партнёрских проектов и координация подрядчиков','',anya]
+    ]],
+    ['Соцсети',[
+      ['Публикации','Оформление постов и адаптация визуальных материалов','4 Telegram-канала, ВК и Инстаграм',lera,'Площадки в работе']
+    ]],
+    ['Контент',[
+      ['Анимационные ролики','Самостоятельное создание роликов','26 роликов',nina,'Апрель — сентябрь 2026'],
+      ['Иллюстрации','Визуальные материалы для маркетинга','Около 29 иллюстраций',nina,'Апрель — сентябрь 2026'],
+      ['Супервизия','Проверка роликов и правки работ 4 фрилансеров','Около 11 роликов',nina,'Апрель — сентябрь 2026'],
+      ['Lottie','Ситуативная анимация для продукта','Около 5 анимаций',nina,'Апрель — сентябрь 2026'],
+      ['Контент-план','Новые рубрики и тестовые анимации','',nina]
+    ]],
+    ['B2B',[
+      ['Материалы для клиентов','Дизайн материалов для корпоративных клиентов','',owner('B2B')],
+      ['Презентации и лендинги','Презентации и страницы для лид-магнитов','', 'Вадим Парамонов']
+    ]],
+    ['Education',[
+      ['Курсы','Подготовка курсов и SCORM-библиотеки','19 курсов + 2 B2T',null,'План на 2027 год'],
+      ['Учебные материалы','Презентации и лонгриды для B2B и B2C','40–50 единиц контента',null,'План на 2027 год · 2–3 на курс'],
+      ['Перенос в LMS','Адаптация готовых курсов после запуска платформы','7 курсов',null,'План на 2027 год']
+    ]],
+    ['People',[
+      ['Внутренние коммуникации','Дизайн материалов для HR-команды','',lera],
+      ['Monthly','Шаблоны и финальная редактура каждой презентации','',lera]
+    ]],
+    ['Community',[['Брендинг','Обновление визуального стиля и оформление материалов для терапевтов','',lera]]],
+    ['Дизайн-команда',[
+      ['Планирование','Распределение задач и планирование загрузки команды','',lead],
+      ['Арт-дирекшн','Визуальное направление проектов','',lead],
+      ['Пипл-менеджмент','Развитие сотрудников','',lead]
+    ]]
+  ];
+  const sheet=document.getElementById('volumes-panel');
+  const direction=sheet.querySelector('select'), measured=sheet.querySelector('input');
+  for(const [name] of work)direction.add(new Option(name,name));
+  function drawWork(){
+    const body=sheet.querySelector('tbody');
+    body.innerHTML=work.map(([name,items])=>{
+      if(direction.value&&direction.value!==name)return '';
+      const rows=items.filter(row=>!measured.checked||row[2]);
+      return rows.map(([area,task,count,people,period],i)=>{
+        const who=people?[].concat(people).map(person=>'<span class="work-owner">'+esc(person)+(person===lastName?' · парт-тайм':'')+'</span>').join(''):'<span class="work-missing">Уточняется</span>';
+        return `<tr>${i?'':`<th scope="rowgroup" rowspan="${rows.length}">${esc(name)}</th>`}
+          <td><b>${esc(area)}</b><small>${esc(task)}</small></td>
+          <td data-label="Объём"><div>${count?`<span class="work-count">${esc(count)}</span>`:'<span class="work-missing">—</span>'}${period?`<small>${esc(period)}</small>`:''}</div></td>
+          <td data-label="Кто отвечает"><div>${who}</div></td></tr>`;
+      }).join('');
+    }).join('');
+    sheet.querySelector('#work-empty').hidden=!!body.rows.length;
+  }
+  sheet.addEventListener('change',drawWork);
+  drawWork();
+}
 roster.innerHTML=teamOrder.map(([n,role],i)=>
   `<li data-name="${esc(n)}"${n===lastName?' class="part-time"':''}>
     <button type="button" class="member-toggle" aria-expanded="false" aria-controls="member-${i}">
@@ -2184,7 +2309,7 @@ let rstArm=0;document.getElementById('eb-reset').onclick=e=>{const b=e.currentTa
   document.querySelectorAll('.et').forEach(el=>{el.innerHTML=el.dataset.orig;el.classList.remove('edited')});
   ALL.forEach(o=>{o.title=o.t0});render();syncAll();drawLoad()};
 /* ---- view switcher ---- */
-const VIEWS=['board','sp','flow','b2b','strategy','ai','team','vac'];
+const VIEWS=['board','sp','flow','b2b','strategy','ai','team','volumes','vac'];
 const DEFAULT_VIEW='strategy';
 let curView=DEFAULT_VIEW;
 function setView(v){if(!VIEWS.includes(v))v=DEFAULT_VIEW;curView=v;
