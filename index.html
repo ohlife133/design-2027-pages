@@ -819,10 +819,10 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     <div class="headr">
     <button type="button" class="toggle" id="t-edit" hidden aria-pressed="false" title="Править текст задач: названия на карточках, описания, пункты стратегии">✎ Править текст</button>
     <nav class="tabs" role="tablist" aria-label="Разделы">
-      <button type="button" role="tab" data-view="board" data-group="board sp flow b2b volumes" data-memory="tasks" aria-selected="false">Задачи</button>
+      <button type="button" role="tab" data-view="board" data-group="board sp flow b2b" data-memory="tasks" aria-selected="false">Задачи</button>
       <button type="button" role="tab" data-view="strategy" aria-selected="true">Дизайн-стратегия</button>
       <button type="button" role="tab" data-view="ai" aria-selected="false">Внедрение ИИ</button>
-      <button type="button" role="tab" data-view="team" data-group="team vac" aria-selected="false">Команда</button>
+      <button type="button" role="tab" data-view="team" data-group="team volumes vac" aria-selected="false">Команда</button>
     </nav>
     </div>
     <div class="actions" hidden>
@@ -833,13 +833,13 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     </div>
   </div>
   <div class="editbar" id="editbar" hidden><span>Режим правки: нажмите на текст задачи и печатайте. На доске можно править названия карточек, в окне задачи нажмите «Править» у описания. Правки хранятся в этом браузере.</span><button type="button" id="eb-reset">Сбросить правки текста</button><button type="button" id="eb-done">Готово</button></div>
-  <nav class="subtabs v-board v-sp v-flow v-b2b v-volumes" data-parent="tasks" hidden role="tablist" aria-label="Задачи отделов">
+  <nav class="subtabs v-board v-sp v-flow v-b2b" data-parent="tasks" hidden role="tablist" aria-label="Задачи отделов">
     <button type="button" role="tab" data-sub="board" data-group="board sp flow" aria-selected="true">Маркетинг</button>
     <button type="button" role="tab" data-sub="b2b" aria-selected="false">Education</button>
-    <button type="button" role="tab" data-sub="volumes" id="volumes-tab" aria-controls="volumes-panel" aria-selected="false">Объёмы задач</button>
   </nav>
-  <nav class="subtabs v-team v-vac" data-parent="team" role="tablist" aria-label="Разделы команды" hidden>
+  <nav class="subtabs v-team v-volumes v-vac" data-parent="team" role="tablist" aria-label="Разделы команды" hidden>
     <button type="button" role="tab" data-sub="team" id="team-tab" aria-controls="team-panel" aria-selected="false">Состав команды</button>
+    <button type="button" role="tab" data-sub="volumes" id="volumes-tab" aria-controls="volumes-panel" aria-selected="false">Объёмы задач</button>
     <button type="button" role="tab" data-sub="vac" id="vac-tab" aria-controls="vac-panel" aria-selected="false">Отпуска</button>
   </nav>
   <section class="marketing-wip v-board v-sp v-flow" aria-labelledby="wip-title" hidden>
