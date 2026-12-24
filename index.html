@@ -549,6 +549,9 @@ a:hover{color:var(--ink)}
 .b2bstats b{font-size:28px;font-weight:500;letter-spacing:-.03em}
 .team-roster{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
 .team-roster>li{min-height:var(--card-min,auto);box-sizing:border-box;display:flex;flex-direction:column;align-items:center;text-align:center;background:var(--sheet);border-radius:20px;padding:24px 12px}
+.team-roster>li.part-time{background:#eef0f2;color:#43515e;--edu-card-blue:#dfe4e8;--edu-tint-blue:#d1d8de}
+.part-time .areas,.part-time .member-details{border-top-color:#dbe0e5}
+.part-time .area-tags button{color:inherit}
 .team-roster .initials{display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--edu-card-blue);font-size:20px;font-weight:500;letter-spacing:-.02em;margin-bottom:16px}
 .team-roster b{font-size:16px;line-height:1.25;letter-spacing:-.02em;text-wrap:balance;overflow-wrap:anywhere}
 .team-roster small{color:var(--muted);font-size:13px;margin-top:4px}
@@ -1896,8 +1899,10 @@ function drawMember(card,edit=false){
     finish();
   };
 }
-roster.innerHTML=[...teamRoles].map(([n,role],i)=>
-  `<li data-name="${esc(n)}">
+const lastName='Виктория Стародубова';
+const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===lastName));
+roster.innerHTML=teamOrder.map(([n,role],i)=>
+  `<li data-name="${esc(n)}"${n===lastName?' class="part-time"':''}>
     <button type="button" class="member-toggle" aria-expanded="false" aria-controls="member-${i}">
       <span class="initials" aria-hidden="true">${esc(ini(n))}</span><b>${esc(n)}</b><small>${esc(role)}</small>
     </button>
@@ -1968,8 +1973,7 @@ const vfd=d=>{const [y,m,dd]=d.split('-').map(Number);return dd+' '+MON[m-1]};
 const vdays=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5)+1;
 function drawVac(){const el=document.getElementById('vac');const t=todayISO();
   const months=vacMonths;
-  const lastName='Виктория Стародубова';
-  const roster=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===lastName));
+  const roster=teamOrder;
   const head=`<span class="vh">Сотрудник</span><div class="vh vline">${months.map(([n,d])=>`<i class="vm" style="left:${vp(d)}%"><span>${n}</span></i>`).join('')}</div>`;
   el.innerHTML=`<div class="vgrid">${head}${roster.map(([n,role])=>{const list=(VAC[n]||[])
       .filter(v=>v.s<=vacEnd&&v.e>=vacStart)
