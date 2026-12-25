@@ -566,9 +566,15 @@ a:hover{color:var(--ink)}
 .work-figures strong::after{content:'↘';margin-left:auto;font-size:18px}
 .work-figures small{margin-top:7px;color:#435769;font-size:12px;line-height:1.45}
 .work-overview button:focus-visible,.work-figures button:hover,.work-figures button[aria-pressed=true]{outline:2px solid var(--accent,#1294e6);outline-offset:1px}
-.work-sheet tbody tr,.work-sheet tbody th,.work-sheet tbody td{background:var(--wash);border-bottom-color:#192a361a}
-.work-sheet tbody tr:has(th){border-top:3px solid white}
-.work-sheet tbody tr:first-child{border-top:none}
+.work-sheet tbody tr{--tint:color-mix(in srgb,var(--wash) 48%,white)}
+@media(min-width:801px){
+ .work-sheet tbody tr>*{background:var(--tint) padding-box;border-bottom:0}
+ .work-sheet tbody tr:has(th)>*{border-top:8px solid transparent}
+ .work-sheet tbody th{border-radius:16px 0 0 16px / 24px 0 0 16px}
+ .work-sheet tbody tr:has(th)>td:last-child{border-top-right-radius:16px 24px}
+ .work-sheet tbody tr:is(:last-child,:has(+ tr>th))>td:last-child{border-bottom-right-radius:16px}
+ .work-sheet tbody tr:not(:has(th)) td{border-top:1px solid #192a3612}
+}
 @media(max-width:900px){.work-figures button{flex-basis:calc(50% - 6px)}}
 @media(max-width:660px){.work-overview{padding:16px}.work-figures{gap:8px}.work-figures button{padding:12px}.work-figures strong{font-size:13px;gap:5px}.work-figures svg{width:18px;height:18px}.work-figures strong::after{display:none}}
 @media(max-width:365px){.work-figures button{flex-basis:100%}}
@@ -579,7 +585,7 @@ a:hover{color:var(--ink)}
 .work-head label{display:flex;gap:7px;align-items:center;cursor:pointer}
 .work-head input{accent-color:var(--edu-dark);width:16px;height:16px;margin:0}
 .work-note{margin:12px 0 20px;font-size:13px;color:var(--muted)}
-.work-sheet table{width:100%;border-collapse:collapse;table-layout:fixed;text-align:left}
+.work-sheet table{width:100%;border-collapse:separate;border-spacing:0;table-layout:fixed;text-align:left}
 .work-sheet th,.work-sheet td{padding:14px 12px;vertical-align:top;text-align:left;border-bottom:1px solid #e8eef4;overflow-wrap:anywhere}
 .work-sheet thead th{background:#eef3f7;color:#435969;font-size:12px;font-weight:500}
 .work-sheet thead th:first-child{width:18%;border-radius:10px 0 0 10px}
@@ -600,7 +606,11 @@ a:hover{color:var(--ink)}
  .work-sheet td{border:0;padding:5px 8px}
  .work-sheet td:nth-last-child(-n+2){display:grid;grid-template-columns:94px 1fr;align-items:baseline}
  .work-sheet td:nth-last-child(-n+2)::before{content:attr(data-label);color:var(--muted);font-size:12px}
- .work-sheet tr{border-bottom:1px solid #192a361a;padding:6px 0}
+ .work-sheet tbody tr{background:var(--tint);padding:6px 4px}
+ .work-sheet tbody th{border:0}
+ .work-sheet tbody tr:has(th){margin-top:8px;border-top-left-radius:16px;border-top-right-radius:16px}
+ .work-sheet tbody tr:not(:has(th)){border-top:1px solid #192a3612}
+ .work-sheet tbody tr:is(:last-child,:has(+ tr>th)){border-bottom-left-radius:16px;border-bottom-right-radius:16px}
  .work-head h2{width:100%}
 }
 .team-roster{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
