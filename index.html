@@ -557,12 +557,8 @@ a:hover{color:var(--ink)}
 .b2bstats div{background:var(--edu-card-blue);border-radius:14px;padding:16px}
 .b2bstats b{font-size:28px;font-weight:500;letter-spacing:-.03em}
 .work-overview{margin-bottom:16px;background:var(--sheet);border-radius:20px;padding:22px 24px;color:var(--ink)}
-.work-overview .overview-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:none;padding:0;position:static}
 .work-overview h2{margin:0;font-size:20px;letter-spacing:-.03em;font-weight:500}
-.work-modes{display:flex;gap:4px;padding:4px;border-radius:12px;background:#eef3f7}
 .work-overview button{cursor:pointer;border:none;font:inherit;color:inherit}
-.work-modes button{padding:7px 12px;border-radius:9px;font-size:13px;background:transparent}
-.work-modes button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #20324018;font-weight:500}
 .work-figures{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
 .work-figures button{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:left;border-radius:16px;background:var(--wash);padding:16px;min-width:0}
 .work-figures strong{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}
@@ -570,19 +566,13 @@ a:hover{color:var(--ink)}
 .work-figures strong::after{content:'↘';margin-left:auto;font-size:18px}
 .work-figures small{margin-top:7px;color:#435769;font-size:12px;line-height:1.45}
 .work-overview button:focus-visible,.work-figures button:hover,.work-figures button[aria-pressed=true]{outline:2px solid var(--accent,#1294e6);outline-offset:1px}
-.work-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px}
-.work-bars button{display:grid;grid-template-columns:8.5em 1fr 1.3em;gap:8px;align-items:center;background:transparent;text-align:left;font-size:13px;padding:9px 6px;border-radius:8px}
-.work-bars button:hover,.work-bars button[aria-pressed=true]{background:#eaf5ff}
-.work-bars i{border-radius:6px;height:10px;background:#edf2f6}
-.work-bars i::after{content:'';display:block;width:var(--length);height:100%;background:#42b2fc;border-radius:inherit}
-.work-bars b{text-align:right;font-weight:500}
 .work-sheet .work-owner{display:flex;align-items:center;gap:8px}
 .work-owner i{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;font-weight:500;font-style:normal;font-size:11px;background:var(--wash);color:#203240}
 .work-sheet tbody tr:has(th){border-top:2px solid #dfe9f1}
 .work-sheet tbody tr:first-child{border-top:none}
 @media(max-width:1100px){.work-figures{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:1020px){.work-figures,.work-bars{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:660px){.work-overview{padding:16px}.work-bars{grid-template-columns:1fr}.work-figures{gap:8px}.work-figures button{padding:12px}.work-figures strong{font-size:13px;gap:5px}.work-figures svg{width:18px;height:18px}.work-figures strong::after{display:none}.work-modes button{padding:6px 9px}}
+@media(max-width:1020px){.work-figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:660px){.work-overview{padding:16px}.work-figures{gap:8px}.work-figures button{padding:12px}.work-figures strong{font-size:13px;gap:5px}.work-figures svg{width:18px;height:18px}.work-figures strong::after{display:none}}
 @media(max-width:365px){.work-figures{grid-template-columns:1fr}}
 .work-sheet{background:var(--sheet);border-radius:20px;padding:24px;color:var(--ink);font-size:14px;line-height:1.45}
 .work-head{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
@@ -1253,18 +1243,8 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
 </main>
 <main class="vacpage v-volumes" id="volumes-panel" aria-labelledby="volumes-tab" hidden>
   <section class="work-overview" aria-label="Сводка по направлениям">
-    <div class="overview-head">
-      <h2>Направления</h2>
-      <div class="work-modes" role="group" aria-label="Вид сводки">
-        <button aria-pressed="true" aria-controls="work-figures">Объёмы</button>
-        <button aria-pressed="false" aria-controls="work-areas">Число областей</button>
-      </div>
-    </div>
-    <div class="work-figures" id="work-figures"></div>
-    <div id="work-areas" hidden>
-      <p class="work-note"></p>
-      <div class="work-bars"></div>
-    </div>
+    <h2>Направления</h2>
+    <div class="work-figures"></div>
   </section>
   <section class="work-sheet" tabindex="-1" style="scroll-margin-top:12px;outline:none">
     <div class="work-head">
@@ -2064,7 +2044,7 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
   const sheet=document.getElementById('volumes-panel');
   const direction=sheet.querySelector('select'), measured=sheet.querySelector('input');
   for(const [name] of work)direction.add(new Option(name,name));
-  const figures=sheet.querySelector('.work-figures'),bars=sheet.querySelector('.work-bars');
+  const figures=sheet.querySelector('.work-figures');
   const directionCards=[
     ['Маркетинг','CRM, Performance, Growth, медийные кампании и спецпроекты','#ffead4','#ab5410','M3 9h5l12-5v16L8 15H3z M8 9v6 M5 15l2 6h4l-2-5'],
     ['Бренд-медиа','Обложки, статьи, тесты и иллюстрации','#f8dbea','#af3975','M3 3h18v18H3z M3 17l6-6 4 4 3-3 5 5 M16 7h.2'],
@@ -2077,26 +2057,15 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
       <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>${esc(name)}</strong>
       <small>${esc(description)}</small></button>`;
   }).join('');
-  const ranked=[...work].sort((a,b)=>b[1].length-a[1].length);
-  bars.previousElementSibling.textContent=work.reduce((sum,[,items])=>sum+items.length,0)+' областей по '+work.length+' направлениям. Длина полосы показывает число областей без учёта трудозатрат.';
-  bars.innerHTML=ranked.map(([name,items])=>`<button data-direction="${esc(name)}" aria-controls="work-table">${esc(name)}<i aria-hidden="true" style="--length:${100*items.length/ranked[0][1].length}%"></i><b>${items.length}</b></button>`).join('');
-  const summary=sheet.querySelector('.work-overview');
-  summary.addEventListener('click',e=>{
-    const button=e.target.closest('button');
+  figures.addEventListener('click',e=>{
+    const button=e.target.closest('button[data-direction]');
     if(!button)return;
-    if(button.dataset.direction){
-      direction.value=direction.value===button.dataset.direction?'':button.dataset.direction;
-      measured.checked=false;
-      drawWork();
-      const table=sheet.querySelector('.work-sheet');
-      table.focus({preventScroll:true});
-      table.scrollIntoView({block:'start'});
-    }else{
-      for(const mode of summary.querySelectorAll('.work-modes button')){
-        mode.setAttribute('aria-pressed',String(mode===button));
-        document.getElementById(mode.getAttribute('aria-controls')).hidden=mode!==button;
-      }
-    }
+    direction.value=direction.value===button.dataset.direction?'':button.dataset.direction;
+    measured.checked=false;
+    drawWork();
+    const table=sheet.querySelector('.work-sheet');
+    table.focus({preventScroll:true});
+    table.scrollIntoView({block:'start'});
   });
   const washes=['#e1f0fe','#f8dbea','#eae3ff','#e6f7ce','#ffe8cc','#cdeee9','#e4e6fa','#e3e7ea'];
   const strategyAreas={
@@ -2141,7 +2110,7 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
     applyStrategyQuarter();
   });
   function drawWork(){
-    summary.querySelectorAll('[data-direction]').forEach(b=>b.setAttribute('aria-pressed',String(direction.value===b.dataset.direction)));
+    figures.querySelectorAll('[data-direction]').forEach(b=>b.setAttribute('aria-pressed',String(direction.value===b.dataset.direction)));
 
     const body=sheet.querySelector('tbody');
     body.innerHTML=work.map(([name,items])=>{
