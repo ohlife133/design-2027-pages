@@ -2039,7 +2039,11 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
       ['Мерч','Дизайн корпоративного мерча','',lera],
       ['Monthly','Шаблоны и финальная редактура каждой презентации','',lera]
     ]],
-    ['Community',[['Брендинг','Обновление визуального стиля и оформление материалов для терапевтов','',lera]]],
+    ['Community',[
+      ['Брендинг','Обновление визуального стиля и оформление материалов для терапевтов','',lera],
+      ['Telegram-канал терапевтов','Оформление публикаций для канала','',lera],
+      ['Анонсы мероприятий','Дизайн анонсов встреч и событий для терапевтов','',lera]
+    ]],
   ];
   const sheet=document.getElementById('volumes-panel');
   let activeDirection='';
@@ -2051,7 +2055,7 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
     ['Education','Курсы, презентации, лонгриды и перенос в LMS','#e6f7ce','#498027','M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1z M12 6v14'],
     ['B2B','Материалы для клиентов, презентации и лендинги','#e9ebee','#52606d','M3 7h18v13H3z M8 7V4h8v3 M3 11l9 3 9-3 M12 13v3'],
     ['People','Внутренние коммуникации, мероприятия, мерч и презентации Monthly','#e1f0fe','#087cc6','M15 20v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4a3.5 3.5 0 0 1 0 6.5 M18 14a5 5 0 0 1 3 4.5V20'],
-    ['Community','Визуальный стиль и материалы для терапевтов','#d5f4e1','#18774b','M20 11a8 8 0 0 1-8 8H8l-5 3 1.5-6A9 9 0 1 1 20 11Z M8 9h8 M8 13h5']
+    ['Community','Брендинг, Telegram-канал терапевтов и анонсы мероприятий','#d5f4e1','#18774b','M20 11a8 8 0 0 1-8 8H8l-5 3 1.5-6A9 9 0 1 1 20 11Z M8 9h8 M8 13h5']
   ];
   const directionColors=new Map(directionCards.map(([name,,wash])=>[name,wash]));
   figures.innerHTML=directionCards.map(([name,description,wash,accent,path])=>{
