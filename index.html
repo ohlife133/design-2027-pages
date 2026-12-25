@@ -554,7 +554,7 @@ a:hover{color:var(--ink)}
 .work-overview button{cursor:pointer;border:none;font:inherit;color:inherit}
 .work-modes button{padding:7px 12px;border-radius:9px;font-size:13px;background:transparent}
 .work-modes button[aria-pressed=true]{background:white;box-shadow:0 1px 4px #20324018;font-weight:500}
-.work-figures{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;margin-top:16px}
+.work-figures{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
 .work-figures button{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:left;border-radius:16px;background:var(--wash);padding:16px;min-width:0}
 .work-figures strong{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}
 .work-figures svg{width:24px;height:24px;color:var(--accent);flex:none}
@@ -573,7 +573,7 @@ a:hover{color:var(--ink)}
 .work-owner i{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;font-weight:500;font-style:normal;font-size:11px;background:var(--wash);color:#203240}
 .work-sheet tbody tr:has(th){border-top:2px solid #dfe9f1}
 .work-sheet tbody tr:first-child{border-top:none}
-@media(max-width:1290px){.work-figures{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:1100px){.work-figures{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1020px){.work-figures,.work-bars{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:660px){.work-overview{padding:16px}.work-bars{grid-template-columns:1fr}.work-figures{gap:8px}.work-figures button{padding:12px}.work-figures strong{font-size:13px;gap:5px}.work-figures svg{width:18px;height:18px}.work-figures strong::after{display:none}.work-figures span{font-size:13px}.work-modes button{padding:6px 9px}}
 @media(max-width:365px){.work-figures{grid-template-columns:1fr}}
@@ -2005,9 +2005,13 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
   const [lera]=owner('Социальные сети'),[lead]=owner('Планирование');
   const nina='Нина Салоид';
   const work=[
-    ['CRM',[
-      ['Письма','Дизайн рассылок для CRM-кампаний','30–40 писем',nastyaCRM],
-      ['Дизайн-система','Развитие шаблонов и автоматизация подготовки писем','',nastyaCRM]
+    ['Маркетинг',[
+      ['CRM · Письма','Дизайн рассылок для CRM-кампаний','30–40 писем',nastyaCRM,'В месяц'],
+      ['CRM · Дизайн-система','Развитие шаблонов и автоматизация подготовки писем','',nastyaCRM],
+      ['Performance · Тестовые кампании','Рекламные креативы для проверки гипотез','',nastyaCRM],
+      ['Performance · Средние кампании','Креативы, дизайн продающих лендингов и вёрстка на Тильде','',anya],
+      ['Медийные кампании','Подготовка крупных запусков и поддержка новых продуктов','',anya],
+      ['Спецпроекты и PR','Оформление партнёрских проектов и координация подрядчиков','',anya]
     ]],
     ['Бренд-медиа',[
       ['Обложки','Оформление обложек для статей','40–50 обложек',tanya],
@@ -2016,19 +2020,9 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
       ['Иллюстрации','Супервизия и редактура работ подрядчика','1 иллюстратор',tanya,'В команде подрядчиков'],
       ['Новые разделы и партнёрские проекты','Баннеры, лендинги, материалы для спецпроектов и гайды','',tanya]
     ]],
-    ['Performance',[
-      ['Тестовые кампании','Рекламные креативы для проверки гипотез','',nastyaCRM],
-      ['Средние кампании','Креативы, дизайн продающих лендингов и вёрстка на Тильде','',anya]
-    ]],
     ['Growth',[['Кампании','Дизайн и адаптация макетов под форматы кампании','',nastyaCRM]]],
-    ['Маркетинг',[
-      ['Медийные кампании','Подготовка крупных запусков и поддержка новых продуктов','',anya],
-      ['Спецпроекты и PR','Оформление партнёрских проектов и координация подрядчиков','',anya]
-    ]],
-    ['Соцсети',[
-      ['Публикации','Оформление постов и адаптация визуальных материалов','4 Telegram-канала, ВК и Инстаграм',lera,'Площадки в работе']
-    ]],
     ['Контент',[
+      ['Соцсети','Оформление постов и адаптация визуальных материалов','4 Telegram-канала, ВК и Инстаграм',lera,'Площадки в работе'],
       ['Анимационные ролики','Самостоятельное создание роликов','26 роликов',nina,'Апрель — сентябрь 2026'],
       ['Иллюстрации','Визуальные материалы для маркетинга','Около 29 иллюстраций',nina,'Апрель — сентябрь 2026'],
       ['Супервизия','Проверка роликов и правки работ 4 фрилансеров','Около 11 роликов',nina,'Апрель — сентябрь 2026'],
@@ -2060,11 +2054,10 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
   for(const [name] of work)direction.add(new Option(name,name));
   const figures=sheet.querySelector('.work-figures'),bars=sheet.querySelector('.work-bars');
   const metrics=[
-    ['CRM','Письма','в месяц','#e1f0fe','#087cc6','M3 5h18v14H3z M3 6l9 7 9-7'],
+    ['Маркетинг',null,'CRM, Performance, медийные кампании и спецпроекты','#ffead4','#ab5410','M3 9h5l12-5v16L8 15H3z M8 9v6 M5 15l2 6h4l-2-5'],
     ['Бренд-медиа','Обложки','в месяц','#f8dbea','#af3975','M3 3h18v18H3z M3 17l6-6 4 4 3-3 5 5 M16 7h.2'],
     ['Контент','Анимационные ролики','апрель — сентябрь 2026','#eae3ff','#7052bd','M4 4h16v16H4z M10 8l6 4-6 4z'],
     ['Education','Учебные материалы','план на 2027 год','#e6f7ce','#498027','M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1z M12 6v14'],
-    ['Маркетинг',null,'Кампании, спецпроекты и PR','#ffead4','#ab5410','M3 9h5l12-5v16L8 15H3z M8 9v6 M5 15l2 6h4l-2-5'],
     ['B2B',null,'Материалы для клиентов, презентации и лендинги','#d6f4ef','#117669','M3 7h18v13H3z M8 7V4h8v3 M3 11l9 3 9-3 M12 13v3']
   ];
   figures.innerHTML=metrics.map(([name,area,period,wash,accent,path])=>{
