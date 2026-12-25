@@ -591,7 +591,8 @@ a:hover{color:var(--ink)}
 .work-sheet td b,.work-sheet td small,.work-owner{display:block}
 .work-sheet td b{font-weight:500}
 .work-sheet tr[aria-disabled=true] td,.work-sheet tr[aria-disabled=true] small{color:#697078}
-.work-question{display:inline-grid;place-items:center;vertical-align:middle;width:16px;height:16px;border:1px solid currentColor;border-radius:50%;font-size:11px;line-height:1;margin-left:7px}
+.work-question:is(:hover,:focus)::after{content:attr(aria-label);position:absolute;bottom:calc(100% + 6px);left:-48px;width:min(210px,60vw);padding:9px 12px;border-radius:10px;background:var(--ink,#192833);color:white;font-weight:400;font-size:13px;line-height:1.4;z-index:2}
+.work-question{position:relative;cursor:help;display:inline-grid;place-items:center;vertical-align:middle;width:16px;height:16px;border:1px solid currentColor;border-radius:50%;font-size:11px;line-height:1;margin-left:7px}
 .work-sheet td small{color:var(--muted);font-size:13px;margin-top:3px}
 .work-owner+.work-owner{margin-top:5px}
 .work-sheet .work-missing{color:var(--muted)}
@@ -1999,14 +2000,15 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
   const nina='Нина Салоид';
   const work=[
     ['Маркетинг',[
-      ['CRM · Письма','Дизайн рассылок для CRM-кампаний','30–40 писем в месяц',nastyaCRM],
-      ['CRM · Дизайн-система','Развитие шаблонов и автоматизация подготовки писем','',nastyaCRM],
-      ['Performance · Тестовые кампании','Рекламные креативы для проверки гипотез','',nastyaCRM],
       ['Performance · Средние кампании','Креативы, дизайн продающих лендингов и вёрстка на Тильде','',anya],
+      ['Performance · Воронки','Дизайн лендинга и рекламных креативов','Лендинг + креативы',anya],
       ['Крупные медийные кампании','Подготовка крупных запусков и поддержка новых продуктов. На каждую кампанию — 4 видеокреатива в 3 размерах каждый и 4–5 статичных креативов с адаптацией под множество размеров и анимированными HTML-версиями.','2–3 кампании в год',anya],
       ['Спецпроекты и PR','Оформление партнёрских проектов и координация подрядчиков','',anya],
       ['Инфлюенс','Проекты для блогеров','',null],
-      ['Growth · Кампании','Дизайн и адаптация макетов под форматы кампании','',nastyaCRM,null,true]
+      ['CRM · Письма','Дизайн рассылок для CRM-кампаний','30–40 писем в месяц',nastyaCRM],
+      ['CRM · Дизайн-система','Развитие шаблонов и автоматизация подготовки писем','',nastyaCRM],
+      ['Performance · Тестовые кампании','Рекламные креативы для проверки гипотез','',nastyaCRM],
+      ['Growth','Поддержка продуктов и инициатив','',nastyaCRM,null,"Ждём Growth-лида и стратегию по Growth"]
     ]],
     ['Бренд-медиа',[
       ['Обложки','Оформление обложек для статей','40–50 обложек в месяц',tanya],
@@ -2123,7 +2125,7 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
       return rows.map(([area,task,count,people,period,inactive],i)=>{
         const who=people?[].concat(people).map(person=>'<span class="work-owner">'+esc(person)+(person===lastName?' · парт-тайм':'')+'</span>').join(''):'<span class="work-missing">Уточняется</span>';
         return `<tr${inactive?' aria-disabled="true"':''} style="--wash:${directionColors.get(name)||'#e9eef3'}">${i?'':`<th scope="rowgroup" rowspan="${rows.length}">${esc(name)}</th>`}
-          <td><b>${esc(area)}${inactive?'<span class="work-question" role="img" aria-label="Статус уточняется" title="Статус уточняется">?</span>':''}</b><small>${esc(task)}</small></td>
+          <td><b>${esc(area)}${inactive?'<span class="work-question" role="img" tabindex="0" aria-label="'+esc(inactive)+'">?</span>':''}</b><small>${esc(task)}</small></td>
           <td data-label="Объём"><div>${esc(count||'—')}${period?`<br>${esc(period)}`:''}</div></td>
           ${sharedOwner&&i?'':`<td data-label="Кто отвечает"${sharedOwner?' rowspan="'+rows.length+'"':''}><div>${who}</div></td>`}</tr>`;
       }).join('');
