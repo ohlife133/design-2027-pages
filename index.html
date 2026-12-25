@@ -449,9 +449,11 @@ body.editing .card{cursor:default}
 .strategy-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;width:100%}
 .strcard .strategy-head h2{margin:0}
 .strategy-owners{display:flex;flex-wrap:wrap;gap:5px}
-.strategy-owners .work-owner{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 3px;border-radius:20px;background:#f2f6fa;color:#344b5d;font-size:12px;line-height:18px;white-space:nowrap}
+.strategy-owners .work-owner{display:inline-flex;align-items:center;gap:5px;padding:4px 10px;border-radius:20px;background:#f2f6fa;color:#344b5d;font-size:12px;line-height:18px;white-space:nowrap}
 .strategy-owners .work-owner+.work-owner{margin:0}
-.strategy-owners .work-owner i{width:20px;height:20px;font-size:9px}
+#strategy-person{font-size:12px;flex-wrap:wrap}
+#strategy-person button{padding-inline:10px}
+@media(max-width:540px){#strategy-person{display:grid;grid-template-columns:repeat(4,1fr);width:100%}#strategy-person button{padding-inline:3px}}
 .strategy-owners .pending{color:var(--muted);background:#f5f5f5;padding:4px 10px}
 </style>
 <style id="education-theme">
@@ -988,9 +990,12 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     <div class="quarter-filter">
       <div class="quarter-tabs" id="strategy-quarter" data-value="0" role="group" aria-label="Квартал дизайн-стратегии за 2027 год"><button type="button" data-quarter="0" aria-pressed="true">Все</button><button type="button" data-quarter="1" aria-pressed="false">Q1</button><button type="button" data-quarter="2" aria-pressed="false">Q2</button><button type="button" data-quarter="3" aria-pressed="false">Q3</button><button type="button" data-quarter="4" aria-pressed="false">Q4</button></div>
     </div>
+    <div class="quarter-tabs" id="strategy-person" role="group" aria-label="Ответственный за раздел">
+      <button type="button" data-person="" aria-pressed="true">Все</button>
+    </div>
   <div class="stlegend"><span><i class="stb todo"></i>не начато</span><span><i class="stb doing"></i>в работе</span><span><i class="stb done"></i>сделано</span></div>
   </div>
-  <div class="quarter-empty" id="strategy-quarter-empty" hidden>На этот квартал задач нет</div>
+  <div class="quarter-empty" id="strategy-quarter-empty" hidden>По выбранным фильтрам задач нет</div>
   <div class="strgrid">
     <section class="strcard" id="str-marketing"><h2>Маркетинг</h2>
       <h3>Задачи</h3>
@@ -1007,8 +1012,8 @@ body.editing .et,body.editing .card h3[contenteditable]{background:var(--edu-car
     </section>
     <section class="strcard" id="str-brandmedia"><div class="bmhead"><h2>Бренд-медиа</h2>
       <div class="bmseg" role="tablist" aria-label="Часть бренд-медиа">
-        <button type="button" role="tab" data-bm="product" aria-selected="true">Продуктовая часть <small>11</small></button>
         <button type="button" role="tab" data-bm="comm" aria-selected="false">Коммуникационная часть <small>7</small></button>
+        <button type="button" role="tab" data-bm="product" aria-selected="true">Продуктовая часть <small>11</small></button>
       </div></div>
       <h3>Задачи</h3>
       <div class="bmpart" data-part="product">
@@ -1674,11 +1679,13 @@ function applyStrategyQuarter(){
     }
     li.classList.toggle('quarter-hidden',!match);
   });
+  const person=document.getElementById('strategy-person').dataset.value;
   let shown=0;
   document.querySelectorAll('.v-strategy .strcard').forEach(card=>{
     const lists=[...card.querySelectorAll('.strlist')].filter(list=>!list.closest('.bmpart[hidden]'));
     const hasTasks=lists.some(list=>list.querySelector(':scope>li:not(.quarter-hidden)'));
-    const hide=!!quarter&&!hasTasks;card.classList.toggle('quarter-hidden',hide);if(!hide)shown++;
+    const matchesPerson=!person||Array.from(card.querySelectorAll('.strategy-owners [data-name]')).some(b=>b.dataset.name===person);
+    const hide=!matchesPerson||(!!quarter&&!hasTasks);card.classList.toggle('quarter-hidden',hide);if(!hide)shown++;
   });
   document.getElementById('strategy-quarter-empty').hidden=shown>0;
 }
@@ -2113,12 +2120,31 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
     badges.setAttribute('role','group');
     badges.setAttribute('aria-label','Ответственные');
     const people=new Set(areas.flatMap(owner));
-    badges.innerHTML=people.size?[...people].map(name=>{
-      const color=washes[teamOrder.findIndex(([n])=>n===name)];
-      return `<span class="work-owner"><i aria-hidden="true" style="--wash:${color}">${esc(ini(name))}</i>${esc(name)}</span>`;
-    }).join(''):'<span class="work-owner pending">Ответственный уточняется</span>';
+    badges.innerHTML=people.size?[...people].map(name=>
+      `<span class="work-owner" data-name="${esc(name)}">${esc(name)}</span>`
+    ).join(''):'<span class="work-owner pending">Ответственный уточняется</span>';
     head.append(badges);
   }
+  const personFilter=document.getElementById('strategy-person');
+  const shortNames={'Татьяна':'Таня','Виктория':'Вика'};
+  const assigned=new Set(Object.values(strategyAreas).flat().flatMap(owner));
+  for(const name of assigned){
+    const first=name.split(' ')[0];
+    const button=document.createElement('button');
+    button.type='button';
+    button.dataset.person=name;
+    button.textContent=shortNames[first]||first;
+    button.title=name;
+    button.setAttribute('aria-pressed','false');
+    personFilter.append(button);
+  }
+  personFilter.addEventListener('click',e=>{
+    const button=e.target.closest('button');
+    if(!button)return;
+    personFilter.dataset.value=button.dataset.person;
+    for(const option of personFilter.children)option.setAttribute('aria-pressed',String(option===button));
+    applyStrategyQuarter();
+  });
   function drawWork(){
     summary.querySelectorAll('[data-direction]').forEach(b=>b.setAttribute('aria-pressed',String(direction.value===b.dataset.direction)));
 
