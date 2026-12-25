@@ -568,9 +568,7 @@ a:hover{color:var(--ink)}
 .work-figures strong{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}
 .work-figures svg{width:24px;height:24px;color:var(--accent);flex:none}
 .work-figures strong::after{content:'↘';margin-left:auto;font-size:18px}
-.work-figures b{font-size:clamp(28px,2.8vw,40px);font-weight:500;line-height:1.15;letter-spacing:-.045em;margin-top:10px}
-.work-figures span{font-size:14px;line-height:1.35;margin-bottom:8px}
-.work-figures small{margin-top:auto;color:#435769;font-size:12px}
+.work-figures small{margin-top:7px;color:#435769;font-size:12px;line-height:1.45}
 .work-overview button:focus-visible,.work-figures button:hover,.work-figures button[aria-pressed=true]{outline:2px solid var(--accent,#1294e6);outline-offset:1px}
 .work-bars{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 28px}
 .work-bars button{display:grid;grid-template-columns:8.5em 1fr 1.3em;gap:8px;align-items:center;background:transparent;text-align:left;font-size:13px;padding:9px 6px;border-radius:8px}
@@ -584,7 +582,7 @@ a:hover{color:var(--ink)}
 .work-sheet tbody tr:first-child{border-top:none}
 @media(max-width:1100px){.work-figures{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:1020px){.work-figures,.work-bars{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:660px){.work-overview{padding:16px}.work-bars{grid-template-columns:1fr}.work-figures{gap:8px}.work-figures button{padding:12px}.work-figures strong{font-size:13px;gap:5px}.work-figures svg{width:18px;height:18px}.work-figures strong::after{display:none}.work-figures span{font-size:13px}.work-modes button{padding:6px 9px}}
+@media(max-width:660px){.work-overview{padding:16px}.work-bars{grid-template-columns:1fr}.work-figures{gap:8px}.work-figures button{padding:12px}.work-figures strong{font-size:13px;gap:5px}.work-figures svg{width:18px;height:18px}.work-figures strong::after{display:none}.work-modes button{padding:6px 9px}}
 @media(max-width:365px){.work-figures{grid-template-columns:1fr}}
 .work-sheet{background:var(--sheet);border-radius:20px;padding:24px;color:var(--ink);font-size:14px;line-height:1.45}
 .work-head{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
@@ -2067,20 +2065,17 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
   const direction=sheet.querySelector('select'), measured=sheet.querySelector('input');
   for(const [name] of work)direction.add(new Option(name,name));
   const figures=sheet.querySelector('.work-figures'),bars=sheet.querySelector('.work-bars');
-  const metrics=[
-    ['Маркетинг',null,'CRM, Performance, Growth, медийные кампании и спецпроекты','#ffead4','#ab5410','M3 9h5l12-5v16L8 15H3z M8 9v6 M5 15l2 6h4l-2-5'],
-    ['Бренд-медиа','Обложки','в месяц','#f8dbea','#af3975','M3 3h18v18H3z M3 17l6-6 4 4 3-3 5 5 M16 7h.2'],
-    ['Контент','Анимационные ролики','апрель — сентябрь 2026','#eae3ff','#7052bd','M4 4h16v16H4z M10 8l6 4-6 4z'],
-    ['Education','Учебные материалы','план на 2027 год','#e6f7ce','#498027','M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1z M12 6v14'],
-    ['B2B',null,'Материалы для клиентов, презентации и лендинги','#d6f4ef','#117669','M3 7h18v13H3z M8 7V4h8v3 M3 11l9 3 9-3 M12 13v3']
+  const directionCards=[
+    ['Маркетинг','CRM, Performance, Growth, медийные кампании и спецпроекты','#ffead4','#ab5410','M3 9h5l12-5v16L8 15H3z M8 9v6 M5 15l2 6h4l-2-5'],
+    ['Бренд-медиа','Обложки, статьи, тесты и иллюстрации','#f8dbea','#af3975','M3 3h18v18H3z M3 17l6-6 4 4 3-3 5 5 M16 7h.2'],
+    ['Контент','Соцсети, ролики, иллюстрации и Lottie-анимация','#eae3ff','#7052bd','M4 4h16v16H4z M10 8l6 4-6 4z'],
+    ['Education','Курсы, презентации, лонгриды и перенос в LMS','#e6f7ce','#498027','M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1z M12 6v14'],
+    ['B2B','Материалы для клиентов, презентации и лендинги','#d6f4ef','#117669','M3 7h18v13H3z M8 7V4h8v3 M3 11l9 3 9-3 M12 13v3']
   ];
-  figures.innerHTML=metrics.map(([name,area,period,wash,accent,path])=>{
-    const items=work.find(([key])=>key===name)[1];
-    const label=area?items.find(item=>item[0]===area)[2]:items.length+' '+({one:'область',few:'области',many:'областей'}[new Intl.PluralRules('ru').select(items.length)])+' работы';
-    const [number,...units]=label.split(' ');
+  figures.innerHTML=directionCards.map(([name,description,wash,accent,path])=>{
     return `<button data-direction="${esc(name)}" style="--wash:${wash};--accent:${accent}" aria-controls="work-table">
       <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>${esc(name)}</strong>
-      <b>${esc(number)}</b><span>${esc(units.join(' '))}${name==='Контент'?' самостоятельно':''}</span><small>${esc(period)}</small></button>`;
+      <small>${esc(description)}</small></button>`;
   }).join('');
   const ranked=[...work].sort((a,b)=>b[1].length-a[1].length);
   bars.previousElementSibling.textContent=work.reduce((sum,[,items])=>sum+items.length,0)+' областей по '+work.length+' направлениям. Длина полосы показывает число областей без учёта трудозатрат.';
