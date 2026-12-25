@@ -446,6 +446,13 @@ body.editing .card{cursor:default}
 .dp-quarters button{padding:14px 10px;background:#f3f6f9;text-align:left;font-weight:500}
 .dp-quarters small{display:block;color:var(--muted);font-size:11px;font-weight:400;margin-top:3px}
 .dp-foot{border-top:1px solid #edf1f4;margin-top:14px;padding-top:10px;display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+.strategy-head{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 12px;width:100%}
+.strcard .strategy-head h2{margin:0}
+.strategy-owners{display:flex;flex-wrap:wrap;gap:5px}
+.strategy-owners .work-owner{display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 3px;border-radius:20px;background:#f2f6fa;color:#344b5d;font-size:12px;line-height:18px;white-space:nowrap}
+.strategy-owners .work-owner+.work-owner{margin:0}
+.strategy-owners .work-owner i{width:20px;height:20px;font-size:9px}
+.strategy-owners .pending{color:var(--muted);background:#f5f5f5;padding:4px 10px}
 </style>
 <style id="education-theme">
 /* Education brand: Presentation constructor/src/app/globals.css and EduSlides.module.css.
@@ -2090,6 +2097,28 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
     }
   });
   const washes=['#e1f0fe','#f8dbea','#eae3ff','#e6f7ce','#ffe8cc','#cdeee9','#e4e6fa','#e3e7ea'];
+  const strategyAreas={
+    marketing:['Performance','CRM','Growth','Спецпроекты'],
+    brandmedia:['Бренд-медиа'],b2b:['B2B'],social:['Социальные сети'],
+    community:['Community'],branding:[],learning:['Пипл-менеджмент'],product:[]
+  };
+  for(const [section,areas] of Object.entries(strategyAreas)){
+    const title=document.querySelector('#str-'+section+' h2');
+    const head=document.createElement('div');
+    head.className='strategy-head';
+    title.before(head);
+    head.append(title);
+    const badges=document.createElement('div');
+    badges.className='strategy-owners';
+    badges.setAttribute('role','group');
+    badges.setAttribute('aria-label','Ответственные');
+    const people=new Set(areas.flatMap(owner));
+    badges.innerHTML=people.size?[...people].map(name=>{
+      const color=washes[teamOrder.findIndex(([n])=>n===name)];
+      return `<span class="work-owner"><i aria-hidden="true" style="--wash:${color}">${esc(ini(name))}</i>${esc(name)}</span>`;
+    }).join(''):'<span class="work-owner pending">Ответственный уточняется</span>';
+    head.append(badges);
+  }
   function drawWork(){
     summary.querySelectorAll('[data-direction]').forEach(b=>b.setAttribute('aria-pressed',String(direction.value===b.dataset.direction)));
 
