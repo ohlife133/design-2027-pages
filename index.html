@@ -572,7 +572,7 @@ a:hover{color:var(--ink)}
  .work-sheet tbody tr:has(th)>*{border-top:8px solid transparent}
  .work-sheet tbody th{border-radius:16px 0 0 16px / 24px 0 0 16px}
  .work-sheet tbody tr:has(th)>td:last-child{border-top-right-radius:16px 24px}
- .work-sheet tbody tr:is(:last-child,:has(+ tr>th))>td:last-child{border-bottom-right-radius:16px}
+ .work-sheet tbody tr:is(:last-child,:has(+ tr>th))>td[data-label="Кто отвечает"],.work-sheet tbody td[rowspan]{border-bottom-right-radius:16px}
  .work-sheet tbody tr:not(:has(th)) td{border-top:1px solid #192a3612}
 }
 @media(max-width:900px){.work-figures button{flex-basis:calc(50% - 6px)}}
@@ -590,6 +590,8 @@ a:hover{color:var(--ink)}
 .work-sheet tbody th{font-weight:500;font-size:16px;letter-spacing:-.02em}
 .work-sheet td b,.work-sheet td small,.work-owner{display:block}
 .work-sheet td b{font-weight:500}
+.work-sheet tr[aria-disabled=true] td,.work-sheet tr[aria-disabled=true] small{color:#697078}
+.work-question{display:inline-grid;place-items:center;vertical-align:middle;width:16px;height:16px;border:1px solid currentColor;border-radius:50%;font-size:11px;line-height:1;margin-left:7px}
 .work-sheet td small{color:var(--muted);font-size:13px;margin-top:3px}
 .work-owner+.work-owner{margin-top:5px}
 .work-sheet .work-missing{color:var(--muted)}
@@ -599,8 +601,8 @@ a:hover{color:var(--ink)}
  .work-sheet thead{display:none}
  .work-sheet tbody th{padding:10px 8px}
  .work-sheet td{border:0;padding:5px 8px}
- .work-sheet td:nth-last-child(-n+2){display:grid;grid-template-columns:94px 1fr;align-items:baseline}
- .work-sheet td:nth-last-child(-n+2)::before{content:attr(data-label);color:var(--muted);font-size:12px}
+ .work-sheet td[data-label]{display:grid;grid-template-columns:94px 1fr;align-items:baseline}
+ .work-sheet td[data-label]::before{content:attr(data-label);color:var(--muted);font-size:12px}
  .work-sheet tbody tr{background:var(--tint);padding:6px 4px}
  .work-sheet tbody th{border:0}
  .work-sheet tbody tr:has(th){margin-top:8px;border-top-left-radius:16px;border-top-right-radius:16px}
@@ -2001,9 +2003,10 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
       ['CRM · Дизайн-система','Развитие шаблонов и автоматизация подготовки писем','',nastyaCRM],
       ['Performance · Тестовые кампании','Рекламные креативы для проверки гипотез','',nastyaCRM],
       ['Performance · Средние кампании','Креативы, дизайн продающих лендингов и вёрстка на Тильде','',anya],
-      ['Growth · Кампании','Дизайн и адаптация макетов под форматы кампании','',nastyaCRM],
-      ['Медийные кампании','Подготовка крупных запусков и поддержка новых продуктов','',anya],
-      ['Спецпроекты и PR','Оформление партнёрских проектов и координация подрядчиков','',anya]
+      ['Крупные медийные кампании','Подготовка крупных запусков и поддержка новых продуктов. На каждую кампанию — 4 видеокреатива в 3 размерах каждый и 4–5 статичных креативов с адаптацией под множество размеров и анимированными HTML-версиями.','2–3 кампании в год',anya],
+      ['Спецпроекты и PR','Оформление партнёрских проектов и координация подрядчиков','',anya],
+      ['Инфлюенс','Проекты для блогеров','',null],
+      ['Growth · Кампании','Дизайн и адаптация макетов под форматы кампании','',nastyaCRM,null,true]
     ]],
     ['Бренд-медиа',[
       ['Обложки','Оформление обложек для статей','40–50 обложек в месяц',tanya],
@@ -2014,10 +2017,10 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
     ]],
     ['Контент',[
       ['Соцсети','Оформление постов и адаптация визуальных материалов','4 Telegram-канала, ВК и Инстаграм',lera,'Площадки в работе'],
-      ['Анимационные ролики','Самостоятельное создание роликов','26 роликов',nina,'Апрель — сентябрь 2026'],
-      ['Иллюстрации','Визуальные материалы для маркетинга','Около 29 иллюстраций',nina,'Апрель — сентябрь 2026'],
-      ['Супервизия','Проверка роликов и правки работ 4 фрилансеров','Около 11 роликов',nina,'Апрель — сентябрь 2026'],
-      ['Lottie','Ситуативная анимация для продукта','Около 5 анимаций',nina,'Апрель — сентябрь 2026'],
+      ['Анимационные ролики','Самостоятельное создание роликов','26 роликов',nina],
+      ['Иллюстрации','Визуальные материалы для маркетинга','Около 29 иллюстраций',nina],
+      ['Супервизия','Проверка роликов и правки работ 4 фрилансеров','Около 11 роликов',nina],
+      ['Lottie','Ситуативная анимация для продукта','Около 5 анимаций',nina],
       ['Контент-план','Новые рубрики и тестовые анимации','',nina]
     ]],
     ['B2B',[
@@ -2039,7 +2042,7 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
   let activeDirection='';
   const figures=sheet.querySelector('.work-figures');
   const directionCards=[
-    ['Маркетинг','CRM, Performance, Growth, медийные кампании и спецпроекты','#ffead4','#ab5410','M3 9h5l12-5v16L8 15H3z M8 9v6 M5 15l2 6h4l-2-5'],
+    ['Маркетинг','CRM, Performance, медийные кампании, спецпроекты, инфлюенс и Growth','#ffead4','#ab5410','M3 9h5l12-5v16L8 15H3z M8 9v6 M5 15l2 6h4l-2-5'],
     ['Бренд-медиа','Обложки, статьи, тесты и иллюстрации','#f8dbea','#af3975','M3 3h18v18H3z M3 17l6-6 4 4 3-3 5 5 M16 7h.2'],
     ['Контент','Соцсети, ролики, иллюстрации и Lottie-анимация','#eae3ff','#7052bd','M4 4h16v16H4z M10 8l6 4-6 4z'],
     ['Education','Курсы, презентации, лонгриды и перенос в LMS','#e6f7ce','#498027','M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1z M12 6v14'],
@@ -2109,12 +2112,13 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
     const body=sheet.querySelector('tbody');
     body.innerHTML=work.map(([name,rows])=>{
       if(activeDirection&&activeDirection!==name)return '';
-      return rows.map(([area,task,count,people,period],i)=>{
+      const sharedOwner=name==='Бренд-медиа'&&rows.every(row=>row[3]===tanya);
+      return rows.map(([area,task,count,people,period,inactive],i)=>{
         const who=people?[].concat(people).map(person=>'<span class="work-owner">'+esc(person)+(person===lastName?' · парт-тайм':'')+'</span>').join(''):'<span class="work-missing">Уточняется</span>';
-        return `<tr style="--wash:${directionColors.get(name)||'#e9eef3'}">${i?'':`<th scope="rowgroup" rowspan="${rows.length}">${esc(name)}</th>`}
-          <td><b>${esc(area)}</b><small>${esc(task)}</small></td>
+        return `<tr${inactive?' aria-disabled="true"':''} style="--wash:${directionColors.get(name)||'#e9eef3'}">${i?'':`<th scope="rowgroup" rowspan="${rows.length}">${esc(name)}</th>`}
+          <td><b>${esc(area)}${inactive?'<span class="work-question" role="img" aria-label="Статус уточняется" title="Статус уточняется">?</span>':''}</b><small>${esc(task)}</small></td>
           <td data-label="Объём"><div>${esc(count||'—')}${period?`<br>${esc(period)}`:''}</div></td>
-          <td data-label="Кто отвечает"><div>${who}</div></td></tr>`;
+          ${sharedOwner&&i?'':`<td data-label="Кто отвечает"${sharedOwner?' rowspan="'+rows.length+'"':''}><div>${who}</div></td>`}</tr>`;
       }).join('');
     }).join('');
   }
