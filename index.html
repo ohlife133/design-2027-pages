@@ -559,21 +559,19 @@ a:hover{color:var(--ink)}
 .work-overview{margin-bottom:16px;background:var(--sheet);border-radius:20px;padding:22px 24px;color:var(--ink)}
 .work-overview h2{margin:0;font-size:20px;letter-spacing:-.03em;font-weight:500}
 .work-overview button{cursor:pointer;border:none;font:inherit;color:inherit}
-.work-figures{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;margin-top:16px}
-.work-figures button{display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:left;border-radius:16px;background:var(--wash);padding:16px;min-width:0}
+.work-figures{display:flex;flex-wrap:wrap;gap:12px;margin-top:16px}
+.work-figures button{flex:1 1 calc(25% - 9px);display:flex;flex-direction:column;align-items:stretch;gap:3px;text-align:left;border-radius:16px;background:var(--wash);padding:16px;min-width:0}
 .work-figures strong{display:flex;align-items:center;gap:8px;font-size:15px;font-weight:500}
 .work-figures svg{width:24px;height:24px;color:var(--accent);flex:none}
 .work-figures strong::after{content:'↘';margin-left:auto;font-size:18px}
 .work-figures small{margin-top:7px;color:#435769;font-size:12px;line-height:1.45}
 .work-overview button:focus-visible,.work-figures button:hover,.work-figures button[aria-pressed=true]{outline:2px solid var(--accent,#1294e6);outline-offset:1px}
-.work-sheet .work-owner{display:flex;align-items:center;gap:8px}
-.work-owner i{display:grid;place-items:center;flex:none;width:29px;height:29px;border-radius:50%;font-weight:500;font-style:normal;font-size:11px;background:var(--wash);color:#203240}
-.work-sheet tbody tr:has(th){border-top:2px solid #dfe9f1}
+.work-sheet tbody tr,.work-sheet tbody th,.work-sheet tbody td{background:var(--wash);border-bottom-color:#192a361a}
+.work-sheet tbody tr:has(th){border-top:3px solid white}
 .work-sheet tbody tr:first-child{border-top:none}
-@media(max-width:1100px){.work-figures{grid-template-columns:repeat(3,minmax(0,1fr))}}
-@media(max-width:1020px){.work-figures{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:900px){.work-figures button{flex-basis:calc(50% - 6px)}}
 @media(max-width:660px){.work-overview{padding:16px}.work-figures{gap:8px}.work-figures button{padding:12px}.work-figures strong{font-size:13px;gap:5px}.work-figures svg{width:18px;height:18px}.work-figures strong::after{display:none}}
-@media(max-width:365px){.work-figures{grid-template-columns:1fr}}
+@media(max-width:365px){.work-figures button{flex-basis:100%}}
 .work-sheet{background:var(--sheet);border-radius:20px;padding:24px;color:var(--ink);font-size:14px;line-height:1.45}
 .work-head{display:flex;align-items:center;gap:12px 20px;flex-wrap:wrap}
 .work-head h2{margin:0 auto 0 0;font-size:21px;font-weight:500;letter-spacing:-.03em}
@@ -592,17 +590,17 @@ a:hover{color:var(--ink)}
 .work-sheet td b{font-weight:500}
 .work-sheet td small{color:var(--muted);font-size:13px;margin-top:3px}
 .work-owner+.work-owner{margin-top:5px}
-.work-count{display:inline-block;background:var(--edu-card-blue);border-radius:8px;padding:4px 9px;font-weight:500}
+.work-count{display:inline-block;background:#ffffffa8;border-radius:8px;padding:4px 9px;font-weight:500}
 .work-sheet .work-missing{color:var(--muted)}
 @media(max-width:800px){
  .work-sheet{padding:16px}
  .work-sheet table,.work-sheet tbody,.work-sheet tr,.work-sheet tbody th,.work-sheet td{display:block;width:auto}
  .work-sheet thead{display:none}
- .work-sheet tbody th{background:#eef3f7;border-radius:10px;padding:10px;margin:12px 0 4px}
+ .work-sheet tbody th{padding:10px 8px}
  .work-sheet td{border:0;padding:5px 8px}
  .work-sheet td:nth-last-child(-n+2){display:grid;grid-template-columns:94px 1fr;align-items:baseline}
  .work-sheet td:nth-last-child(-n+2)::before{content:attr(data-label);color:var(--muted);font-size:12px}
- .work-sheet tr{border-bottom:1px solid #e8eef4;padding:6px 0}
+ .work-sheet tr{border-bottom:1px solid #192a361a;padding:6px 0}
  .work-head h2{width:100%}
 }
 .team-roster{display:grid;align-items:start;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;list-style:none;padding:0;margin:0}
@@ -2050,8 +2048,11 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
     ['Бренд-медиа','Обложки, статьи, тесты и иллюстрации','#f8dbea','#af3975','M3 3h18v18H3z M3 17l6-6 4 4 3-3 5 5 M16 7h.2'],
     ['Контент','Соцсети, ролики, иллюстрации и Lottie-анимация','#eae3ff','#7052bd','M4 4h16v16H4z M10 8l6 4-6 4z'],
     ['Education','Курсы, презентации, лонгриды и перенос в LMS','#e6f7ce','#498027','M2 5q5-2 10 1 5-3 10-1v14q-5-2-10 1-5-3-10-1z M12 6v14'],
-    ['B2B','Материалы для клиентов, презентации и лендинги','#d6f4ef','#117669','M3 7h18v13H3z M8 7V4h8v3 M3 11l9 3 9-3 M12 13v3']
+    ['B2B','Материалы для клиентов, презентации и лендинги','#d6f4ef','#117669','M3 7h18v13H3z M8 7V4h8v3 M3 11l9 3 9-3 M12 13v3'],
+    ['People','Внутренние коммуникации и презентации Monthly','#e1f0fe','#087cc6','M15 20v-2a5 5 0 0 0-5-5H8a5 5 0 0 0-5 5v2 M13 7a4 4 0 1 1-8 0 4 4 0 1 1 8 0 M17 4a3.5 3.5 0 0 1 0 6.5 M18 14a5 5 0 0 1 3 4.5V20'],
+    ['Community','Визуальный стиль и материалы для терапевтов','#fff1c4','#926612','M20 11a8 8 0 0 1-8 8H8l-5 3 1.5-6A9 9 0 1 1 20 11Z M8 9h8 M8 13h5']
   ];
+  const directionColors=new Map(directionCards.map(([name,,wash])=>[name,wash]));
   figures.innerHTML=directionCards.map(([name,description,wash,accent,path])=>{
     return `<button data-direction="${esc(name)}" style="--wash:${wash};--accent:${accent}" aria-controls="work-table">
       <strong><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true"><path d="${path}"/></svg>${esc(name)}</strong>
@@ -2067,7 +2068,6 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
     table.focus({preventScroll:true});
     table.scrollIntoView({block:'start'});
   });
-  const washes=['#e1f0fe','#f8dbea','#eae3ff','#e6f7ce','#ffe8cc','#cdeee9','#e4e6fa','#e3e7ea'];
   const strategyAreas={
     marketing:['Performance','CRM','Growth','Спецпроекты'],
     brandmedia:['Бренд-медиа'],b2b:['B2B'],social:['Социальные сети'],
@@ -2117,8 +2117,8 @@ const teamOrder=[...teamRoles].sort(([a],[b])=>Number(a===lastName)-Number(b===l
       if(direction.value&&direction.value!==name)return '';
       const rows=items.filter(row=>!measured.checked||row[2]);
       return rows.map(([area,task,count,people,period],i)=>{
-        const who=people?[].concat(people).map(person=>'<span class="work-owner"><i aria-hidden="true" style="--wash:'+washes[teamOrder.findIndex(([n])=>n===person)]+'">'+esc(ini(person))+'</i>'+esc(person)+(person===lastName?' · парт-тайм':'')+'</span>').join(''):'<span class="work-missing">Уточняется</span>';
-        return `<tr>${i?'':`<th scope="rowgroup" rowspan="${rows.length}">${esc(name)}</th>`}
+        const who=people?[].concat(people).map(person=>'<span class="work-owner">'+esc(person)+(person===lastName?' · парт-тайм':'')+'</span>').join(''):'<span class="work-missing">Уточняется</span>';
+        return `<tr style="--wash:${directionColors.get(name)||'#e9eef3'}">${i?'':`<th scope="rowgroup" rowspan="${rows.length}">${esc(name)}</th>`}
           <td><b>${esc(area)}</b><small>${esc(task)}</small></td>
           <td data-label="Объём"><div>${count?`<span class="work-count">${esc(count)}</span>`:'<span class="work-missing">—</span>'}${period?`<small>${esc(period)}</small>`:''}</div></td>
           <td data-label="Кто отвечает"><div>${who}</div></td></tr>`;
